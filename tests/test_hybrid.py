@@ -1,4 +1,4 @@
-from ideasearch import HybridRanker
+from ideagent_search import HybridRanker
 
 
 class OffTopicEmbedder:

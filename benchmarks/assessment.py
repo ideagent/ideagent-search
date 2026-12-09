@@ -19,7 +19,7 @@ from typing import Any
 
 from envkey import read_env_key
 
-from ideasearch import (
+from ideagent_search import (
     AgentWebSearch,
     DDGSProvider,
     EmbeddingRanker,

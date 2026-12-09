@@ -2,8 +2,8 @@ import socket
 
 import httpx
 
-from ideasearch import Fetcher
-from ideasearch import fetch as fetch_module
+from ideagent_search import Fetcher
+from ideagent_search import fetch as fetch_module
 
 PUBLIC_IP = "93.184.216.34"
 PRIVATE_IP = "10.0.0.5"

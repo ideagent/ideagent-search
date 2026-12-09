@@ -1,6 +1,6 @@
 """Optional local embedder backed by fastembed (ONNX, no torch, CPU only).
 
-Install with `pip install ideasearch[embed]`. Without it, the rest of the
+Install with `pip install ideagent_search[embed]`. Without it, the rest of the
 package works unchanged using BM25.
 """
 
@@ -20,7 +20,7 @@ class FastEmbedder:
     def __init__(self, model: str = DEFAULT_MODEL):
         if TextEmbedding is None:
             raise ImportError(
-                "FastEmbedder needs fastembed: pip install 'ideasearch[embed]'"
+                "FastEmbedder needs fastembed: pip install 'ideagent_search[embed]'"
             )
         self._model = TextEmbedding(model_name=model)
 

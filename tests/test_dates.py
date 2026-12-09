@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from ideasearch import SearchHit, WebSearch
-from ideasearch.dates import parse_date, recency_factor, resolve_published, url_date
+from ideagent_search import SearchHit, WebSearch
+from ideagent_search.dates import parse_date, recency_factor, resolve_published, url_date
 
 TODAY = date(2026, 12, 8)
 

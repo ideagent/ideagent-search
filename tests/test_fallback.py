@@ -1,7 +1,13 @@
 import httpx
 import pytest
 
-from ideasearch import AgentWebSearch, FallbackProvider, ProviderError, SearchHit
+from ideagent_search import (
+    AgentWebSearch,
+    CompositeProvider,
+    FallbackProvider,
+    ProviderError,
+    SearchHit,
+)
 
 
 def hits(prefix: str, n: int) -> list[SearchHit]:
@@ -104,8 +110,19 @@ class StubEmbedder:
         return [[1.0, 0.0] for _ in texts]
 
 
-def test_default_factory_wires_fallback_and_embedding_floor():
+def test_default_factory_uses_composite_by_default():
     ws = AgentWebSearch.default("http://searx:8080", embedder=StubEmbedder())
+    assert isinstance(ws.provider, CompositeProvider)
+    assert ws.ranker.min_floor == 0.70
+    assert ws.min_relative == 0.85
+    assert ws.recency_penalty == 0.3
+    assert ws.auto_freshness is True
+
+
+def test_default_factory_can_use_fallback_backend_and_embedding_floor():
+    ws = AgentWebSearch.default(
+        "http://searx:8080", embedder=StubEmbedder(), backend="fallback"
+    )
     assert isinstance(ws.provider, FallbackProvider)
     assert ws.provider.primary.base_url == "http://searx:8080"
     assert ws.provider.min_hits == 3

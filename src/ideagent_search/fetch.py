@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 # Wikipedia (and other sites following the Wikimedia robot policy) answer 403 unless the
 # user agent carries a contact URL or email. To use your own contact, pass a client:
 #   Fetcher(httpx.AsyncClient(headers={"User-Agent": "my-app/1.0 (+https://my.site)"}))
-USER_AGENT = "ideasearch/0.1 (+https://pypi.org/project/ideasearch/)"
+USER_AGENT = "ideagent_search/0.1 (+https://pypi.org/project/ideagent-search/)"
 _OK_TYPES = ("text/html", "application/xhtml", "text/plain", "text/markdown")
 
 

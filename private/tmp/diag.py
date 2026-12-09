@@ -2,7 +2,7 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/Users/sandro/PycharmProjects/ideasearch/benchmarks")
+sys.path.insert(0, "/Users/sandro/PycharmProjects/ideagent_search/benchmarks")
 cache = json.loads(pathlib.Path("/private/tmp/compare_cache.json").read_text())
 for q, rows in cache["hits"]["searxng"].items():
     print("\n##", q)

@@ -22,7 +22,7 @@ def is_organic_url(url: str) -> bool:
 
 
 class DDGSProvider:
-    """Zero-setup fallback (pip install ideasearch[ddgs]). Thinner results than SearXNG.
+    """Zero-setup fallback (pip install ideagent_search[ddgs]). Thinner results than SearXNG.
 
     DuckDuckGo signals "nothing found" by raising, and also does so when it
     throttles quietly. We retry once, then treat a persistent "no results" as an

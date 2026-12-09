@@ -2,7 +2,7 @@ import logging
 
 import httpx
 
-from ideasearch import (
+from ideagent_search import (
     CompositeProvider,
     DDGSProvider,
     FallbackProvider,
@@ -44,6 +44,6 @@ async def test_ddgs_warns_when_it_returns_nothing_usable(monkeypatch, caplog):
             return [{"title": "Ad", "href": "/go/v1/abc", "body": "stub"}]
 
     monkeypatch.setattr(ddgs, "DDGS", FakeDDGS)
-    with caplog.at_level(logging.WARNING, logger="ideasearch.providers.ddgs"):
+    with caplog.at_level(logging.WARNING, logger="ideagent_search.providers.ddgs"):
         assert await DDGSProvider(retries=0).search("q") == []
     assert "no usable hits" in caplog.text

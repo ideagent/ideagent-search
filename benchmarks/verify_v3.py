@@ -19,7 +19,7 @@ import sys
 import warnings
 
 warnings.filterwarnings("ignore")
-from ideasearch import (
+from ideagent_search import (
     AgentWebSearch,
     CompositeProvider,
     DDGSProvider,

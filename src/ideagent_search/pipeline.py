@@ -15,7 +15,7 @@ from .embed import FastEmbedder
 from .extract import extract_page
 from .fetch import Fetcher
 from .models import Passage, SearchHit, SearchResponse
-from .providers import DDGSProvider, FallbackProvider, SearXNGProvider
+from .providers import CompositeProvider, DDGSProvider, FallbackProvider, SearXNGProvider
 from .providers.base import SearchProvider, aclose_providers
 from .rank import Embedder, EmbeddingRanker, LexicalRanker, Ranker
 
@@ -299,15 +299,28 @@ class AgentWebSearch(WebSearch):
         min_floor: float = 0.70,
         min_relative: float | None = 0.85,
         recency_penalty: float = 0.3,
+        backend: str = "composite",
         **kw,
     ) -> AgentWebSearch:
-        """SearXNG first, DDGS only when it returns fewer than 3 hits; embedding ranking.
+        """Factory for a high-quality, token-frugal AgentWebSearch.
+
+        By default this uses CompositeProvider(SearXNG + DDGS) so both engines are queried in
+        parallel and fused via Reciprocal Rank Fusion. To keep the old behaviour where DDGS is
+        only queried when SearXNG is down or returns too few hits, pass ``backend="fallback"``.
 
         Passages scoring below `min_floor` cosine similarity are dropped, so a query that
         matches nothing returns an empty response. On time-sensitive queries, pages dated
-        years ago are scored down by up to `recency_penalty`. Needs `ideasearch[embed,ddgs]`.
+        years ago are scored down by up to `recency_penalty`. Needs `ideagent_search[embed,ddgs]`.
         """
-        provider = FallbackProvider(SearXNGProvider(searxng_url), DDGSProvider())
+        if backend == "composite":
+            provider = CompositeProvider(
+                [SearXNGProvider(searxng_url), DDGSProvider()],
+            )
+        elif backend == "fallback":
+            provider = FallbackProvider(SearXNGProvider(searxng_url), DDGSProvider())
+        else:
+            raise ValueError("backend must be 'composite' or 'fallback'")
+
         ranker = EmbeddingRanker(embedder or FastEmbedder(), min_floor=min_floor)
         return cls(
             provider,

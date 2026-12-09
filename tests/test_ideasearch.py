@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from ideasearch import (
+from ideagent_search import (
     Fetcher,
     HybridRanker,
     LexicalRanker,
@@ -18,8 +18,8 @@ from ideasearch import (
     is_public_url,
     pack,
 )
-from ideasearch.pipeline import _blend_with_engine_order
-from ideasearch.rank import _minmax
+from ideagent_search.pipeline import _blend_with_engine_order
+from ideagent_search.rank import _minmax
 
 DOC = """<html><head><title>FastAPI WebSockets</title></head><body>
 <nav>Home Pricing Login Contact</nav>
@@ -262,7 +262,7 @@ def test_chunk_never_separates_heading_from_body_or_returns_heading_only():
 def _patch_ddgs(monkeypatch, outcomes):
     import ddgs
 
-    from ideasearch.providers import ddgs as provider_module
+    from ideagent_search.providers import ddgs as provider_module
 
     calls = []
 
@@ -282,7 +282,7 @@ def _patch_ddgs(monkeypatch, outcomes):
 async def test_ddgs_no_results_returns_empty_after_one_retry(monkeypatch):
     from ddgs.exceptions import DDGSException
 
-    from ideasearch import DDGSProvider
+    from ideagent_search import DDGSProvider
 
     calls = _patch_ddgs(monkeypatch, [DDGSException("No results found.")])
     assert await DDGSProvider().search("q") == []
@@ -292,7 +292,7 @@ async def test_ddgs_no_results_returns_empty_after_one_retry(monkeypatch):
 async def test_ddgs_retry_recovers_and_other_errors_propagate(monkeypatch):
     from ddgs.exceptions import DDGSException, RatelimitException
 
-    from ideasearch import DDGSProvider
+    from ideagent_search import DDGSProvider
 
     rows = [{"title": "T", "href": "https://x.example/a", "body": "B"}]
     _patch_ddgs(monkeypatch, [DDGSException("No results found."), rows])
@@ -308,7 +308,7 @@ async def test_ddgs_retry_recovers_and_other_errors_propagate(monkeypatch):
 
 
 async def test_ddgs_drops_unfetchable_redirect_stubs_and_retries(monkeypatch):
-    from ideasearch import DDGSProvider
+    from ideagent_search import DDGSProvider
 
     stubs = [{"title": "Y", "href": "/go/v1/abc", "body": "stub"}]
     good = [{"title": "T", "href": "https://x.example/a", "body": "B"}, *stubs]
@@ -325,7 +325,7 @@ async def test_ddgs_drops_unfetchable_redirect_stubs_and_retries(monkeypatch):
 
 
 async def test_ddgs_drops_sponsored_aclick_results_and_retries(monkeypatch):
-    from ideasearch import DDGSProvider
+    from ideagent_search import DDGSProvider
 
     ad = {
         "title": "Ad",
@@ -493,7 +493,7 @@ async def test_pipeline_passes_freshness_to_provider_and_keeps_published_date():
 async def test_ddgs_maps_freshness_to_timelimit(monkeypatch):
     import ddgs
 
-    from ideasearch import DDGSProvider
+    from ideagent_search import DDGSProvider
 
     seen = []
 

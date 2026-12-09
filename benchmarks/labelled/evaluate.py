@@ -17,7 +17,7 @@ import warnings
 warnings.filterwarnings("ignore")
 from common import CachedEmbedder
 
-from ideasearch import EmbeddingRanker, HybridRanker, LexicalRanker
+from ideagent_search import EmbeddingRanker, HybridRanker, LexicalRanker
 
 HERE = pathlib.Path(__file__).parent
 K = 5

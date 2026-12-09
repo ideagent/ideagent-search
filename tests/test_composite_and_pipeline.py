@@ -1,6 +1,6 @@
 import pytest
 
-from ideasearch import (
+from ideagent_search import (
     AgentWebSearch,
     CompositeProvider,
     EmbeddingRanker,

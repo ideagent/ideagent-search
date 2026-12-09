@@ -4,7 +4,7 @@ import hashlib
 import json
 import pathlib
 
-from ideasearch import FastEmbedder
+from ideagent_search import FastEmbedder
 
 HERE = pathlib.Path(__file__).parent
 EMBED_CACHE = HERE / "embed_cache.json"

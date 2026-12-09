@@ -1,7 +1,7 @@
 """Live smoke test: run real queries through WebSearch and print timing, tokens and top passages.
 
 python benchmarks/live_check.py searxng   # needs SearXNG on localhost:8080
-python benchmarks/live_check.py ddgs      # needs ideasearch[ddgs]
+python benchmarks/live_check.py ddgs      # needs ideagent_search[ddgs]
 python benchmarks/live_check.py tavily    # needs TAVILY_API_KEY in env or .env; 7 credits per run
 """
 
@@ -11,7 +11,7 @@ import time
 
 from envkey import read_env_key
 
-from ideasearch import DDGSProvider, SearXNGProvider, TavilyProvider, WebSearch
+from ideagent_search import DDGSProvider, SearXNGProvider, TavilyProvider, WebSearch
 
 QUERIES = [
     "fastapi websocket cancel task on disconnect",

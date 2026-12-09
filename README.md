@@ -34,7 +34,7 @@ ws = AgentWebSearch.default(searxng_url="http://searxng:8080")
 
 What `default()` sets up:
 
-- **Provider**: `FallbackProvider(SearXNGProvider, DDGSProvider)`. DDGS is asked only when SearXNG raises or returns fewer than 3 hits, so a rate-limited engine stays out of the normal path. Hits are deduplicated by URL.
+- **Provider**: `CompositeProvider(SearXNGProvider, DDGSProvider)`. Both engines are queried in parallel and fused via Reciprocal Rank Fusion, so you keep recall even if one is throttled or briefly offline. Hits are deduplicated by URL.
 - **Ranker**: `EmbeddingRanker(FastEmbedder(), min_floor=0.70)`. Passages below 0.70 cosine similarity are dropped, so a query that matches nothing returns 0 passages instead of noise. Pass `embedder=` to use your own model and `min_floor=` to tune it.
 - **Cut-off**: `min_relative=0.85`. Cosine scores are bunched together, so the BM25 default of 0.4 would keep almost everything.
 - **Budget**: `max_tokens=500`, `trim_relative=0.7` (keep only the sentences that answer the query).
@@ -52,7 +52,7 @@ From `benchmarks/verify_v3.py`: 17 held-out queries, 231 passages graded blind (
 | embedding, floor 0.70 (E) | 295 | 0.81 | 0 of 3 |
 | `AgentWebSearch.default()` (S) | 348 | 0.81 | 0 of 3 |
 
-`default()` returns the same share of answered queries as plain BM25 with about 28% fewer tokens. Its nDCG@5 is lower (0.539 vs 0.589 for A), so ranking order is slightly worse on this set. The query set is small and a single person labelled the passages, so treat the numbers as indicative.
+`default()` (Composite SearXNG+DDGS backend, embedding ranker) returns the same share of answered queries as plain BM25 with about 28% fewer tokens. Its nDCG@5 is lower (0.539 vs 0.589 for A), so ranking order is slightly worse on this set. The query set is small and a single person labelled the passages, so treat the numbers as indicative.
 
 Temporal queries are the weak spot: the answer rate is 0.33 on v3 for every config (3 queries). On the v2 set, `recency_penalty=0.3` cut tokens on temporal queries from 269 to 119 per query and raised nDCG from 0.39 to 0.54, but this comes mostly from one query where old changelog pages were demoted. Pages that are recent but do not contain the answer are not helped by it.
 
@@ -83,23 +83,23 @@ Caveats: 10 queries means one query moves a number by 0.1. This is a different, 
 ### `WebSearch`
 
 ```python
-from ideasearch import WebSearch, SearXNGProvider, HybridRanker
+from ideagent_search import WebSearch, SearXNGProvider, HybridRanker
 
 async with WebSearch(
-    SearXNGProvider("http://localhost:8080"),
-    ranker=HybridRanker(my_embedder),  # any object with embed(list[str]) -> list[list[float]]
-    max_tokens=800,
+        SearXNGProvider("http://localhost:8080"),
+        ranker=HybridRanker(my_embedder),  # any object with embed(list[str]) -> list[list[float]]
+        max_tokens=800,
 ) as ws:
     result = await ws.search("fastapi websocket cancel task on disconnect")
     print(result.to_markdown())
 ```
 
-`search_sync(query)` is available for non-async code. Close the pipeline with `async with` or `await ws.aclose()`: this closes the HTTP clients that ideasearch created (a client you pass in yourself is left open).
+`search_sync(query)` is available for non-async code. Close the pipeline with `async with` or `await ws.aclose()`: this closes the HTTP clients that ideagent_search created (a client you pass in yourself is left open).
 
 ### Combining providers
 
 ```python
-from ideasearch import (
+from ideagent_search import (
     AgentWebSearch, CompositeProvider, DDGSProvider, FastEmbedder, HybridRanker, SearXNGProvider,
 )
 

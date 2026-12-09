@@ -17,7 +17,7 @@ import warnings
 warnings.filterwarnings("ignore")
 from common import CachedEmbedder
 
-from ideasearch import (
+from ideagent_search import (
     EmbeddingRanker,
     HybridRanker,
     LexicalRanker,

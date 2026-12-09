@@ -2,7 +2,7 @@ import asyncio
 import sys
 import time
 
-from ideasearch import DDGSProvider, SearXNGProvider, WebSearch
+from ideagent_search import DDGSProvider, SearXNGProvider, WebSearch
 
 QUERIES = [
     "fastapi websocket cancel task on disconnect",

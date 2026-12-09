@@ -12,7 +12,7 @@ import pathlib
 import warnings
 
 warnings.filterwarnings("ignore")
-from ideasearch import DDGSProvider, Fetcher, chunk_text, extract_page
+from ideagent_search import DDGSProvider, Fetcher, chunk_text, extract_page
 
 HERE = pathlib.Path(__file__).parent
 POOL = HERE / "pool.json"

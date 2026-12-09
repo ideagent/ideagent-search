@@ -18,7 +18,7 @@ import httpx
 warnings.filterwarnings("ignore")
 from envkey import read_env_key
 
-from ideasearch import (
+from ideagent_search import (
     DDGSProvider,
     EmbeddingRanker,
     FastEmbedder,
@@ -339,7 +339,7 @@ async def main() -> None:
                 await run(f"ddgs {label}", CachedProvider("ddgs"), verbose, **overrides)
         if (
             "--embed" in sys.argv
-        ):  # needs `pip install ideasearch[embed]`; the model downloads on first use
+        ):  # needs `pip install ideagent_search[embed]`; the model downloads on first use
             embedder = MemoEmbedder()
             ranker = EmbeddingRanker(embedder)
             try:

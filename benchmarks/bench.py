@@ -7,7 +7,7 @@ import pathlib
 import warnings
 
 warnings.filterwarnings("ignore")
-from ideasearch import (
+from ideagent_search import (
     DDGSProvider,
     EmbeddingRanker,
     FastEmbedder,
