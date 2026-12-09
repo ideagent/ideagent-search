@@ -1,0 +1,1908 @@
+{
+ "git bisect run automate finding bad commit": [
+  {
+   "id": "938b787b",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "## How do you automate it with git bisect run?\nWrite a script that exits 0 when the code is good and non-zero when it is bad.\nThen run `git bisect run ./your-script`.\n[...]\n`git bisect run ../test_outside.sh`",
+   "published": "2026-11-25",
+   "tokens": 52
+  },
+  {
+   "id": "ec444ec9",
+   "url": "https://devhints.io/git-bisect",
+   "title": "Git bisect cheatsheet",
+   "text": "```\n# bad: [d778145b4e9053434911b243e65b796603f12480] step 8 (broken)\n# good: [2319d13da6615005584f096d817ea027afb6e0ee] step 1 (ok)\ngit bisect start 'HEAD' 'HEAD~7'\ngit bisect bad d093306e4c74e27178f4332bc119b125a541d286\ngit bisect good 941212d998fb435277ab5ebf955092f2d7d3af95\n```\n[...]\n### Replay a log\n### Reset the session\n```bash\ngit bisect reset\ngit bisect reset bisect/bad\ngit bisect reset HEAD\n```",
+   "published": "2026-11-21",
+   "tokens": 102
+  },
+  {
+   "id": "6afe5ebb",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "## How do you automate it with git bisect run?\nWrite a script that exits 0 when the code is good and non-zero when it is bad. Then run `git bisect run ./your-script`. Git checks out each midpoint, runs the script and records the answer. When the range is down to one commit, it prints that commit.\n\nMy script checked the config value:\n\n```bash\n#!/bin/sh\ngrep -q \"rate=100\" config.txt\n```\nI saved it outside the repository, so no checkout could change it. Then I ran it:\n\n`git bisect run ../test_outside.sh`\nThe result, after 10 runs of the script (I counted them with a log file):",
+   "published": "2026-11-25",
+   "tokens": 145
+  },
+  {
+   "id": "2d0cacc3",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "> **In this guide:**\n>\n> - Run a full automatic search with `git bisect run`\n> - Know what each exit code from your script means\n> - Handle skipped commits, fixes, and the errors Git throws\n> - Undo a wrong answer with `log` and `replay`\n\n## How does git bisect find a bad commit?\nGit bisect halves the range of suspect commits at every step. With a known good commit and a known bad one, Git checks out the midpoint. You test it and answer good or bad. Each answer discards half of the remaining commits, so 1,001 commits need about 10 tests.",
+   "published": "2026-11-25",
+   "tokens": 136
+  },
+  {
+   "id": "2008dd88",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "You give it a good commit and a bad commit, and it checks out the middle for you to test.\n[...]\n**Q: How do I run git bisect automatically?**\nA: Use `git bisect run ./script`.\n[...]\n**Q: What does exit code 125 mean in git bisect run?**",
+   "published": "2026-11-25",
+   "tokens": 59
+  },
+  {
+   "id": "83130330",
+   "url": "https://devhints.io/git-bisect",
+   "title": "Git bisect cheatsheet",
+   "text": "## Automating the search\n### Run a test script\n```bash\ngit bisect run ./check.sh\n```\n#### Output\n```\nrunning './check.sh'\nBisecting: 0 revisions left to test after this (roughly 1 step)\n[941212d998fb435277ab5ebf955092f2d7d3af95] step 3 (ok)\nrunning './check.sh'\nd093306e4c74e27178f4332bc119b125a541d286 is the first 'bad' commit\nbisect found first 'bad' commit\n```\n[...]\nSee: Bisect run",
+   "published": "2026-11-21",
+   "tokens": 97
+  },
+  {
+   "id": "18c2c4f1",
+   "url": "https://gitlab.com/mirucam/git/-/commit/7d7e59c7c5b847d29e7e3268c718a20cc3a918ac",
+   "title": "t6030-bisect-porcelain: add tests to control bisect run exit cases (7d7e59c7) \u00b7 Commits \u00b7 mirucam / git",
+   "text": "| Changes for t/t6030-bisect-porcelain.sh: 14 added lines, 0 removed lines. |  |  | \n|---|---|---|\n| Original line number | Diff line number | Diff line | \n|---|---|---|\n|  |  | @@ -962,4 +962,18 @@ test\\_expect\\_success 'bisect handles annotated tags' ' | \n|  |  | ``` \tgrep \"$bad is the first bad commit\" output  ```  | \n|  |  | ``` '  ```  | \n|  |  | ``` test_expect_success 'bisect run fails with exit code equals or greater than 128' '  ```  | \n|  |  | ``` \twrite_script test_script.sh <<-\\EOF &&  ```  | \n|  |  | ``` \texit 128 >/dev/null  ```  | \n|  |  | ``` \tEOF  ```  | ",
+   "published": "2021-08-14",
+   "tokens": 145
+  },
+  {
+   "id": "424e2358",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "A: It finds the commit that introduced a change by binary search. You give it a good commit and a bad commit, and it checks out the middle for you to test. In my test it needed 10 script runs to search 1,001 commits.\n\n**Q: How do I run git bisect automatically?**\n\nA: Use `git bisect run ./script`. The script must exit 0 for good, 1 to 127 (except 125) for bad, and 125 to skip. Keep the script outside the repository and make it executable.\n\n**Q: What does exit code 125 mean in git bisect run?**",
+   "published": "2026-11-25",
+   "tokens": 125
+  },
+  {
+   "id": "2b4f0a5b",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "**Q: How do I run git bisect automatically?**\nA: Use `git bisect run ./script`.\n[...]\n**Q: What does exit code 125 mean in git bisect run?**",
+   "published": "2026-11-25",
+   "tokens": 35
+  },
+  {
+   "id": "a001220e",
+   "url": "https://devhints.io/git-bisect",
+   "title": "Git bisect cheatsheet",
+   "text": "```\n# bad: [d778145b4e9053434911b243e65b796603f12480] step 8 (broken)\n# good: [2319d13da6615005584f096d817ea027afb6e0ee] step 1 (ok)\ngit bisect start 'HEAD' 'HEAD~7'\ngit bisect bad d093306e4c74e27178f4332bc119b125a541d286\ngit bisect good 941212d998fb435277ab5ebf955092f2d7d3af95\n```\nEach mark is recorded as a command, so the log can be edited and replayed.\n\n### Replay a log\n### Reset the session\n```bash\ngit bisect reset\ngit bisect reset bisect/bad\ngit bisect reset HEAD\n```\n#### Output",
+   "published": "2026-11-21",
+   "tokens": 122
+  },
+  {
+   "id": "4d4a4363",
+   "url": "https://devhints.io/git-bisect",
+   "title": "Git bisect cheatsheet",
+   "text": "## Automating the search\n### Run a test script\n```bash\ngit bisect run ./check.sh\n```\n#### Output\n```\nrunning './check.sh'\nBisecting: 0 revisions left to test after this (roughly 1 step)\n[941212d998fb435277ab5ebf955092f2d7d3af95] step 3 (ok)\nrunning './check.sh'\nd093306e4c74e27178f4332bc119b125a541d286 is the first 'bad' commit\nbisect found first 'bad' commit\n```\n[...]\nSee: Bisect run\n### Exit codes\n## Saving and resuming\n### Save the log\n```bash\ngit bisect log > bisect.log\n```",
+   "published": "2026-11-21",
+   "tokens": 121
+  },
+  {
+   "id": "ce5ef6f0",
+   "url": "https://devtoolhub.com/git-bisect-find-bad-commit/",
+   "title": "Git Bisect Run: Find the Bad Commit Automatically",
+   "text": "> - Run a full automatic search with `git bisect run`\n[...]\n> - Handle skipped commits, fixes, and the errors Git throws\n[...]\n## How does git bisect find a bad commit?\nGit bisect halves the range of suspect commits at every step.\nWith a known good commit and a known bad one, Git checks out the midpoint.",
+   "published": "2026-11-25",
+   "tokens": 77
+  },
+  {
+   "id": "beaddd0e",
+   "url": "https://devhints.io/git-bisect",
+   "title": "Git bisect cheatsheet",
+   "text": "## Automating the search\n### Run a test script\n```bash\ngit bisect run ./check.sh\n```\n#### Output\n\n```\nrunning './check.sh'\nBisecting: 0 revisions left to test after this (roughly 1 step)\n[941212d998fb435277ab5ebf955092f2d7d3af95] step 3 (ok)\nrunning './check.sh'\nd093306e4c74e27178f4332bc119b125a541d286 is the first 'bad' commit\nbisect found first 'bad' commit\n```\nGit runs the script on each candidate and uses its exit status as the mark.\n\nSee: Bisect run\n\n### Exit codes\n## Saving and resuming\n### Save the log\n```bash\ngit bisect log > bisect.log\n```\n#### Log",
+   "published": "2026-11-21",
+   "tokens": 141
+  }
+ ],
+ "nginx proxy_pass trailing slash behavior": [
+  {
+   "id": "dd84cb23",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "### Scenario 6: Neither Has Trailing Slash\n```nginx\nlocation /app {\n    proxy_pass http://backend;\n}\n```\n**Request:** `/app/users`\n\n**Backend receives:** `/app/users`\n\nWhen neither has a URI/trailing slash, the original URI passes through unchanged.\n\n## Why Does This Happen? The NGINX Source Code Explanation\nLooking at the NGINX source code in `ngx_http_proxy_module.c`, the URL construction logic at line 1301 reveals the NGINX proxy\\_pass trailing slash mechanism:",
+   "published": "2026-01-26",
+   "tokens": 117
+  },
+  {
+   "id": "e9f6b27e",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "No URI means just the server address with no slash after the hostname, for example: proxy\\_pass http://backend. This behavior is documented in the official NGINX proxy\\_pass documentation.\n\nFor a complete introduction to NGINX reverse proxy configuration, see our NGINX Reverse Proxy Guide.\n\n## Quick Reference Table\nBefore diving into details, here is the complete reference for how the NGINX proxy\\_pass trailing slash affects URL transformation:",
+   "published": "2026-01-26",
+   "tokens": 112
+  },
+  {
+   "id": "2dc5aaed",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "## Summary\nThe NGINX proxy\\_pass trailing slash behavior follows a simple rule: if proxy\\_pass contains a URI (including just a trailing slash), NGINX strips the location prefix and appends the remainder. If proxy\\_pass has no URI, the original request passes unchanged.\n\n**Key takeaways:**",
+   "published": "2026-01-26",
+   "tokens": 73
+  },
+  {
+   "id": "54094814",
+   "url": "http://mailman.nginx.org/pipermail/nginx/2012-May/033847.html",
+   "title": "proxy_pass with trailing slash issue",
+   "text": "# proxy\\_pass with trailing slash issue\n**John Moore**",
+   "published": "2012-05-17",
+   "tokens": 14
+  },
+  {
+   "id": "bec12542",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "This behavior is documented in the official NGINX proxy\\_pass documentation.",
+   "published": "2026-01-26",
+   "tokens": 19
+  },
+  {
+   "id": "1c8e6c40",
+   "url": "http://nginx.org/pipermail/nginx/2011-May/026880.html",
+   "title": "Proxy_pass and slash witch nginx",
+   "text": "# Proxy\\_pass and slash witch nginx\n**Igor Sysoev** \n    igor at sysoev.ru\n\n*Fri May 20 15:06:58 MSD 2011*",
+   "published": "2011-05-19",
+   "tokens": 27
+  },
+  {
+   "id": "48083f8c",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "## Summary\nThe NGINX proxy\\_pass trailing slash behavior follows a simple rule: if proxy\\_pass contains a URI (including just a trailing slash), NGINX strips the location prefix and appends the remainder.",
+   "published": "2026-01-26",
+   "tokens": 51
+  },
+  {
+   "id": "9864cb7e",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "## Summary\nThe NGINX proxy\\_pass trailing slash behavior follows a simple rule: if proxy\\_pass contains a URI (including just a trailing slash), NGINX strips the location prefix and appends the remainder.\nIf proxy\\_pass has no URI, the original request passes unchanged.",
+   "published": "2026-01-26",
+   "tokens": 68
+  },
+  {
+   "id": "bd72c90f",
+   "url": "http://mailman.nginx.org/pipermail/nginx/2012-May/033847.html",
+   "title": "proxy_pass with trailing slash issue",
+   "text": "# proxy\\_pass with trailing slash issue\n**John Moore** \n    john at jmsd.co.uk\n\n*Thu May 17 19:40:42 UTC 2012*",
+   "published": "2012-05-17",
+   "tokens": 28
+  },
+  {
+   "id": "e844e377",
+   "url": "https://linuxcapable.com/nginx-proxy-pass-trailing-slash-explained/",
+   "title": "Nginx proxy_pass Trailing Slash and URI Replacement",
+   "text": "Jul 30, 2026 \u00b7 Compare Nginx proxy_pass trailing slash behavior for kept, stripped, and replaced /api/ paths, query strings, and loopback tests.",
+   "published": null,
+   "tokens": 36
+  },
+  {
+   "id": "0b483304",
+   "url": "https://www.getpagespeed.com/server-setup/nginx/nginx-proxy-pass-trailing-slash",
+   "title": "NGINX proxy_pass Trailing Slash Explained",
+   "text": "### Scenario 6: Neither Has Trailing Slash\n```nginx\nlocation /app {\n    proxy_pass http://backend;\n}\n```\n[...]\nLooking at the NGINX source code in `ngx_http_proxy_module.c`, the URL construction logic at line 1301 reveals the NGINX proxy\\_pass trailing slash mechanism:",
+   "published": "2026-01-26",
+   "tokens": 68
+  }
+ ],
+ "redis SET NX PX distributed lock": [
+  {
+   "id": "186b1c1f",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "```\nSET resource_name my_random_value NX PX 30000\n```\nThe command will set the key only if it does not already exist (`NX` option), with an expire of 30000 milliseconds (`PX` option).",
+   "published": "2026-10-29",
+   "tokens": 46
+  },
+  {
+   "id": "349a20f9",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "```\nSET resource_name my_random_value NX PX 30000\n```\nThe command will set the key only if it does not already exist (`NX` option), with an expire of 30000 milliseconds (`PX` option).\n[...]\nBasically the random value is used in order to release the lock in a safe way, with a script that tells Redis: remove the key only if it exists and the value stored at the key is exactly the one I expect to be.",
+   "published": "2026-10-29",
+   "tokens": 100
+  },
+  {
+   "id": "cf415d19",
+   "url": "https://encore.dev/articles/redis-distributed-locks",
+   "title": "Redis Distributed Locks: SET NX, Redlock and Fencing Tokens (2026)",
+   "text": "How a Redis lock works with SET NX PX, why release needs a token check, what Redlock does and does not fix, and how fencing tokens in Postgres keep a lost lock from corrupting data.\n[...]\nRedis makes the basic version a single command, `SET lock:acct-42 <token> NX PX 30000`, which only one caller wins until the key is deleted or expires.",
+   "published": "2026-11-18",
+   "tokens": 85
+  },
+  {
+   "id": "561b33eb",
+   "url": "https://encore.dev/articles/redis-distributed-locks",
+   "title": "Redis Distributed Locks: SET NX, Redlock and Fencing Tokens (2026)",
+   "text": "The Redis distributed locks pattern for a single instance is `SET` with `NX` and `PX` and a random value, plus a release that deletes the key only if the value still matches. A Lua script makes that check and delete one atomic step, and the same trick extends a lock that is still yours. With go-redis v9:\n\nThe `SET` command returns nil when `NX` fails, which go-redis surfaces as `redis.Nil`. A worker holding the lock for longer than the TTL should call `Extend` from a ticker and stop working if it returns false.",
+   "published": "2026-11-18",
+   "tokens": 129
+  },
+  {
+   "id": "48ee902a",
+   "url": "https://stackoverflow.com/questions/20736102/how-to-create-a-distributed-lock-with-redis",
+   "title": "locking - How to create a distributed lock with Redis ...",
+   "text": "The new arguments for SET are enough for setting the lock, but these only work on Redis >= v2.6.12 you also need to think about how the lock will be unset and expire etc. I've written a post on our Engineering blog about distributed locks using Redis. It covers scripting on how to set and release the lock reliably, with validation and deadlock prevention. I also include a module written in ... See more on stackoverflow",
+   "published": null,
+   "tokens": 106
+  },
+  {
+   "id": "dc4d24ca",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "# Distributed Locks with Redis\nA distributed lock pattern with Redis\n\nDistributed locks are a very useful primitive in many environments where different processes must operate with shared resources in a mutually exclusive way.\n\nThere are a number of libraries and blog posts describing how to implement a DLM (Distributed Lock Manager) with Redis, but every library uses a different approach, and many use a simple approach with lower guarantees compared to what can be achieved with slightly more complex designs.",
+   "published": "2026-10-29",
+   "tokens": 129
+  },
+  {
+   "id": "a341a25f",
+   "url": "https://stackoverflow.com/questions/79677590/how-to-use-set-nx-for-distributed-lock-in-redis-cluser",
+   "title": "How to use SET NX for distributed lock in Redis cluser?",
+   "text": "Jun 24, 2025 \u00b7 I am trying to implement a locking mechanism using the SET NX command which returns false if the key is already set, and true if the key gets set.",
+   "published": null,
+   "tokens": 41
+  },
+  {
+   "id": "f6d67d81",
+   "url": "https://encore.dev/articles/redis-distributed-locks",
+   "title": "Redis Distributed Locks: SET NX, Redlock and Fencing Tokens (2026)",
+   "text": "The Redis distributed locks pattern for a single instance is `SET` with `NX` and `PX` and a random value, plus a release that deletes the key only if the value still matches.\n[...]\nThe `SET` command returns nil when `NX` fails, which go-redis surfaces as `redis.Nil`.",
+   "published": "2026-11-18",
+   "tokens": 67
+  },
+  {
+   "id": "3ad741db",
+   "url": "https://medium.com/@pdhingra/redis-distributed-locks-beyond-set-nx-px-lua-scripts-watchdogs-and-redlock-in-python-b0dad9c41105",
+   "title": "Redis Distributed Locks Beyond SET NX PX: Lua Scripts ...",
+   "text": "NX (Not eXists): Grant the lock only if nobody else holds it. PX 3000: Add a TTL (time-to-live) \u2014a self-destructing reservation slip that expires after 3,000 milliseconds.",
+   "published": null,
+   "tokens": 43
+  },
+  {
+   "id": "b15b057e",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "In the distributed version of the algorithm we assume we have N Redis masters. Those nodes are totally independent, so we don\u2019t use replication or any other implicit coordination system. We already described how to acquire and release the lock safely in a single instance. We take for granted that the algorithm will use this method to acquire and release the lock in a single instance. In our examples we set N=5, which is a reasonable value, so we need to run 5 Redis masters on different computers or virtual machines in order to ensure that they\u2019ll fail in a mostly independent way.",
+   "published": "2026-10-29",
+   "tokens": 147
+  },
+  {
+   "id": "b9434ffd",
+   "url": "https://stackoverflow.com/questions/20736102/how-to-create-a-distributed-lock-with-redis",
+   "title": "locking - How to create a distributed lock with Redis ...",
+   "text": "The new arguments for SET are enough for setting the lock, but these only work on Redis >= v2.6.12 you also need to think about how the lock will be unset and expire etc.\nI've written a post on our Engineering blog about distributed locks using Redis.",
+   "published": null,
+   "tokens": 63
+  },
+  {
+   "id": "9e69a803",
+   "url": "https://stackoverflow.com/questions/79677590/how-to-use-set-nx-for-distributed-lock-in-redis-cluser",
+   "title": "How to use SET NX for distributed lock in Redis cluser?",
+   "text": "Jun 24, 2025 \u00b7 I am trying to implement a locking mechanism using the SET NX command which returns false if the key is already set, and true if the key gets set. I am doing so from a Go service using the go-redis client.",
+   "published": null,
+   "tokens": 55
+  },
+  {
+   "id": "f9a13178",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "```\nSET resource_name my_random_value NX PX 30000\n```\nThe command will set the key only if it does not already exist (`NX` option), with an expire of 30000 milliseconds (`PX` option).\nThe key is set to a value \"my\\_random\\_value\". This value must be unique across all clients and all lock requests.\n\nBasically the random value is used in order to release the lock in a safe way, with a script that tells Redis: remove the key only if it exists and the value stored at the key is exactly the one I expect to be. This is accomplished with the following command:",
+   "published": "2026-10-29",
+   "tokens": 140
+  },
+  {
+   "id": "b441dd5a",
+   "url": "https://encore.dev/articles/redis-distributed-locks",
+   "title": "Redis Distributed Locks: SET NX, Redlock and Fencing Tokens (2026)",
+   "text": "How a Redis lock works with SET NX PX, why release needs a token check, what Redlock does and does not fix, and how fencing tokens in Postgres keep a lost lock from corrupting data.\n\nA distributed lock lets one worker out of many do something at a time: sync an account from a CRM, refresh a shared OAuth token, or run a report that would be expensive to run twice. Redis makes the basic version a single command, `SET lock:acct-42 <token> NX PX 30000`, which only one caller wins until the key is deleted or expires.",
+   "published": "2026-11-18",
+   "tokens": 130
+  },
+  {
+   "id": "34757f43",
+   "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+   "title": "Distributed Locks with Redis",
+   "text": "In the distributed version of the algorithm we assume we have N Redis masters.\n[...]\nIn our examples we set N=5, which is a reasonable value, so we need to run 5 Redis masters on different computers or virtual machines in order to ensure that they\u2019ll fail in a mostly independent way.",
+   "published": "2026-10-29",
+   "tokens": 71
+  },
+  {
+   "id": "8c35fe98",
+   "url": "https://medium.com/@pdhingra/redis-distributed-locks-beyond-set-nx-px-lua-scripts-watchdogs-and-redlock-in-python-b0dad9c41105",
+   "title": "Redis Distributed Locks Beyond SET NX PX: Lua Scripts ...",
+   "text": "NX (Not eXists): Grant the lock only if nobody else holds it.",
+   "published": null,
+   "tokens": 16
+  },
+  {
+   "id": "6f6cd153",
+   "url": "https://encore.dev/articles/redis-distributed-locks",
+   "title": "Redis Distributed Locks: SET NX, Redlock and Fencing Tokens (2026)",
+   "text": "The Redis distributed locks pattern for a single instance is `SET` with `NX` and `PX` and a random value, plus a release that deletes the key only if the value still matches.",
+   "published": "2026-11-18",
+   "tokens": 44
+  }
+ ],
+ "typescript satisfies operator vs type annotation": [
+  {
+   "id": "18512f62",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "The `satisfies` operator checks the initial value but doesn't constrain future assignments, while type annotations establish the variable's type for its entire lifetime.",
+   "published": "2025-11-24",
+   "tokens": 43
+  },
+  {
+   "id": "d26e8877",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "## `as` vs `satisfies`: assertion vs validation\nWhile both `as` and `satisfies` appear after the value syntactically, they represent fundamentally different operations.",
+   "published": "2025-11-24",
+   "tokens": 42
+  },
+  {
+   "id": "9c1e05ea",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "The `satisfies` operator checks the initial value but doesn't constrain future assignments, while type annotations establish the variable's type for its entire lifetime.\n\n## `as` vs `satisfies`: assertion vs validation\nWhile both `as` and `satisfies` appear after the value syntactically, they represent fundamentally different operations. The `as` keyword is an assertion that bypasses checking, while `satisfies` is a validation that enforces type constraints.\n\nUnderstanding this difference is critical for writing safe TypeScript:",
+   "published": "2025-11-24",
+   "tokens": 134
+  },
+  {
+   "id": "7f7cf5af",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "## Type annotations vs `as`: safety vs flexibility\nThe fundamental difference between type annotations and `as` assertions is validation.\n[...]\nTypeScript catches both missing properties and type mismatches because the annotation creates a contract that must be fulfilled.",
+   "published": "2025-11-24",
+   "tokens": 68
+  },
+  {
+   "id": "1cebec1f",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "Type assertions are essentially you telling TypeScript \"trust me, I know what type this is.\" This can be dangerous because TypeScript won't verify your claim, potentially leading to runtime errors.\n\n## What is the `satisfies` operator?\nThe `satisfies` operator, introduced in TypeScript 4.9, checks that a value matches a type while preserving the specific inferred type:\n\nUnlike type annotations which widen types to their general forms, `satisfies` maintains the most specific type information while ensuring type safety.",
+   "published": "2025-11-24",
+   "tokens": 131
+  },
+  {
+   "id": "eef9590e",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "## Type annotations vs `as`: safety vs flexibility\nThe fundamental difference between type annotations and `as` assertions is validation. Type annotations enforce type contracts and validate your code, while assertions bypass these checks entirely.\n\nWith type annotations, TypeScript acts as a strict validator:\n\nTypeScript catches both missing properties and type mismatches because the annotation creates a contract that must be fulfilled. The compiler verifies that every property exists and has the correct type.\n\nWith type assertions, TypeScript trusts your judgment without question:",
+   "published": "2025-11-24",
+   "tokens": 148
+  },
+  {
+   "id": "150929aa",
+   "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+   "title": "Documentation - TypeScript 4.9",
+   "text": "The new `satisfies` operator lets us validate that the type of an expression matches some type, without changing the resulting type of that expression.",
+   "published": "2026-12-07",
+   "tokens": 38
+  },
+  {
+   "id": "5cb22f54",
+   "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+   "title": "Documentation - TypeScript 4.9",
+   "text": "The new `satisfies` operator lets us validate that the type of an expression matches some type, without changing the resulting type of that expression.\nAs an example, we could use `satisfies` to validate that all the properties of `palette` are compatible with `string | number[]`:",
+   "published": "2026-12-07",
+   "tokens": 71
+  },
+  {
+   "id": "e5ab5a7c",
+   "url": "https://stackoverflow.com/questions/78636946/what-are-the-differences-between-typescript-s-satisfies-operator-and-type-assert",
+   "title": "What are the differences Between TypeScript\u2019s satisfies ...",
+   "text": "Jun 18, 2024 \u00b7 I've recently come across the satisfies operator in TypeScript and I'm trying to understand how it differs from regular type assertions.",
+   "published": null,
+   "tokens": 38
+  },
+  {
+   "id": "d203e03b",
+   "url": "https://stackoverflow.com/questions/78636946/what-are-the-differences-between-typescript-s-satisfies-operator-and-type-assert",
+   "title": "What are the differences Between TypeScript\u2019s satisfies ...",
+   "text": "Jun 18, 2024 \u00b7 I've recently come across the satisfies operator in TypeScript and I'm trying to understand how it differs from regular type assertions. Both seem to provide a way to work with types, but I'm not clear on when to use one over the other.",
+   "published": null,
+   "tokens": 63
+  },
+  {
+   "id": "62c096a3",
+   "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+   "title": "Documentation - TypeScript 4.9",
+   "text": "Notice that we\u2019ve written `bleu`, whereas we probably should have written `blue`.\nWe could try to catch that `bleu` typo by using a type annotation on `palette`, but we\u2019d lose the information about each property.",
+   "published": "2026-12-07",
+   "tokens": 53
+  },
+  {
+   "id": "92a3e87d",
+   "url": "https://betterstack.com/community/guides/scaling-nodejs/typescript-as-satisfies-type/",
+   "title": "TypeScript as vs satisfies vs Type Annotations",
+   "text": "## What is the `satisfies` operator?\nThe `satisfies` operator, introduced in TypeScript 4.9, checks that a value matches a type while preserving the specific inferred type:",
+   "published": "2025-11-24",
+   "tokens": 43
+  }
+ ],
+ "tokio spawn_blocking when to use": [
+  {
+   "id": "2038130a",
+   "url": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+   "title": "Function spawn_blocking Copy item path",
+   "text": "Tokio will spawn more blocking threads when they are requested through this\n[...]\nThe thread limit is very large by default, because `spawn_blocking` is often\n[...]\nWhen you run CPU-bound code using `spawn_blocking`, you",
+   "published": "2025-08-20",
+   "tokens": 55
+  },
+  {
+   "id": "39f1e3c9",
+   "url": "https://en.wikipedia.org/wiki/Tokio_(software)",
+   "title": "Tokio (software)",
+   "text": "To facilitate interopability with traditional synchronous code, Tokio provides as part of its runtime a thread pool on which synchronous I/O operations may run.<sup>\\[24\\]</sup> In particular, `tokio::task::spawn_blocking()` creates a task which runs in this pool, and is allowed to perform blocking operations\u2014this is unlike `tokio::spawn()`, which may only run asynchronous code.<sup>\\[25\\]</sup> For example, this is used to implement filesystem operations, as many platforms do not provide native asynchronous filesystem APIs (an exception to this is Linux's `io_uring`, however support for this ",
+   "published": "2021-09-03",
+   "tokens": 150
+  },
+  {
+   "id": "11a99aa3",
+   "url": "https://stackoverflow.com/questions/74547541/when-should-you-use-tokios-spawn-blocking",
+   "title": "When should you use Tokio's `spawn_blocking`? - Stack Overflow",
+   "text": "Nov 23, 2022 \u00b7 For synchronous IO, use spawn_blocking.",
+   "published": null,
+   "tokens": 14
+  },
+  {
+   "id": "d9c31f1e",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "Right now, I have it so the gRPC server code is in a tokio::spawn() and I can see it is successfully storing the data into the database. My question is, how do properly I add the synchronous operations of monitoring the most recent data stored in the database and perform synchronous blocking operations on it in the same app?\n\nI have it working where the logic is like this below, but I am not sure if this is the best approach. It has a tokio spawn\\_blocking thread with a loop in it forever, but I am stuck on if this is bad practice or not.",
+   "published": "2023-10-16",
+   "tokens": 136
+  },
+  {
+   "id": "23bb2a6a",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "```\ntokio::task::spawn_blocking(move || {\nloop {\n// Read out of database when there is new data\n// Perform other synchronous things..\n }\n}).await;\n```\nAny input or tips on how to handle infinite loop synchronous operations in a tokio app like this would be extremely helpful. Thank you!",
+   "published": "2023-10-16",
+   "tokens": 72
+  },
+  {
+   "id": "2dd6fea0",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "```\ntokio::task::spawn_blocking(move || {\nloop {\n// Read out of database when there is new data\n// Perform other synchronous things..\n }\n}).await;\n```",
+   "published": "2023-10-16",
+   "tokens": 38
+  },
+  {
+   "id": "5da294d9",
+   "url": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+   "title": "Function spawn_blocking Copy item path",
+   "text": "Tokio will spawn more blocking threads when they are requested through this\nfunction until the upper limit configured on the `Builder` is reached.\nAfter reaching the upper limit, the tasks are put in a queue.\nThe thread limit is very large by default, because `spawn_blocking` is often\nused for various kinds of IO operations that cannot be performed\nasynchronously.  When you run CPU-bound code using `spawn_blocking`, you\nshould keep this large upper limit in mind. When running many CPU-bound\ncomputations, a semaphore or some other synchronization primitive should be",
+   "published": "2025-08-20",
+   "tokens": 143
+  },
+  {
+   "id": "f185ec75",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "I have a rust app using tokio::main where I use the tonic crate to service a gRPC server for incoming gRPC data, which is all in a tokio::spawn() thread. That thread receives the gRPC data, sends it through a tokio::mpsc::channel and then another tokio::spawn() thread with the tokio::mpsc::channel receiver awaits that data and stores it into an embedded rocksdb database. I need another thread that one by on in a FIFO style operation takes the most recent data stored in the database and reads it out and performs blocking operations on it.",
+   "published": "2023-10-16",
+   "tokens": 136
+  },
+  {
+   "id": "6d5d5c58",
+   "url": "https://en.wikipedia.org/wiki/Tokio_(software)",
+   "title": "Tokio (software)",
+   "text": "```\nuse std::error::Error;\nuse tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};\nuse tokio::net::TcpListener;\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn Error>> {\n    // Run a server on port 8080.\n    let listener = TcpListener::bind(\"localhost:8080\").await?;\n    loop {\n        // Wait for a new connection from a client.\n        let (mut stream, _remote_addr) = listener.accept().await?;\n        // Spawn a new asynchronous task to handle the connection.\n        tokio::spawn(async move {\n            let (reader, mut writer) = stream.split();",
+   "published": "2021-09-03",
+   "tokens": 141
+  },
+  {
+   "id": "3af26729",
+   "url": "https://stackoverflow.com/questions/74547541/when-should-you-use-tokios-spawn-blocking",
+   "title": "When should you use Tokio's `spawn_blocking`? - Stack Overflow",
+   "text": "Nov 23, 2022 \u00b7 For synchronous IO, use spawn_blocking. For CPU-bound computation, use a separate fork-join thread pool like rayon. For synchronous work that runs forever (e.g. listening to a database connection), spawn your own dedicated thread to avoid taking one away from the Tokio/Rayon pool.",
+   "published": null,
+   "tokens": 74
+  },
+  {
+   "id": "235cb5ab",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "It has a tokio spawn\\_blocking thread with a loop in it forever, but I am stuck on if this is bad practice or not.",
+   "published": "2023-10-16",
+   "tokens": 29
+  },
+  {
+   "id": "b4fb114c",
+   "url": "https://en.wikipedia.org/wiki/Tokio_(software)",
+   "title": "Tokio (software)",
+   "text": "To facilitate interopability with traditional synchronous code, Tokio provides as part of its runtime a thread pool on which synchronous I/O operations may run.<sup>\\[24\\]</sup> In particular, `tokio::task::spawn_blocking()` creates a task which runs in this pool, and is allowed to perform blocking operations\u2014this is unlike `tokio::spawn()`, which may only run asynchronous code.<sup>\\[25\\]</sup> For example, this is used to implement filesystem operations, as many platforms do not provide native asynchronous filesystem APIs (an exception to this is Linux's `io_uring`, however support for this",
+   "published": "2021-09-03",
+   "tokens": 150
+  },
+  {
+   "id": "b8210df7",
+   "url": "https://users.rust-lang.org/t/spawn-blocking-in-tokio-main/101275",
+   "title": "Spawn_blocking in tokio::main",
+   "text": "I have a rust app using tokio::main where I use the tonic crate to service a gRPC server for incoming gRPC data, which is all in a tokio::spawn() thread.",
+   "published": "2023-10-16",
+   "tokens": 39
+  },
+  {
+   "id": "5320a094",
+   "url": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+   "title": "Function spawn_blocking Copy item path",
+   "text": "```\nuse tokio::task;\nuse tokio::sync::mpsc;\nlet (tx, mut rx) = mpsc::channel(2);\nlet start = 5;\nlet worker = task::spawn_blocking(move || {\n    for x in 0..10 {\n        // Stand in for complex computation\n        tx.blocking_send(start + x).unwrap();\n    }\n});\nlet mut acc = 0;\nwhile let Some(v) = rx.recv().await {\n    acc += v;\n}\nassert_eq!(acc, 95);\nworker.await.unwrap();\n```",
+   "published": "2025-08-20",
+   "tokens": 95
+  }
+ ],
+ "kubectl rollout undo to previous revision": [
+  {
+   "id": "4c275fa0",
+   "url": "https://k8studio.io/knowledge-base/kubernetes-rollback-deployments/",
+   "title": "K8Studio Kubernetes Kubectl Knowledge Base",
+   "text": "`kubectl rollout undo deployment <deployment-name>`\n[...]\n`kubectl rollout undo deployment <deployment-name> --to-revision=<revision-number>`",
+   "published": "2025-06-03",
+   "tokens": 36
+  },
+  {
+   "id": "85f7236c",
+   "url": "https://manpages.org/kubectl-rollout-undo",
+   "title": "man kubectl rollout undo (1): undoes a previous rollout",
+   "text": "## SYNOPSIS\n**kubectl rollout undo** \\[OPTIONS\\]\n\n## DESCRIPTION\nRollback to a previous rollout.\n\n## OPTIONS\n**-f**, **--filename**=\\[\\]\n\nFilename,\u00a0directory,\u00a0or\u00a0URL\u00a0to\u00a0a\u00a0file\u00a0identifying\u00a0the\u00a0resource\u00a0to\u00a0get\u00a0from\u00a0a\u00a0server.\n\n**--to-revision**=0\n\nThe\u00a0revision\u00a0to\u00a0rollback\u00a0to.\u00a0Default\u00a0to\u00a00\u00a0(last\u00a0revision).\n\n## OPTIONS INHERITED FROM PARENT COMMANDS\n**--alsologtostderr**=false\n\nlog\u00a0to\u00a0standard\u00a0error\u00a0as\u00a0well\u00a0as\u00a0files\n\n**--api-version**=\"\"\n\nDEPRECATED:\u00a0The\u00a0API\u00a0version\u00a0to\u00a0use\u00a0when\u00a0talking\u00a0to\u00a0the\u00a0server\n\n**--certificate-authority**=\"\"\n\nPath\u00a0to\u00a0a\u00a0cert.\u00a0file\u00a0for\u00a0the\u00a0certificate\u00a0authority.",
+   "published": "2010-01-01",
+   "tokens": 146
+  },
+  {
+   "id": "357c0467",
+   "url": "https://k8studio.io/knowledge-base/kubernetes-rollback-deployments/",
+   "title": "K8Studio Kubernetes Kubectl Knowledge Base",
+   "text": "#### **How to Roll Back Kubernetes Deployments (the Right Way)**\nSometimes you deploy a change... and something goes wrong.\n[...]\nKubernetes makes it easy to roll back to a previous version of your Deployment - no panic required!\n[...]\n`kubectl rollout history deployment <deployment-name>`\nThis shows you a list of revisions - each time you deploy or change your Deployment, Kubernetes creates a new revision.",
+   "published": "2025-06-03",
+   "tokens": 103
+  },
+  {
+   "id": "78aadc22",
+   "url": "https://manpages.org/kubectl-rollout-undo",
+   "title": "man kubectl rollout undo (1): undoes a previous rollout",
+   "text": "Bearer\u00a0token\u00a0for\u00a0authentication\u00a0to\u00a0the\u00a0API\u00a0server.\n\n**--user**=\"\"\n\nThe\u00a0name\u00a0of\u00a0the\u00a0kubeconfig\u00a0user\u00a0to\u00a0use\n\n**--username**=\"\"\n\nUsername\u00a0for\u00a0basic\u00a0authentication\u00a0to\u00a0the\u00a0API\u00a0server.\n\n**-v**, **--v**=0\n\nlog\u00a0level\u00a0for\u00a0V\u00a0logs\n\n**--vmodule**=\n\ncomma-separated\u00a0list\u00a0of\u00a0pattern=N\u00a0settings\u00a0for\u00a0file-filtered\u00a0logging\n\n## EXAMPLE\n\\# Rollback to the previous deployment kubectl rollout undo deployment/abc # Rollback to deployment revision 3 kubectl rollout undo deployment/abc --to-revision=3",
+   "published": "2010-01-01",
+   "tokens": 120
+  },
+  {
+   "id": "75fad6ee",
+   "url": "https://manpages.org/kubectl-rollout-undo",
+   "title": "man kubectl rollout undo (1): undoes a previous rollout",
+   "text": "## EXAMPLE\n\\# Rollback to the previous deployment kubectl rollout undo deployment/abc # Rollback to deployment revision 3 kubectl rollout undo deployment/abc --to-revision=3",
+   "published": "2010-01-01",
+   "tokens": 44
+  },
+  {
+   "id": "49f43f54",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
+   "title": "kubectl rollout undo",
+   "text": "Roll back to a previous rollout.\n```\nkubectl rollout undo (TYPE NAME | TYPE/NAME) [flags]\n```\n```\n  # Roll back to the previous deployment\n  kubectl rollout undo deployment/abc\n  \n  # Roll back to daemonset revision 3\n  kubectl rollout undo daemonset/abc --to-revision=3\n  \n  # Roll back to the previous deployment with dry-run\n  kubectl rollout undo --dry-run=server deployment/abc\n```",
+   "published": "2026-08-26",
+   "tokens": 97
+  },
+  {
+   "id": "dacdd06d",
+   "url": "https://stackoverflow.com/questions/56291964/how-to-roll-back-a-deployment-to-a-previous-revision-automatically-when-deployme",
+   "title": "How to roll back a deployment to a previous revision ...",
+   "text": "May 24, 2019 \u00b7 After the kubectl apply command you can check if the deployment rolled out successfully or not and then, if necessary, the kubectl rollout undo command can rollback to the previous revision. See more on stackoverflow",
+   "published": null,
+   "tokens": 58
+  },
+  {
+   "id": "c0badb26",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
+   "title": "kubectl rollout undo",
+   "text": "```\nkubectl rollout undo (TYPE NAME | TYPE/NAME) [flags]\n```\n```\n  # Roll back to the previous deployment\n  kubectl rollout undo deployment/abc\n  \n  # Roll back to daemonset revision 3\n  kubectl rollout undo daemonset/abc --to-revision=3\n  \n  # Roll back to the previous deployment with dry-run\n  kubectl rollout undo --dry-run=server deployment/abc\n```",
+   "published": "2026-08-26",
+   "tokens": 89
+  },
+  {
+   "id": "0c052b1d",
+   "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
+   "title": "kubectl rollout undo",
+   "text": "Roll back to a previous rollout.\n\n```\nkubectl rollout undo (TYPE NAME | TYPE/NAME) [flags]\n```\n```\n  # Roll back to the previous deployment\n  kubectl rollout undo deployment/abc\n  \n  # Roll back to daemonset revision 3\n  kubectl rollout undo daemonset/abc --to-revision=3\n  \n  # Roll back to the previous deployment with dry-run\n  kubectl rollout undo --dry-run=server deployment/abc\n```\n| --allow-missing-template-keys Default: true |  | \n|  | If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats. | ",
+   "published": "2026-08-26",
+   "tokens": 148
+  },
+  {
+   "id": "ea837760",
+   "url": "https://stackoverflow.com/questions/56291964/how-to-roll-back-a-deployment-to-a-previous-revision-automatically-when-deployme",
+   "title": "How to roll back a deployment to a previous revision ...",
+   "text": "May 24, 2019 \u00b7 After the kubectl apply command you can check if the deployment rolled out successfully or not and then, if necessary, the kubectl rollout undo command can rollback to the previous revision.",
+   "published": null,
+   "tokens": 52
+  },
+  {
+   "id": "3b374911",
+   "url": "https://manpages.org/kubectl-rollout-undo",
+   "title": "man kubectl rollout undo (1): undoes a previous rollout",
+   "text": "## SYNOPSIS\n**kubectl rollout undo** \\[OPTIONS\\]",
+   "published": "2010-01-01",
+   "tokens": 12
+  },
+  {
+   "id": "985f2f1f",
+   "url": "http://man.archlinux.org/man/kubectl-rollout-undo.1.en.txt",
+   "title": "",
+   "text": "KUBERNETES(1)(kubernetes) KUBERNETES(1)(kubernetes) Eric Paris Jan 2015 NAME kubectl rollout undo - Undo a previous rollout SYNOPSIS kubectl rollout undo\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "170757dc",
+   "url": "https://manpages.org/kubectl-rollout-undo",
+   "title": "man kubectl rollout undo (1): undoes a previous rollout",
+   "text": "## SYNOPSIS\n**kubectl rollout undo** \\[OPTIONS\\]\n## DESCRIPTION\nRollback to a previous rollout.\n[...]\nThe\u00a0revision\u00a0to\u00a0rollback\u00a0to.",
+   "published": "2010-01-01",
+   "tokens": 33
+  },
+  {
+   "id": "e22dfb14",
+   "url": "https://k8studio.io/knowledge-base/kubernetes-rollback-deployments/",
+   "title": "K8Studio Kubernetes Kubectl Knowledge Base",
+   "text": "#### **How to Roll Back Kubernetes Deployments (the Right Way)**\nSometimes you deploy a change... and something goes wrong. The good news? Kubernetes makes it easy to roll back to a previous version of your Deployment - no panic required!\n\n###### **Here\u2019s how you do it:**\n##### 1\ufe0f\u20e3 Check Deployment History\nFirst, check the revision history for your Deployment:\n\n`kubectl rollout history deployment <deployment-name>`\nThis shows you a list of revisions - each time you deploy or change your Deployment, Kubernetes creates a new revision.",
+   "published": "2025-06-03",
+   "tokens": 135
+  },
+  {
+   "id": "b4bbc6a9",
+   "url": "https://k8studio.io/knowledge-base/kubernetes-rollback-deployments/",
+   "title": "K8Studio Kubernetes Kubectl Knowledge Base",
+   "text": "##### 2\ufe0f\u20e3 Roll Back to Previous Revision\nIf your latest deployment is problematic, simply roll back:\n\n`kubectl rollout undo deployment <deployment-name>`\nThis reverts to the previous known-good revision.\n\n##### 3\ufe0f\u20e3 Roll Back to a Specific Revision\nWant to roll back to a specific version (not just the last one)? Use:\n\n`kubectl rollout undo deployment <deployment-name> --to-revision=<revision-number>`\nYou can find the revision number in the history from step 1.\n\n##### 4\ufe0f\u20e3 Monitor Rollback Progress\nOnce you start the rollback, monitor progress:",
+   "published": "2025-06-03",
+   "tokens": 137
+  }
+ ],
+ "how to make a python command line tool installable with pip": [
+  {
+   "id": "3a0cfc3f",
+   "url": "https://www.geeksforgeeks.org/python/command-line-scripts-python-packaging/",
+   "title": "Command Line Scripts | Python Packaging",
+   "text": "How do we execute any script in Python?\n$ python do\\_something.py\n$ python do\\_something\\_with\\_args.py gfg vibhu\n\nProbably that's how you do it.\nIf your answer was that you just click a button on your IDE to execute your Python code, just assume you were asked specifically how you do it on command line.\nLet's make it easier for you.\n$ do\\_something\n$ do\\_something\\_with\\_args gfg vibhu",
+   "published": "2019-04-26",
+   "tokens": 98
+  },
+  {
+   "id": "d1d7a7f8",
+   "url": "https://www.geeksforgeeks.org/python/command-line-scripts-python-packaging/",
+   "title": "Command Line Scripts | Python Packaging",
+   "text": "The Computation Done is Summation\nAnd Here's your result: 30\n\nReference: https://python-packaging.readthedocs.io/en/latest/command-line-scripts.html",
+   "published": "2019-04-26",
+   "tokens": 37
+  },
+  {
+   "id": "b61e10c8",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "Making tools infinitely configurable doesn\u2019t solve that kind of problem, as all those options can in turn lead to bewildering complexity in the user experience (cf. distutils/setuptools)\nAt the moment, packaging.python.org is also squarely in the category of centering *users* of pip-installable packages, with the step up to publishing your own packages in the third tutorial introducing a relatively low tech way of doing things, rather than the full complexity of an all-in-one solution like hatch.",
+   "published": "2019-11-06",
+   "tokens": 126
+  },
+  {
+   "id": "a7d883f1",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "I don\u2019t remember anyone ever being hostile to \u201cor\u201d dependencies but I do remember not knowing how to implement them.\n\nPoetry assumes the thing being built will itself be installable with pip (whether that\u2019s an application or library), whereas pipenv mostly tries not to make assumptions about *why* you want a virtual environment with Python dependencies in it (where it does make such assumptions, they\u2019re in the vein of \u201cyou\u2019re deploying a Python web application directly from source control\u201d)",
+   "published": "2019-11-06",
+   "tokens": 124
+  },
+  {
+   "id": "cc759d19",
+   "url": "https://stackoverflow.com/questions/56534678/how-to-create-a-cli-in-python-that-can-be-installed-with-pip",
+   "title": "How to create a CLI in Python that can be installed with PIP?",
+   "text": "Jun 10, 2019 \u00b7 As the title suggests, I'm trying to make a python script accessible from the command line.\nI've found libraries like click and argv that make it easy to access arguments passed from the command line, but the user still has to run the script through Python.",
+   "published": null,
+   "tokens": 68
+  },
+  {
+   "id": "ad844a42",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "Poetry assumes the thing being built will itself be installable with pip (whether that\u2019s an application or library), whereas pipenv mostly tries not to make assumptions about *why* you want a virtual environment with Python dependencies in it (where it does make such assumptions, they\u2019re in the vein of \u201cyou\u2019re deploying a Python web application directly from source control\u201d)",
+   "published": "2019-11-06",
+   "tokens": 95
+  },
+  {
+   "id": "6d249e3e",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "Thus my bringing the distinction up as an example of the challenges faced in trying to create \u201cone tool to rule them all\u201d: even when the categories under consideration are as closely related as \u201cpublishers of pip-installable components\u201d and \u201cusers of pip-installable components\u201d (with publishers mostly being a subset of users), the choice of which usage model to centre still results in visibly different UX decisions. (And that\u2019s without even getting into the \u201cAre binary extensions the exception or the rule?\u201d split between the PyPA tooling and the language independent conda and Linux packaging t",
+   "published": "2019-11-06",
+   "tokens": 150
+  },
+  {
+   "id": "72340bd3",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "It shouldn\u2019t be *too* difficult to manage. The build tools will control this via themselves or changing their PEP 517 entry point. For tools like pip, pipenv, and poetry I would assume they would just recognize the new input option, e.g. `pip -r` could recognize a TOML file or grow another flag for `pyproject.toml` in this instance.",
+   "published": "2019-11-06",
+   "tokens": 84
+  },
+  {
+   "id": "c542cf60",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "For the project to be recognised as a command-line tool, additionally a `console_scripts` entry point (see Creating executable scripts) needs to be added as a subkey:\n[...]\n## Installing the package with `pipx`\nAfter installing `pipx` as described in Installing stand alone command line tools, install your project:",
+   "published": "2026-11-29",
+   "tokens": 79
+  },
+  {
+   "id": "04a7569f",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "Thus my bringing the distinction up as an example of the challenges faced in trying to create \u201cone tool to rule them all\u201d: even when the categories under consideration are as closely related as \u201cpublishers of pip-installable components\u201d and \u201cusers of pip-installable components\u201d (with publishers mostly being a subset of users), the choice of which usage model to centre still results in visibly different UX decisions.",
+   "published": "2019-11-06",
+   "tokens": 105
+  },
+  {
+   "id": "baea6c59",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "For the project to be recognised as a command-line tool, additionally a `console_scripts` entry point (see Creating executable scripts) needs to be added as a subkey:\n\n```\n[project.scripts]\ngreet = \"greetings.cli:main\"\n```\nNow, the project\u2019s source tree is ready to be transformed into a distribution package, which makes it installable.\n\n## Installing the package with `pipx`\nAfter installing `pipx` as described in Installing stand alone command line tools, install your project:",
+   "published": "2026-11-29",
+   "tokens": 121
+  },
+  {
+   "id": "98c7f0f2",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "ools)\n\nMaking tools infinitely configurable doesn\u2019t solve that kind of problem, as all those options can in turn lead to bewildering complexity in the user experience (cf. distutils/setuptools)\n\nAt the moment, packaging.python.org is also squarely in the category of centering *users* of pip-installable packages, with the step up to publishing your own packages in the third tutorial introducing a relatively low tech way of doing things, rather than the full complexity of an all-in-one solution like hatch.",
+   "published": "2019-11-06",
+   "tokens": 128
+  },
+  {
+   "id": "cafc408f",
+   "url": "https://stackoverflow.com/questions/56534678/how-to-create-a-cli-in-python-that-can-be-installed-with-pip",
+   "title": "How to create a CLI in Python that can be installed with PIP?",
+   "text": "Jun 10, 2019 \u00b7 As the title suggests, I'm trying to make a python script accessible from the command line. I've found libraries like click and argv that make it easy to access arguments passed from the command line, but the user still has to run the script through Python. See more on stackoverflow",
+   "published": null,
+   "tokens": 75
+  },
+  {
+   "id": "2e8151cf",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "# Creating and packaging command-line tools\nThis guide will walk you through creating and packaging a standalone command-line application that can be installed with pipx, a tool for creating and managing Python Virtual Environments and exposing the executable scripts of packages (and available manual pages) for use on the command-line.",
+   "published": "2026-11-29",
+   "tokens": 85
+  },
+  {
+   "id": "73f83669",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "# Creating and packaging command-line tools\nThis guide will walk you through creating and packaging a standalone command-line application that can be installed with pipx, a tool for creating and managing Python Virtual Environments and exposing the executable scripts of packages (and available manual pages) for use on the command-line.\n[...]\nFor the sake of an example, we\u2019ll build a simple tool outputting a greeting (a string) for a person based on arguments given on the command-line.",
+   "published": "2026-11-29",
+   "tokens": 123
+  },
+  {
+   "id": "33489c85",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "# Creating and packaging command-line tools\nThis guide will walk you through creating and packaging a standalone command-line application that can be installed with pipx, a tool for creating and managing Python Virtual Environments and exposing the executable scripts of packages (and available manual pages) for use on the command-line.\n\n## Creating the package\nFirst of all, create a source tree for the project. For the sake of an example, we\u2019ll build a simple tool outputting a greeting (a string) for a person based on arguments given on the command-line.\n\nTodo",
+   "published": "2026-11-29",
+   "tokens": 142
+  },
+  {
+   "id": "6d7cc135",
+   "url": "https://packaging.python.org/en/latest/guides/creating-command-line-tools/",
+   "title": "Creating and packaging command-line tools\u00b6",
+   "text": "For the project to be recognised as a command-line tool, additionally a `console_scripts` entry point (see Creating executable scripts) needs to be added as a subkey:",
+   "published": "2026-11-29",
+   "tokens": 42
+  },
+  {
+   "id": "94dfbd71",
+   "url": "https://www.geeksforgeeks.org/python/command-line-scripts-python-packaging/",
+   "title": "Command Line Scripts | Python Packaging",
+   "text": "If your answer was that you just click a button on your IDE to execute your Python code, just assume you were asked specifically how you do it on command line.\nLet's make it easier for you.",
+   "published": "2019-04-26",
+   "tokens": 48
+  },
+  {
+   "id": "64e28590",
+   "url": "https://discuss.python.org/t/developing-a-single-tool-for-building-developing-projects/2584?page=2",
+   "title": "Developing a single tool for building/developing projects",
+   "text": "For tools like pip, pipenv, and poetry I would assume they would just recognize the new input option, e.g.\n`pip -r` could recognize a TOML file or grow another flag for `pyproject.toml` in this instance.",
+   "published": "2019-11-06",
+   "tokens": 51
+  }
+ ],
+ "why does my docker container exit immediately": [
+  {
+   "id": "2729b33e",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-container-exits-immediately-docker/view",
+   "title": "How to Fix 'Container Exits Immediately' Issues in Docker",
+   "text": "You run `docker run` or `docker compose up`, the container starts briefly, then immediately exits.\nYou check `docker ps` and see nothing running.\nThis is one of the most frustrating Docker issues because there is often no obvious error message.",
+   "published": "2026-01-25",
+   "tokens": 61
+  },
+  {
+   "id": "fdf15448",
+   "url": "https://stackoverflow.com/questions/28212380/why-docker-container-exits-immediately",
+   "title": "Why docker container exits immediately - Stack Overflow",
+   "text": "Jan 29, 2015 \u00b7 Docker container terminates immediately when it did not have any foreground process that helps to connect to user terminal. For example, there is no web server up running in that container.",
+   "published": null,
+   "tokens": 51
+  },
+  {
+   "id": "f6c82c6b",
+   "url": "https://stackoverflow.com/questions/28212380/why-docker-container-exits-immediately",
+   "title": "Why docker container exits immediately - Stack Overflow",
+   "text": "Jan 29, 2015 \u00b7 Docker container terminates immediately when it did not have any foreground process that helps to connect to user terminal.",
+   "published": null,
+   "tokens": 35
+  },
+  {
+   "id": "c3045521",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "When a Docker container exits immediately, start with status, logs, exit code, command, and entrypoint.",
+   "published": "2026-10-16",
+   "tokens": 26
+  },
+  {
+   "id": "3733813a",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "A Docker container that exits seconds after launch can stop an application, break a deployment, and leave you staring at an unhelpful status message. The container may appear healthy during creation, then disappear from the running list before you can inspect it.\n\nThe frustrating part is that \u201cexited\u201d describes the result, not the cause. Your main process may have finished normally, crashed, received an invalid command, or lacked required configuration. Restarting it repeatedly can hide the useful evidence and create noisy alerts.",
+   "published": "2026-10-16",
+   "tokens": 134
+  },
+  {
+   "id": "46525324",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-container-exits-immediately-docker/view",
+   "title": "How to Fix 'Container Exits Immediately' Issues in Docker",
+   "text": "## Summary\nWhen a Docker container exits immediately, start by checking the exit code and logs with `docker inspect` and `docker logs`.",
+   "published": "2026-01-25",
+   "tokens": 34
+  },
+  {
+   "id": "d444c753",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-container-exits-immediately-docker/view",
+   "title": "How to Fix 'Container Exits Immediately' Issues in Docker",
+   "text": "## Summary\nWhen a Docker container exits immediately, start by checking the exit code and logs with `docker inspect` and `docker logs`. The most common causes are: processes running in background mode instead of foreground, missing dependencies or environment variables, permission issues with entrypoint scripts, and commands that complete successfully but are expected to keep running. Debug interactively by overriding the entrypoint or command to get a shell, then manually run your startup commands to see the actual error. Once you identify the issue, fix it in your Dockerfile and test again.",
+   "published": "2026-01-25",
+   "tokens": 150
+  },
+  {
+   "id": "81d2fe65",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "## TL;DR\nA Docker container exits immediately when its main process finishes, crashes, or cannot start.",
+   "published": "2026-10-16",
+   "tokens": 26
+  },
+  {
+   "id": "6318fc8e",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "A Docker container that exits seconds after launch can stop an application, break a deployment, and leave you staring at an unhelpful status message.",
+   "published": "2026-10-16",
+   "tokens": 38
+  },
+  {
+   "id": "f61f85b5",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-container-exits-immediately-docker/view",
+   "title": "How to Fix 'Container Exits Immediately' Issues in Docker",
+   "text": "You run `docker run` or `docker compose up`, the container starts briefly, then immediately exits. You check `docker ps` and see nothing running. This is one of the most frustrating Docker issues because there is often no obvious error message. This guide walks through the common causes and how to fix them.\n\n## Quick Diagnosis Steps\nFirst, gather information about what happened:",
+   "published": "2026-01-25",
+   "tokens": 96
+  },
+  {
+   "id": "443d9f2f",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "Those checks preserve the most useful status and process evidence. After containment, work from the confirmed symptom toward the root cause.\n\nWhen a Docker container exits immediately, start with status, logs, exit code, command, and entrypoint. Then check configuration, mounts, dependencies, resources, architecture, and security controls.\n\nKeep containment separate from correction, and place verification immediately after the fix. Finally, turn the confirmed cause into owned tasks, tested deployment checks, maintained knowledge, and visible prevention work.",
+   "published": "2026-10-16",
+   "tokens": 141
+  },
+  {
+   "id": "878f5e3c",
+   "url": "https://ones.com/blog/why-is-my-docker-container-exiting-immediately-causes-and-fixes/",
+   "title": "Why Is My Docker Container Exiting Immediately? Causes and Fixes",
+   "text": "## TL;DR\nA Docker container exits immediately when its main process finishes, crashes, or cannot start. Diagnose by checking logs, exit codes, and configuration before applying fixes.",
+   "published": "2026-10-16",
+   "tokens": 46
+  },
+  {
+   "id": "b85b966d",
+   "url": "https://stackoverflow.com/a/31143261",
+   "title": "Why docker container exits immediately - Stack Overflow",
+   "text": "@am17torres right, sorry let me clarify my confusing question; d is detached and i is interactive, so the combination of d and i is confusing to me. I th\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "fc5e2384",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-container-exits-immediately-docker/view",
+   "title": "How to Fix 'Container Exits Immediately' Issues in Docker",
+   "text": "You run `docker run` or `docker compose up`, the container starts briefly, then immediately exits.",
+   "published": "2026-01-25",
+   "tokens": 25
+  },
+  {
+   "id": "6a9a8710",
+   "url": "https://stackoverflow.com/a/31143261",
+   "title": "Why docker container exits immediately - Stack Overflow",
+   "text": "@am17torres right, sorry let me clarify my confusing question; d is detached and i is interactive, so the combination of d and i is confusing to me.",
+   "published": null,
+   "tokens": 37
+  }
+ ],
+ "how to pick a chunk size for RAG": [
+  {
+   "id": "42edc771",
+   "url": "https://tools.its-tahir.com/guides/rag-chunk-size",
+   "title": "RAG Chunk Size and Overlap: How to Choose",
+   "text": "The chunk is the unit you search and the unit you pay for, so its size changes three things:",
+   "published": "2026-10-11",
+   "tokens": 23
+  },
+  {
+   "id": "ffedd37d",
+   "url": "https://tools.its-tahir.com/guides/rag-chunk-size",
+   "title": "RAG Chunk Size and Overlap: How to Choose",
+   "text": "## Questions people ask\n## ### What is a good chunk size for RAG?\nFor mixed documentation, about 512 tokens with 10% overlap is a reasonable first setting.",
+   "published": "2026-10-11",
+   "tokens": 39
+  },
+  {
+   "id": "59230c81",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "## Takeaways\n- Chunking is a core RAG design decision \u2014 bad chunks mean bad retrieval, regardless of how good your LLM is.\n- **Characters \u2260 tokens.** Always think in tokens when sizing chunks. 500 characters \u2248 125 tokens.\n- **Start with recursive chunking** at 200\u2013400 tokens with 10\u201315% overlap. It handles most document types well.\n- Use **semantic chunking** when documents shift topics without structural markers like headers.\n- Reserve **LLM chunking** for high-value documents \u2014 the quality jump is real, but so is the cost.",
+   "published": "2026-02-23",
+   "tokens": 133
+  },
+  {
+   "id": "5def95c3",
+   "url": "https://tools.its-tahir.com/guides/rag-chunk-size",
+   "title": "RAG Chunk Size and Overlap: How to Choose",
+   "text": "Chunking is cutting your documents into pieces before you embed them. In retrieval-augmented generation (RAG), each chunk gets its own embedding (a vector that represents its meaning), a question is matched against those vectors, and the best few chunks are pasted into the prompt. The chunk is the unit you search and the unit you pay for, so its size changes three things:",
+   "published": "2026-10-11",
+   "tokens": 94
+  },
+  {
+   "id": "0e6c83c5",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "# How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)\n## What Is Chunking?\nWhen you build a RAG (Retrieval-Augmented Generation) system, you can't feed an entire 200-page document into an LLM at once.\n[...]\nChunking is that splitting step.",
+   "published": "2026-02-23",
+   "tokens": 66
+  },
+  {
+   "id": "b8ebb3c8",
+   "url": "https://www.pick.de/",
+   "title": "Startseite",
+   "text": "## \u00dcber PICK\n## Qualit\u00e4t\n## Salamigeheimnis\n# Leckere Rezepte aus der PICK Welt\nSalami-Sandwich \u2013 but make it fancy! Wir sind immer wieder erstaunt, wie kreativ und vielseitig unsere Original Ungarische PICK Salami eingesetzt werden kann. Ein gew\u00f6hnliches Salami-Sandwich schmeckt zwar toll, originell ist es aber nicht unbedingt. Trickytine...\n\nVielfalt am Spie\u00df Manchmal muss es einfach schnell gehen. Es k\u00fcndigt sich ganz spontan Besuch an oder man m\u00f6chte einfach einen gem\u00fctlichen Abend gemeinsam verbringen, ohne f\u00fcr das Essen einen gro\u00dfen Aufwand betreiben zu m\u00fcssen. Sabine vom Blog...",
+   "published": "2026-08-07",
+   "tokens": 148
+  },
+  {
+   "id": "df55ed57",
+   "url": "https://tools.its-tahir.com/guides/rag-chunk-size",
+   "title": "RAG Chunk Size and Overlap: How to Choose",
+   "text": "## Questions people ask\n## ### What is a good chunk size for RAG?\nFor mixed documentation, about 512 tokens with 10% overlap is a reasonable first setting. A 2025 study of chunk sizes across six datasets found 64 to 128 tokens best for short factual answers and 512 to 1,024 for questions that need context. Test two or three sizes on real questions from your own documents before you settle.",
+   "published": "2026-10-11",
+   "tokens": 98
+  },
+  {
+   "id": "192d04c1",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "# How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)\n## What Is Chunking?\nWhen you build a RAG (Retrieval-Augmented Generation) system, you can't feed an entire 200-page document into an LLM at once.",
+   "published": "2026-02-23",
+   "tokens": 56
+  },
+  {
+   "id": "80b22210",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "## Takeaways\n- Chunking is a core RAG design decision \u2014 bad chunks mean bad retrieval, regardless of how good your LLM is.",
+   "published": "2026-02-23",
+   "tokens": 31
+  },
+  {
+   "id": "3bd3fda0",
+   "url": "https://www.pick.de/",
+   "title": "Startseite",
+   "text": "# EINZIGARTIG. EHRLICH. EINFACH PICK.\nWir sind stolz auf die lange Tradition, auf die wir zur\u00fcck blicken k\u00f6nnen. Bereits seit mehr als 150 Jahren stellt PICK hochwertigste ungarische Spezialit\u00e4ten her und gelangte durch seine Original Ungarische Salami zu weltweitem Ruhm. Als eine der st\u00e4rksten Marken in Ungarn sehen wir uns in der Verantwortung qualitativ hochwertige und ausgezeichnete Lebensmittel anzubieten.",
+   "published": "2026-08-07",
+   "tokens": 104
+  },
+  {
+   "id": "59beaaa1",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "# How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)\n## What Is Chunking?\nWhen you build a RAG (Retrieval-Augmented Generation) system, you can't feed an entire 200-page document into an LLM at once. So you split it into smaller pieces \u2014 **chunks** \u2014 store them in a vector database, and retrieve only the relevant ones at query time.\n\nChunking is that splitting step. It sounds simple. It isn't.",
+   "published": "2026-02-23",
+   "tokens": 105
+  },
+  {
+   "id": "e68ff972",
+   "url": "https://www.pick.de/",
+   "title": "Startseite",
+   "text": "## \u00dcber PICK\n## Qualit\u00e4t\n## Salamigeheimnis\n# Leckere Rezepte aus der PICK Welt\nSalami-Sandwich \u2013 but make it fancy!",
+   "published": "2026-08-07",
+   "tokens": 29
+  },
+  {
+   "id": "17cde4c2",
+   "url": "https://www.pick.de/",
+   "title": "Startseite",
+   "text": "EINFACH PICK.",
+   "published": "2026-08-07",
+   "tokens": 4
+  },
+  {
+   "id": "b2d9de3d",
+   "url": "https://ashishsinghal.dev/insights/rag/chunking-strategies",
+   "title": "How to Choose Chunk Size for RAG (With 7 Chunking Strategies & Trade-offs)",
+   "text": "## Takeaways\n- Chunking is a core RAG design decision \u2014 bad chunks mean bad retrieval, regardless of how good your LLM is.\n- **Characters \u2260 tokens.** Always think in tokens when sizing chunks.\n[...]\n- **Start with recursive chunking** at 200\u2013400 tokens with 10\u201315% overlap.",
+   "published": "2026-02-23",
+   "tokens": 69
+  }
+ ],
+ "is it safe to store a JWT in localStorage": [
+  {
+   "id": "28f5c17c",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "### Introduction\nJSON Web Tokens (JWT) are widely used for authentication in modern web applications. They help verify user identity without storing session data on the server. But a common question among developers is: **\u201cWhere should I store my JWT token \u2014 in localStorage or in cookies?\u201d**\n\nThis guide will explain both approaches in **simple words**, discuss their **security implications**, and help you choose the best method for your **Next.js**, **React**, **Angular**, or **Node.js** app. You\u2019ll also see examples and best practices for keeping JWTs safe from attacks.",
+   "published": "2025-10-08",
+   "tokens": 145
+  },
+  {
+   "id": "677185ed",
+   "url": "https://stackoverflow.com/questions/71815202/is-it-safe-and-convenient-to-store-jwt-token-in-localstorage-or-cookies-and-to-s",
+   "title": "Is it safe and convenient to store jwt token in Localstorage ...",
+   "text": "Apr 10, 2022 \u00b7 It's not secure to store JWT in localStorage nor in sessionStorage. As they are public and every script can read them - XSS attack. If your site is vulnerable to XSS attack, the attacker may read JWT and act on behalf of real user as long as the JWT is valid. You could store it in HttpOnly SameSite cookie.",
+   "published": null,
+   "tokens": 81
+  },
+  {
+   "id": "019846b3",
+   "url": "https://baike.baidu.com/item/safe/16040763",
+   "title": "safe\uff08\u82f1\u8bed\u5355\u8bcd\uff09_\u767e\u5ea6\u767e\u79d1",
+   "text": "safe \u662f\u82f1\u8bed\u591a\u8bcd\u6027\u8bcd\u6c47\uff0c\u517c\u5177\u5f62\u5bb9\u8bcd\u3001\u540d\u8bcd\u3001\u611f\u53f9\u8bcd\u53ca\u526f\u8bcd\u7528\u6cd5\uff0c\u82f1\u5f0f\u53ca\u7f8e\u5f0f\u53d1\u97f3\u5747\u4e3a [se\u026af]\u3002 \u4f5c\u5f62\u5bb9\u8bcd\u65f6\u610f\u4e3a\u201c\u5b89\u5168\u7684\u201d\u201c\u65e0\u98ce\u9669\u7684\u201d\uff0c \u2026",
+   "published": null,
+   "tokens": 18
+  },
+  {
+   "id": "fd0b11a6",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "```plaintext\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0NSIsImVtYWlsIjoiZXhhbXBsZUBkb21haW4uY29tIn0.uKkhH8QNUZKJfRHF1a_jkXfVZhEN9eCMo64hO_xXYYA\n```\nNow, let\u2019s explore where and how to store it securely.\n\n## Option 1. Storing JWT in localStorage\n### What is localStorage?\n`localStorage` is a built-in browser storage system that stores key-value pairs on the client side. Data saved here persists even after refreshing or closing the browser.\n\n**Example**",
+   "published": "2025-10-08",
+   "tokens": 117
+  },
+  {
+   "id": "8ef455e2",
+   "url": "https://www.besthub.dev/articles/why-storing-jwt-in-localstorage-is-no-longer-safe-and-what-to-use-instead-5adbfec6e37c",
+   "title": "Why Storing JWT in localStorage Is No Longer Safe and What to Use Instead",
+   "text": "## Why storing JWTs in localStorage is insecure\nCross\u2011Site Scripting (XSS) allows an attacker\u2011controlled script to run with the same privileges as the page\u2019s own JavaScript.\nBecause `localStorage` is accessible to any script running in the origin, a successful XSS injection can read the stored token and exfiltrate it to a remote server, giving the attacker full impersonation rights on protected APIs.",
+   "published": "2026-01-01",
+   "tokens": 101
+  },
+  {
+   "id": "67f58549",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "```js\n// Store token\nlocalStorage.setItem('token', jwtToken);\n// Retrieve token\nconst token = localStorage.getItem('token');\n```\n### \u2705 Advantages of Using localStorage\n\n1. **Easy to Use** \u2013 Simple JavaScript API for storing and retrieving tokens.\n2. **Persistent Storage** \u2013 Tokens stay in the browser even after the page reloads or browser restarts.\n3. **Framework Independent** \u2013 Works with any front-end framework like React, Angular, or Vue.",
+   "published": "2025-10-08",
+   "tokens": 112
+  },
+  {
+   "id": "eb8693ca",
+   "url": "https://www.besthub.dev/articles/why-storing-jwt-in-localstorage-is-no-longer-safe-and-what-to-use-instead-5adbfec6e37c",
+   "title": "Why Storing JWT in localStorage Is No Longer Safe and What to Use Instead",
+   "text": "**0**Useful\n\n**23**Views\n\n**3 min**Read\n\n**\u2014**No ratings\n\n## Why storing JWTs in localStorage is insecure\nCross\u2011Site Scripting (XSS) allows an attacker\u2011controlled script to run with the same privileges as the page\u2019s own JavaScript. Because `localStorage` is accessible to any script running in the origin, a successful XSS injection can read the stored token and exfiltrate it to a remote server, giving the attacker full impersonation rights on protected APIs.",
+   "published": "2026-01-01",
+   "tokens": 116
+  },
+  {
+   "id": "76466c67",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "But a common question among developers is: **\u201cWhere should I store my JWT token \u2014 in localStorage or in cookies?\u201d**",
+   "published": "2025-10-08",
+   "tokens": 29
+  },
+  {
+   "id": "a64a4a88",
+   "url": "https://stackoverflow.com/questions/71815202/is-it-safe-and-convenient-to-store-jwt-token-in-localstorage-or-cookies-and-to-s",
+   "title": "Is it safe and convenient to store jwt token in Localstorage ...",
+   "text": "Apr 10, 2022 \u00b7 It's not secure to store JWT in localStorage nor in sessionStorage.",
+   "published": null,
+   "tokens": 21
+  },
+  {
+   "id": "dbcffb61",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "## Option 1.\nStoring JWT in localStorage",
+   "published": "2025-10-08",
+   "tokens": 10
+  },
+  {
+   "id": "78d97654",
+   "url": "https://www.c-sharpcorner.com/article/how-to-store-jwt-token-securely-in-localstorage-vs-cookies",
+   "title": "How to Store JWT Token Securely in LocalStorage vs Cookies",
+   "text": "```js\n// Store token\nlocalStorage.setItem('token', jwtToken);\n// Retrieve token\nconst token = localStorage.getItem('token');\n```\n### \u2705 Advantages of Using localStorage\n1. **Easy to Use** \u2013 Simple JavaScript API for storing and retrieving tokens.",
+   "published": "2025-10-08",
+   "tokens": 62
+  }
+ ],
+ "how to find a memory leak in a python program": [
+  {
+   "id": "94dabd12",
+   "url": "https://gist.github.com/showell/7793101",
+   "title": "Python program to extract data structures from handlebars templates",
+   "text": "- Save showell/7793101 to your computer and use it in GitHub Desktop.\n\nPython program to extract data structures from handlebars templates",
+   "published": "2013-12-04",
+   "tokens": 35
+  },
+  {
+   "id": "eb312b64",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "Below are the Python memory leak detection tools that tend to cover the vast majority of real-world cases, with minimal working examples you can drop into a project.\n\n### tracemalloc\n`tracemalloc` is the best starting point for most developers because it is built into the standard library and gives you file-and-line attribution for Python memory allocation. It won't catch every native allocation, but it is excellent at finding which parts of your code are allocating growing memory.",
+   "published": "2026-07-10",
+   "tokens": 122
+  },
+  {
+   "id": "3c253b61",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "### How do you detect a memory leak in Python?\nWatch memory over time rather than at a single point, then confirm the trend inside your program with a short `tracemalloc` loop that prints `tracemalloc.get_traced_memory()` every few hundred iterations. If the current value keeps rising after you call `gc.collect()`, you have a real leak rather than collectible garbage.",
+   "published": "2026-07-10",
+   "tokens": 93
+  },
+  {
+   "id": "098ddaa5",
+   "url": "https://www.geeksforgeeks.org/python/diagnosing-and-fixing-memory-leaks-in-python/",
+   "title": "Diagnosing and Fixing Memory Leaks in Python",
+   "text": "Memory leaks in Python can occur when objects that are no longer being used are not correctly deallocated by the garbage collector. This can result in the application using more and more memory over time, potentially leading to degraded performance and even crashing. In this article, we will explore how to diagnose and fix memory leaks in Python.\n\n## How to Diagnose Memory Leaks in Python\nThere are several tools that can be used to diagnose memory leaks in Python. Here are a few options:",
+   "published": "2023-01-21",
+   "tokens": 123
+  },
+  {
+   "id": "985ee5b2",
+   "url": "https://www.geeksforgeeks.org/python/diagnosing-and-fixing-memory-leaks-in-python/",
+   "title": "Diagnosing and Fixing Memory Leaks in Python",
+   "text": "Memory leaks in Python can occur when objects that are no longer being used are not correctly deallocated by the garbage collector.\n[...]\nIn this article, we will explore how to diagnose and fix memory leaks in Python.\n## How to Diagnose Memory Leaks in Python\nThere are several tools that can be used to diagnose memory leaks in Python.",
+   "published": "2023-01-21",
+   "tokens": 85
+  },
+  {
+   "id": "f02e09df",
+   "url": "http://stackoverflow.com/a/19148616",
+   "title": "c - Memory leak in removehead function - Stack Overflow",
+   "text": "Hey everyone I am getting a memory leak in my remove head function. I think it could be that im not freeing the head but I can't seem to find the correct\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "59ded94d",
+   "url": "http://stackoverflow.com/a/19148616",
+   "title": "c - Memory leak in removehead function - Stack Overflow",
+   "text": "Hey everyone I am getting a memory leak in my remove head function.",
+   "published": null,
+   "tokens": 17
+  },
+  {
+   "id": "304d4838",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "### How do you detect a memory leak in Python?\nWatch memory over time rather than at a single point, then confirm the trend inside your program with a short `tracemalloc` loop that prints `tracemalloc.get_traced_memory()` every few hundred iterations.",
+   "published": "2026-07-10",
+   "tokens": 63
+  },
+  {
+   "id": "7f6ae5d7",
+   "url": "https://www.geeksforgeeks.org/python/diagnosing-and-fixing-memory-leaks-in-python/",
+   "title": "Diagnosing and Fixing Memory Leaks in Python",
+   "text": "## How to Fix Memory Leaks in Python",
+   "published": "2023-01-21",
+   "tokens": 9
+  },
+  {
+   "id": "953d8d58",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "### What are the best tools to find a Python memory leak?\n`tracemalloc` is the best starting point because it ships with the standard library and gives file-and-line attribution.",
+   "published": "2026-07-10",
+   "tokens": 45
+  },
+  {
+   "id": "55797adb",
+   "url": "https://gist.github.com/showell/7793101",
+   "title": "Python program to extract data structures from handlebars templates",
+   "text": "Python program to extract data structures from handlebars templates",
+   "published": "2013-12-04",
+   "tokens": 17
+  },
+  {
+   "id": "9699c10e",
+   "url": "https://docs.python.org/3/library/tracemalloc.html",
+   "title": "tracemalloc \u2014 Trace memory allocations",
+   "text": "```\nimport tracemalloc\ntracemalloc.start()\n# ... start your application ...\nsnapshot1 = tracemalloc.take_snapshot()\n# ... call the function leaking memory ...\nsnapshot2 = tracemalloc.take_snapshot()\ntop_stats = snapshot2.compare_to(snapshot1, 'lineno')\nprint(\"[ Top 10 differences ]\")\nfor stat in top_stats[:10]:\n    print(stat)\n```\nExample of output before/after running some tests of the Python test suite:",
+   "published": "2026-12-08",
+   "tokens": 102
+  },
+  {
+   "id": "be2b0ee5",
+   "url": "https://www.geeksforgeeks.org/python/diagnosing-and-fixing-memory-leaks-in-python/",
+   "title": "Diagnosing and Fixing Memory Leaks in Python",
+   "text": "```\nFilename: c:\\Users\\siddhesh\\demo.py\nLine #    Mem usage    Increment  Occurrences   Line Contents\n=============================================================\n     3     21.9 MiB     21.9 MiB           1   @profile\n     4                                         def my_function():\n     5     29.6 MiB      7.6 MiB           1      a = [1] * (10 ** 6)\n     6     37.2 MiB      7.6 MiB           1      b = [2] * (10 ** 6)\n     7     29.6 MiB     -7.6 MiB           1      del a\n     8     21.9 MiB     -7.6 MiB           1      del b\n```\n## How to Fix Memory Leaks in Python",
+   "published": "2023-01-21",
+   "tokens": 145
+  },
+  {
+   "id": "a4200c4e",
+   "url": "https://www.geeksforgeeks.org/python/diagnosing-and-fixing-memory-leaks-in-python/",
+   "title": "Diagnosing and Fixing Memory Leaks in Python",
+   "text": "Once you have identified the source of a memory leak in your Python code, there are a few strategies that you can use to fix it.\n\n### Deallocate Unused Objects\nOne of the most common causes of memory leaks in Python is the retention of objects that are no longer being used. This can occur when an object is referenced by another object, but the reference is never removed. As a result, the garbage collector is unable to deallocate the unused object, leading to a memory leak.",
+   "published": "2023-01-21",
+   "tokens": 120
+  },
+  {
+   "id": "fb2d3eb5",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "### What are the best tools to find a Python memory leak?\n`tracemalloc` is the best starting point because it ships with the standard library and gives file-and-line attribution. Reach for `memory_profiler` when you want line-by-line usage inside a function, `objgraph` when you suspect reference cycles or listener registries, `memray` when C extensions or native allocations are involved, and the `gc` module when you need to surface uncollectable cycles.",
+   "published": "2026-07-10",
+   "tokens": 115
+  },
+  {
+   "id": "9fd35144",
+   "url": "https://www.browserless.io/blog/python-memory-leak",
+   "title": "Python Memory Leak: How to Detect and Fix It Fast",
+   "text": "Below are the Python memory leak detection tools that tend to cover the vast majority of real-world cases, with minimal working examples you can drop into a project.",
+   "published": "2026-07-10",
+   "tokens": 42
+  }
+ ],
+ "latest node.js LTS version": [
+  {
+   "id": "f7ad5352",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "That typically means upgrading once every two to three years for conservative teams, or tracking each Active LTS window for teams that want the latest performance and V8 improvements.\n[...]\n**Q3: Does my .nvmrc file guarantee the same Node.js version in CI as locally?**",
+   "published": "2026-11-30",
+   "tokens": 68
+  },
+  {
+   "id": "940905bd",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "## Understanding the Node.js LTS and Release Lifecycle\nNode.js ships a new major version every six months -- one in April, one in October. The catch: not all releases are created equal. Odd-numbered major versions (the October releases) are **Current** releases that live for roughly six to eight months and are never promoted to LTS. Even-numbered major versions (the April releases) are the ones that matter for production -- they enter **Long-Term Support (LTS)** in October of the same year and receive official support for 30 months total.\n\nThose 30 months break into two phases:",
+   "published": "2026-11-30",
+   "tokens": 146
+  },
+  {
+   "id": "d53461a1",
+   "url": "https://techearl.com/nodejs-lts-vs-current",
+   "title": "Node.js LTS Version Now: Node 26 (LTS vs Current)",
+   "text": "```yaml\nname: CI\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        node: ['24', '26']\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with:\n          node-version: ${{ matrix.node }}\n          cache: npm\n      - run: npm ci\n      - run: npm test\n```",
+   "published": "2026-05-30",
+   "tokens": 99
+  },
+  {
+   "id": "c9c56fc0",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "A reasonable cadence is: follow Active LTS releases, and give yourself a few months after a new LTS lands to evaluate it before migrating. That typically means upgrading once every two to three years for conservative teams, or tracking each Active LTS window for teams that want the latest performance and V8 improvements. The key signal is the transition from Active to Maintenance -- that is when you should have an upgrade already tested and scheduled.\n\n**Q3: Does my .nvmrc file guarantee the same Node.js version in CI as locally?**",
+   "published": "2026-11-30",
+   "tokens": 135
+  },
+  {
+   "id": "d5e8e5e9",
+   "url": "https://nodejs.org/en/download",
+   "title": "Download Node.js\u00ae",
+   "text": "# Download Node.js\u00ae\nGet Node.js\u00ae using with\n\nOr get a prebuilt Node.js\u00ae for running a architecture.\n\nRead the changelog or blog post for this version.\n\nLearn more about Node.js releases, including the release schedule and LTS status.\n\nLearn how to verify signed SHASUMS.",
+   "published": "2018-03-29",
+   "tokens": 68
+  },
+  {
+   "id": "0c98f47f",
+   "url": "https://nodejs.org/en/download",
+   "title": "Download Node.js\u00ae",
+   "text": "# Download Node.js\u00ae\nGet Node.js\u00ae using with\nOr get a prebuilt Node.js\u00ae for running a architecture.\n[...]\nLearn more about Node.js releases, including the release schedule and LTS status.",
+   "published": "2018-03-29",
+   "tokens": 47
+  },
+  {
+   "id": "e31715ae",
+   "url": "https://docs.antora.org/antora/latest/install-and-run-quickstart/",
+   "title": "Install and Run Antora Quickstart",
+   "text": "This command should return a suitable Node.js LTS version number. For example:\n\n$ node --version\nv26.13.1\n\nIf you have a suitable version of Node.js installed on your machine, you\u2019re ready to install Antora.\n\nIf **no version number is displayed in your terminal**, you\u2019ll need to install Node.js.\nIf you have Node.js installed, **but it isn\u2019t the active or current LTS version**, you\u2019ll need to upgrade Node.js.",
+   "published": null,
+   "tokens": 103
+  },
+  {
+   "id": "d1ec513d",
+   "url": "https://nodejs.org/en/blog/release/v24.11.0",
+   "title": "Node.js 24.11.0 (LTS)",
+   "text": "# Node.js 24.11.0 (LTS)\nRichard Lau\n[...]\nthat the release is LTS, no further changes from Node.js 24.10.0 are included.",
+   "published": "2025-10-28",
+   "tokens": 30
+  },
+  {
+   "id": "cb2c407f",
+   "url": "https://nodejs.org/en/blog/release/v24.11.0",
+   "title": "Node.js 24.11.0 (LTS)",
+   "text": "# Node.js 24.11.0 (LTS)\nRichard Lau\n\nThis release marks the transition of Node.js 24.x into Long Term Support (LTS) with the codename 'Krypton'. It will continue to receive updates through to the end of April 2028.\n\nOther than updating metadata, such as the `process.release` object, to reflect\nthat the release is LTS, no further changes from Node.js 24.10.0 are included.",
+   "published": "2025-10-28",
+   "tokens": 94
+  },
+  {
+   "id": "e3384191",
+   "url": "https://docs.antora.org/antora/latest/install-and-run-quickstart/",
+   "title": "Install and Run Antora Quickstart",
+   "text": "We recommend using nvm to install or upgrade Node.js, though you\u2019re free to take a different path.\nYou can install the active (aka latest) LTS version of Node.js using nvm by running `nvm install --lts`.\n\nFollow one of the guides listed below to learn how to install nvm, then use it to install or upgrade Node.js on your platform.\n\nTo generate documentation sites with Antora, you need the Antora command line interface (CLI) and the Antora site generator.\nTo install Antora, begin by making a new directory for your site named *docs-site* and switch to it.\n\n$ mkdir docs-site && cd docs-site",
+   "published": null,
+   "tokens": 149
+  },
+  {
+   "id": "61715b11",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "## Understanding the Node.js LTS and Release Lifecycle\nNode.js ships a new major version every six months -- one in April, one in October.",
+   "published": "2026-11-30",
+   "tokens": 35
+  },
+  {
+   "id": "0ba132c3",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "## How To Check Your Node.js Version\nThe fastest way to check your Node.js version on any platform:",
+   "published": "2026-11-30",
+   "tokens": 25
+  },
+  {
+   "id": "30119ec9",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "```\n# With nvm (Node Version Manager)\nnvm current          # show active version\nnvm ls               # list all installed versions\nnvm ls-remote        # list all available versions\nnvm use --lts        # switch to latest LTS\n# With fnm (Fast Node Manager, cross-platform)\nfnm current\nfnm list\nfnm use --lts\n```",
+   "published": "2026-11-30",
+   "tokens": 78
+  },
+  {
+   "id": "14d51ecb",
+   "url": "https://techearl.com/nodejs-lts-vs-current",
+   "title": "Node.js LTS Version Now: Node 26 (LTS vs Current)",
+   "text": "```bash\n# Latest LTS\nnvm install --lts\nnvm use --lts\n```",
+   "published": "2026-05-30",
+   "tokens": 14
+  },
+  {
+   "id": "c4c8accf",
+   "url": "https://versionlog.com/nodejs/",
+   "title": "Node.js Latest Version - Support Lifecycle, LTS & EOL",
+   "text": "- The `npm` CLI starts printing warnings when it detects an unsupported Node.js version at install time.\n\nThe Node.js ecosystem moves faster than most runtimes. A version that was current eighteen months ago can feel very far behind today. Most teams find that staying within one or two major versions of the current LTS is the sustainable baseline -- it keeps upgrade steps small and tooling compatible.\n\n## How To Check Your Node.js Version\nThe fastest way to check your Node.js version on any platform:",
+   "published": "2026-11-30",
+   "tokens": 127
+  }
+ ],
+ "what's new in python 3.14": [
+  {
+   "id": "5db23d56",
+   "url": "https://docs.python.org/3/whatsnew/3.14.html",
+   "title": "What\u2019s new in Python 3.14",
+   "text": "# What\u2019s new in Python 3.14\n- Editors:\n  Adam Turner and Hugo van Kemenade\n\nThis article explains the new features in Python 3.14, compared to 3.13. Python 3.14 was released on 7 October 2025. For full details, see the changelog.\n\n## Summary \u2013 Release highlights\nPython 3.14 is a stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library. The biggest changes include template string literals, deferred evaluation of annotations, and support for subinterpreters in the standard library.",
+   "published": "2010-03-14",
+   "tokens": 141
+  },
+  {
+   "id": "085200e1",
+   "url": "https://pythonresources.com/guides/python-3-14-whats-new/",
+   "title": "Python 3.14: What\u2019s New and Should You Upgrade?",
+   "text": "## 3.14 or 3.15?\n3.15 was released on 9 October 2026 with lazy imports and a faster experimental JIT; see Python 3.14 vs 3.15 and what is new in 3.15.\n[...]\nIf you are on 3.12 or older, 3.14 is a sound target; see Python 3.12 end of life.\n## How to try it\nWith uv: `uv python install 3.14`, then `uv run --python 3.14 python`.",
+   "published": "2026-11-04",
+   "tokens": 82
+  },
+  {
+   "id": "4cabf93a",
+   "url": "https://docs.python.org/3/whatsnew/3.14.html",
+   "title": "What\u2019s new in Python 3.14",
+   "text": "### gc\n- **From Python 3.14.5 onwards:**\nPython 3.14.0-3.14.4 shipped with a new incremental garbage collector. However, due to a number of reports of significant memory pressure in production environments, it has been reverted back to the generational GC from 3.13. This is the GC now used in Python 3.14.5 and later.\n- **Previously in Python 3.14.0-3.14.4:**\nThe new incremental garbage collector means that maximum pause times are reduced by an order of magnitude or more for larger heaps. Because of this optimization, the meaning of the results of",
+   "published": "2010-03-14",
+   "tokens": 138
+  },
+  {
+   "id": "f35a9e41",
+   "url": "https://docs.python.org/3/whatsnew/3.14.html",
+   "title": "What\u2019s new in Python 3.14",
+   "text": "# What\u2019s new in Python 3.14\n- Editors:",
+   "published": "2010-03-14",
+   "tokens": 10
+  },
+  {
+   "id": "2d2749bb",
+   "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+   "title": "Python (programming language)",
+   "text": "54. \u2191 mattip (25 December 2023). \"PyPy v7.3.14 release\". *PyPy*. Archived from the original on 5 January 2024. Retrieved 5 January 2024.\n55. \u2191 Peterson, Benjamin (20 April 2020). \"Python 2.7.18, the last release of Python 2\". *Python Insider*. Archived from the original on 26 April 2020. Retrieved 27 April 2020.\n56. \u2191 \"Python 3.15.1, 3.14.9 and 3.13.17 are out\". *Python Insider*. 21 October 2026. Retrieved 24 October 2026.\n57. \u2191 \"Python Release Python 3.14.8\". *Python.org*. Retrieved 2 October 2026.\n58. \u2191 \"Status of Python versions\". *Python Developer's Guide*. Retrieved 1 October 2026.",
+   "published": "2001-10-29",
+   "tokens": 149
+  },
+  {
+   "id": "0cba4fc3",
+   "url": "https://docs.python.org/3.14/whatsnew/",
+   "title": "What\u2019s New in Python",
+   "text": "# What\u2019s New in Python\nThe \u201cWhat\u2019s New in Python\u201d series of essays takes tours through the most important changes between major Python versions. They are a \u201cmust read\u201d for anyone wishing to stay up-to-date after a new release.\n\nThe \u201cChangelog\u201d is an HTML version of the file built\nfrom the contents of the\nMisc/NEWS.d directory tree, which contains *all* nontrivial changes\nto Python for the current version.",
+   "published": "2010-03-14",
+   "tokens": 102
+  },
+  {
+   "id": "6c1a7bff",
+   "url": "https://realpython.com/courses/whats-new-python-314/",
+   "title": "What's New in Python 3.14",
+   "text": "Oct 7, 2025 \u00b7 Covers Python 3.14's key changes: free-threading, subinterpreters, t-strings, lazy annotations, new REPL features, and improved error messages.",
+   "published": null,
+   "tokens": 40
+  },
+  {
+   "id": "f14db5f8",
+   "url": "https://pythonresources.com/guides/python-3-14-whats-new/",
+   "title": "Python 3.14: What\u2019s New and Should You Upgrade?",
+   "text": "# Python 3.14: What\u2019s New and Should You Upgrade?\nWhat is new in Python 3.14: template strings, deferred annotations, supported free threading, multiple interpreters, zstd and what to check before upgrading.",
+   "published": "2026-11-04",
+   "tokens": 52
+  },
+  {
+   "id": "9400b1ea",
+   "url": "https://docs.python.org/3/whatsnew/3.14.html",
+   "title": "What\u2019s new in Python 3.14",
+   "text": "# What\u2019s new in Python 3.14\n- Editors:\n[...]\nThis article explains the new features in Python 3.14, compared to 3.13.\nPython 3.14 was released on 7 October 2025.\n[...]\n## Summary \u2013 Release highlights\nPython 3.14 is a stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library.",
+   "published": "2010-03-14",
+   "tokens": 88
+  },
+  {
+   "id": "c7c02ab6",
+   "url": "https://docs.python.org/3/whatsnew/3.14.html",
+   "title": "What\u2019s new in Python 3.14",
+   "text": "### gc\n- **From Python 3.14.5 onwards:**\nPython 3.14.0-3.14.4 shipped with a new incremental garbage collector.\n[...]\n- **Previously in Python 3.14.0-3.14.4:**",
+   "published": "2010-03-14",
+   "tokens": 40
+  },
+  {
+   "id": "e7095609",
+   "url": "https://betterstack.com/community/guides/scaling-python/python-3-14-new-features/",
+   "title": "What's New in Python 3.14",
+   "text": "After years of work, Python 3.14 is finally here with big changes that affect how you write and run Python code.\nThis release brings powerful new features like deferred annotation evaluation, built-in support for subinterpreters, and template string literals. **Python 3.14 is a major step forward**, adding new ideas while still keeping compatibility with older code in mind.",
+   "published": "2025-10-08",
+   "tokens": 94
+  },
+  {
+   "id": "122b8825",
+   "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+   "title": "Python (programming language)",
+   "text": "As of October 2026<sup>\\[update\\]</sup><sup>\\[41\\]</sup><sup>\\[56\\]</sup> such as 3.14.10, 3.14.9 and also 3.14.8 in the same month,<sup>\\[57\\]</sup> and since 3.14 official Android binary releases are available. All older 3.x versions had a security update down to  Python 3.10.22. Python 3.11 is, since October 2026, the oldest supported branch.<sup>\\[58\\]</sup> Python 3.15 adds e.g.  a new soft keyword, `lazy`, for lazy imports.<sup>\\[59\\]</sup>\n\n## Design philosophy and features",
+   "published": "2001-10-29",
+   "tokens": 122
+  },
+  {
+   "id": "716de8db",
+   "url": "https://betterstack.com/community/guides/scaling-python/python-3-14-new-features/",
+   "title": "What's New in Python 3.14",
+   "text": "## Final thoughts\nPython 3.14 is a big update that brings in features developers have been waiting on for years.",
+   "published": "2025-10-08",
+   "tokens": 28
+  },
+  {
+   "id": "8ce6875a",
+   "url": "https://docs.python.org/3.14/whatsnew/",
+   "title": "What\u2019s New in Python",
+   "text": "# What\u2019s New in Python\nThe \u201cWhat\u2019s New in Python\u201d series of essays takes tours through the most important changes between major Python versions.",
+   "published": "2010-03-14",
+   "tokens": 36
+  }
+ ],
+ "pytest latest release changelog": [
+  {
+   "id": "97700a21",
+   "url": "https://whatsnew.fyi/product/pytest",
+   "title": "pytest changelog \u2014 9.2.0, Oct 27, 2026 \u00b7 What's New",
+   "text": "Oct 27, 2026 \u00b7 Added a new faulthandler_exit_on_timeout configuration option set to false by default to let faulthandler interrupt the pytest process after a timeout in case of deadlock",
+   "published": null,
+   "tokens": 47
+  },
+  {
+   "id": "6014fbd4",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "### Trivial/Internal Changes\n## pytest 3.2.1 (2017-08-08)\n### Bug Fixes\n- Fixed small terminal glitch when collecting a single test item.\n[...]\n- Properly escape test names when setting `PYTEST_CURRENT_TEST` environment\n[...]\nIn particular this affects `pytest-xdist` users on the",
+   "published": "2018-10-15",
+   "tokens": 70
+  },
+  {
+   "id": "4a2069f2",
+   "url": "https://pypi.org/project/pytest/",
+   "title": "pytest",
+   "text": "For full documentation, including installation, tutorials and PDF documents, please see https://docs.pytest.org/en/stable/.\n\nPlease use the GitHub issue tracker to submit bugs or request features.\n\nConsult the Changelog page for fixes and enhancements of each version.\n\nOpen Collective is an online funding platform for open and transparent communities. It provides tools to raise money and share your finances in full transparency.\n\nIt is the platform of choice for individuals and companies that want to make one-time or monthly donations directly to the project.",
+   "published": "2010-11-25",
+   "tokens": 142
+  },
+  {
+   "id": "f9746b6b",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "### Trivial/Internal Changes\n## pytest 3.3.1 (2017-12-05)\n### Bug Fixes\n- Fix issue about `-p no:<plugin>` having no effect.\n[...]\n- Always escape null bytes when setting `PYTEST_CURRENT_TEST`.",
+   "published": "2018-10-15",
+   "tokens": 49
+  },
+  {
+   "id": "778c964c",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "### Trivial/Internal Changes\n## pytest 3.3.1 (2017-12-05)\n### Bug Fixes\n- Fix issue about `-p no:<plugin>` having no effect. (#2920)\n- Fix regression with warnings that contained non-strings in their arguments in Python 2. (#2956)\n- Always escape null bytes when setting `PYTEST_CURRENT_TEST`. (#2957)\n- Fix `ZeroDivisionError` when using the `testmon` plugin when no tests\nwere actually collected. (#2971)\n- Bring back `TerminalReporter.writer` as an alias to `TerminalReporter._tw`. This alias was removed by accident in the `3.3.0` release. (#2984)",
+   "published": "2018-10-15",
+   "tokens": 138
+  },
+  {
+   "id": "9a616bed",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "### Improved Documentation\n- Addition of towncrier for changelog management.",
+   "published": "2018-10-15",
+   "tokens": 19
+  },
+  {
+   "id": "2fd6bb93",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "### Trivial/Internal Changes\n## pytest 3.2.1 (2017-08-08)\n### Bug Fixes\n- Fixed small terminal glitch when collecting a single test item. (#2579)\n- Correctly consider `/` as the file separator to automatically mark plugin\nfiles for rewrite on Windows. (#2591)\n- Properly escape test names when setting `PYTEST_CURRENT_TEST` environment\nvariable. (#2644)\n- Fix error on Windows and Python 3.6+ when `sys.stdout` has been replaced\nwith a stream-like object which does not implement the full `io` module\nbuffer protocol. In particular this affects `pytest-xdist` users on the",
+   "published": "2018-10-15",
+   "tokens": 143
+  },
+  {
+   "id": "f017aab1",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "context manager form. (#2441)\n\n### Improved Documentation\n- Addition of towncrier for changelog management. (#2390)",
+   "published": "2018-10-15",
+   "tokens": 29
+  },
+  {
+   "id": "031426ff",
+   "url": "https://docs.pytest.org/en/stable/announce/index.html",
+   "title": "Release announcements\u00b6",
+   "text": "2 (compared to 2.7.2) pytest-2.7.2: bug fixes 2.7.2 (compared to 2.7.1) pytest-2.7.1: bug fixes 2.7.1 (compared to 2.7.0) pytest-2.7.0: fixes, features, speed improvements 2.7.0 (compared to 2.6.4) pytest-2.6.3: fixes and little improvements Changes 2.6.3 pytest-2.6.2: few fixes and cx_freeze support 2.6.2 pytest-2.6.1: fixes and new xfail feature Changes 2.6.1 pytest-2.6.0: shorter tracebacks, new warning system, test runner compat 2.6.0 pytest-2.5.2: fixes 2.5.2 pytest-2.5.1: fixes and new home page styling 2.5.1 pytest-2.5.0: now down to ZERO reported bugs! 2.5.0 pytest-2.4.2: colorama on w",
+   "published": "2015-01-01",
+   "tokens": 150
+  },
+  {
+   "id": "897a45f6",
+   "url": "https://pypi.org/project/pytest/",
+   "title": "pytest",
+   "text": "| Table of built distributions (wheels) for pytest 9.2.0 |  |  |  |  | \n|---|---|---|---|---|\n| File | Interpreter | ABI | Platform | Actions Reset | \n|---|---|---|---|---|\n| pytest-9.2.0-py3-none-any.whl | Python 3 | none | any | Details for pytest-9.2.0-py3-none-any.whl |\n\n**Total release size:** 2.2 MB",
+   "published": "2010-11-25",
+   "tokens": 77
+  },
+  {
+   "id": "421d0977",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "# Changelog\nVersions follow Semantic Versioning (`<major>.<minor>.<patch>`).\n\nBackward incompatible (breaking) changes will only be introduced in major versions\nwith advance notice in the **Deprecations** section of releases.",
+   "published": "2018-10-15",
+   "tokens": 57
+  },
+  {
+   "id": "fa195140",
+   "url": "https://docs.pytest.org/en/stable/announce/index.html",
+   "title": "Release announcements\u00b6",
+   "text": ".1.3 pytest-3.1.2 pytest-3.1.1 pytest-3.1.0 pytest-3.0.7 pytest-3.0.6 pytest-3.0.5 pytest-3.0.4 pytest-3.0.3 pytest-3.0.2 pytest-3.0.1 pytest-3.0.0 python testing sprint June 20th-26th 2016 Participants Sprint organisation, schedule Money / funding pytest-2.9.2 2.9.2 (compared to 2.9.1) pytest-2.9.1 2.9.1 (compared to 2.9.0) pytest-2.9.0 2.9.0 (compared to 2.8.7) pytest-2.8.7 2.8.7 (compared to 2.8.6) pytest-2.8.6 2.8.6 (compared to 2.8.5) pytest-2.8.5 2.8.5 (compared to 2.8.4) pytest-2.8.4 2.8.4 (compared to 2.8.3) pytest-2.8.3: bug fixes 2.8.3 (compared to 2.8.2) pytest-2.8.2: bug fixes 2.8.",
+   "published": "2015-01-01",
+   "tokens": 150
+  },
+  {
+   "id": "7b37e45d",
+   "url": "https://docs.pytest.org/en/stable/changelog.html",
+   "title": "Changelog\u00b6",
+   "text": "# Changelog\nVersions follow Semantic Versioning (`<major>.<minor>.<patch>`).",
+   "published": "2018-10-15",
+   "tokens": 19
+  },
+  {
+   "id": "6e3505b4",
+   "url": "https://watchchangelog.com/sources/pytest-releases",
+   "title": "pytest Releases",
+   "text": "Latest: 9.2.0 \u00b7 27 Oct 2026 - pytest 9.2.0 (2026-10-27) Removals and backward incompatible breaking changes #14716 : -c now raises a usage error for a path that does not exist, is a directory, or is in a format pytest has no loader for.",
+   "published": "2026-10-27",
+   "tokens": 59
+  }
+ ],
+ "hwo do i undo my last git comit but keep the changes": [
+  {
+   "id": "74f787c0",
+   "url": "https://www.oreilly.com/content/how-to-undo-your-last-commit/",
+   "title": "How do I undo my last comment in Git?",
+   "text": "Sometimes developers using Git make a commit with the best of intentions but then later experience regret.\nIn this video, experienced trainer Lorna Mitchell teaches you how to safely undo your newest Git commit and explains when it is appropriate to force push to the repository.",
+   "published": "2016-09-21",
+   "tokens": 70
+  },
+  {
+   "id": "681ba099",
+   "url": "https://www.geeksforgeeks.org/git/how-to-undo-last-commit-in-git/",
+   "title": "How to Undo Last Commit in Git?",
+   "text": "## Methods to Uncommit the Last Commit\n### Method 1: Using git reset\nThe git reset command is a powerful tool to uncommit changes.\nIt allows you to undo the last commit while optionally preserving the changes in your working directory.",
+   "published": "2024-05-31",
+   "tokens": 59
+  },
+  {
+   "id": "caa1f5fd",
+   "url": "https://www.geeksforgeeks.org/git/how-to-undo-last-commit-in-git/",
+   "title": "How to Undo Last Commit in Git?",
+   "text": "## Methods to Uncommit the Last Commit\n### Method 1: Using git reset\nThe git reset command is a powerful tool to uncommit changes. It allows you to undo the last commit while optionally preserving the changes in your working directory. There are two main options to consider:\n\n#### 1. Soft Reset (--soft)\nA soft reset undoes the last commit but keeps your changes in the staging area, making it easy to recommit them after making any necessary adjustments.",
+   "published": "2024-05-31",
+   "tokens": 114
+  },
+  {
+   "id": "886b9299",
+   "url": "https://stackoverflow.com/questions/22355612/how-to-undo-the-last-commit-in-git-but-keep-my-changes-as-unstaged",
+   "title": "How to undo the last commit in git, but keep my changes as ...",
+   "text": "Mar 12, 2014 \u00b7 In your case, if you want to go back 1 commit, you can use git reset --soft HEAD~ to point the branch at the parent commit of the current HEAD; your index and working directory will still contain your altered files.",
+   "published": null,
+   "tokens": 58
+  },
+  {
+   "id": "4ee4ad9f",
+   "url": "https://stackoverflow.com/questions/15772134/can-i-delete-or-undo-a-git-commit-but-keep-the-changes",
+   "title": "Can I delete (or undo) a git commit but keep the changes?",
+   "text": "Now that I'm done with the demo and back to work on my development branch, I would like to remove the \"temporary commit\" that I made while still preserving the changes I made.",
+   "published": null,
+   "tokens": 44
+  },
+  {
+   "id": "2d89fd07",
+   "url": "https://www.geeksforgeeks.org/git/how-to-undo-last-commit-in-git/",
+   "title": "How to Undo Last Commit in Git?",
+   "text": "## Conclusion\nUncommitting the last commit in Git can be necessary for various reasons, and Git provides multiple ways to handle this task effectively. Whether you need to keep your changes, modify the commit message, or discard the changes altogether, understanding these methods ensures you can manage your repository with confidence. Use git reset, git revert, or git commit --amend depending on your specific needs, and use the power of Git to maintain a clean and accurate project history.",
+   "published": "2024-05-31",
+   "tokens": 124
+  },
+  {
+   "id": "142eab48",
+   "url": "https://www.oreilly.com/content/how-to-undo-your-last-commit/",
+   "title": "How do I undo my last comment in Git?",
+   "text": "Sometimes developers using Git make a commit with the best of intentions but then later experience regret.",
+   "published": "2016-09-21",
+   "tokens": 27
+  },
+  {
+   "id": "23abe635",
+   "url": "https://stackoverflow.com/a/65578163",
+   "title": "Visual studio will not undo my git changes - Stack Overflow",
+   "text": "For some reason, my VS will not remove the files from changes view after \"undo changes\" : The actual changes are gone when I view a diff, but I want the \u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "b7c71ef0",
+   "url": "https://www.geeksforgeeks.org/git/how-to-undo-last-commit-in-git/",
+   "title": "How to Undo Last Commit in Git?",
+   "text": "## Conclusion\nUncommitting the last commit in Git can be necessary for various reasons, and Git provides multiple ways to handle this task effectively.\n[...]\nUse git reset, git revert, or git commit --amend depending on your specific needs, and use the power of Git to maintain a clean and accurate project history.",
+   "published": "2024-05-31",
+   "tokens": 79
+  },
+  {
+   "id": "2ef2c014",
+   "url": "https://www.oreilly.com/content/how-to-undo-your-last-commit/",
+   "title": "How do I undo my last comment in Git?",
+   "text": "Sometimes developers using Git make a commit with the best of intentions but then later experience regret. In this video, experienced trainer Lorna Mitchell teaches you how to safely undo your newest Git commit and explains when it is appropriate to force push to the repository. Newcomers to Git will learn how to use the \u201cgit reset\u201d command and reset their HEAD pointer so that they can continue committing without disrupting the repository.",
+   "published": "2016-09-21",
+   "tokens": 111
+  }
+ ],
+ "can you please tell me what is the difference between a mutex and a semaphore": [
+  {
+   "id": "0e1c7b82",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "## Difference Between Mutex and Semaphore\n| Mutex | Semaphore | \n|---|---|\n| A mutex is an object. | A semaphore is an integer. | \n| Mutex works upon the locking mechanism. | Semaphore uses signaling mechanism. | \n| Operations on mutex: Lock & Unlock | Operation on semaphore: Wait & Signal | \n| Mutex does not have any subtypes. | Semaphore is of two types: Counting Semaphore & Binary Semaphore | \n| A mutex can only be modified by the process that is requesting or releasing a resource. | Semaphore work with two atomic operations (Wait, signal) which can modify it. | ",
+   "published": "2011-04-12",
+   "tokens": 143
+  },
+  {
+   "id": "f982ae9e",
+   "url": "https://stackoverflow.com/questions/4039899/when-should-we-use-mutex-and-when-should-we-use-semaphore",
+   "title": "When should we use mutex and when should we use semaphore",
+   "text": "Oct 28, 2010 \u00b7 The difference between a Mutex and a Binary-Semaphore is the principle of ownership: A mutex is acquired by a task and therefore must also be released by the same task.",
+   "published": null,
+   "tokens": 46
+  },
+  {
+   "id": "8ff76b81",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "## Difference Between Mutex and Semaphore\n| Mutex | Semaphore |",
+   "published": "2011-04-12",
+   "tokens": 16
+  },
+  {
+   "id": "2076f7b6",
+   "url": "https://gizmodo.com/what-is-this-65-5330151",
+   "title": "What Is This?",
+   "text": "Please, can somebody tell me what the hell is this green thing parked in a Russian airfield? Who built this nutty contraption?\n\nApparently, some crazy vodka-addicted Russian engineers/mechanics/crazy Ivans decided that putting together a Soviet-era truck, a gas tank, a top cockpit, and a jet turbine was something useful. Or funny. Or both. What the frak does this thing really do? What is its purpose? Apparently nobody knows. And, most probably, we will never know.\n\nI guess I\u2019d have to hunt this one down, and press the big red button. \\[Dark Roasted Blend\\]",
+   "published": "2009-08-05",
+   "tokens": 141
+  },
+  {
+   "id": "92b6def5",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "## Misconception of Mutex and Semaphore\nThere is an ambiguity between binary semaphore and mutex. We might have come across that a mutex is a binary semaphore. But it is not! The purposes of mutex and semaphore are different. Maybe, due to similarity in their implementation of a mutex would be referred to as a binary semaphore.\n\n- A mutex is a locking mechanism used to synchronize access to a resource.\n- Only one task (can be a thread or process based on OS abstraction) can acquire the mutex.\n- It means there is ownership associated with a mutex and only the owner can release the lock (mutex).",
+   "published": "2011-04-12",
+   "tokens": 150
+  },
+  {
+   "id": "7971c4e0",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "While, a semaphore is a signaling mechanism used to control access to shared resources in an operating system. For example, imagine you are downloading a large file on your computer (Task A) while simultaneously trying to print a document (Task B). When the print job is initiated, it triggers a semaphore that checks if the download is complete.",
+   "published": "2011-04-12",
+   "tokens": 87
+  },
+  {
+   "id": "bd2a9d79",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "## Misconception of Mutex and Semaphore\nThere is an ambiguity between binary semaphore and mutex.\nWe might have come across that a mutex is a binary semaphore.\n[...]\nThe purposes of mutex and semaphore are different.\n[...]\n- A mutex is a locking mechanism used to synchronize access to a resource.",
+   "published": "2011-04-12",
+   "tokens": 75
+  },
+  {
+   "id": "ce01a0e6",
+   "url": "https://www.canva.com/?msockid=05ca6e25f01669c921e4760cf15168bf",
+   "title": "Canva: Visual Suite for Everyone",
+   "text": "Create anything you can imagine: presentations, social posts, videos, documents, and more.",
+   "published": null,
+   "tokens": 23
+  },
+  {
+   "id": "39f07a0a",
+   "url": "https://www.tutorialspoint.com/article/mutex-vs-semaphore",
+   "title": "Mutex vs Semaphore",
+   "text": "## Key Differences\n- A **binary semaphore** can be used as a mutex, but a **mutex cannot be used as a semaphore**\n- **Mutex** provides ownership semantics \u2212 only the thread that locks it can unlock it\n- **Semaphores** allow any thread to signal, making them suitable for producer-consumer scenarios\n- **Counting semaphores** can manage multiple identical resources simultaneously",
+   "published": "2026-03-17",
+   "tokens": 95
+  },
+  {
+   "id": "ba7e5789",
+   "url": "https://stackoverflow.com/questions/2332765/what-is-the-difference-between-lock-mutex-and-semaphore",
+   "title": "What is the difference between lock, mutex and semaphore?",
+   "text": "Feb 25, 2010 \u00b7 A semaphore does the same as a mutex but allows x number of threads to enter, this can be used for example to limit the number of cpu, io or ram intensive tasks running at the same time. For a more detailed post about the differences between mutex and semaphore read here.",
+   "published": null,
+   "tokens": 72
+  },
+  {
+   "id": "bc4eed1a",
+   "url": "https://www.tutorialspoint.com/article/mutex-vs-semaphore",
+   "title": "Mutex vs Semaphore",
+   "text": "## Key Differences\n- A **binary semaphore** can be used as a mutex, but a **mutex cannot be used as a semaphore**",
+   "published": "2026-03-17",
+   "tokens": 29
+  },
+  {
+   "id": "27b7a6e3",
+   "url": "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/",
+   "title": "Mutex vs Semaphore",
+   "text": "## Difference Between Mutex and Semaphore\n| Mutex | Semaphore |\n[...]\n| A mutex is an object. | A semaphore is an integer. |\n| Mutex works upon the locking mechanism. | Semaphore uses signaling mechanism. |\n[...]\n| Mutex does not have any subtypes. | Semaphore is of two types: Counting Semaphore & Binary Semaphore |\n| A mutex can only be modified by the process that is requesting or releasing a resource. | Semaphore work with two atomic operations (Wait, signal) which can modify it. |",
+   "published": "2011-04-12",
+   "tokens": 123
+  },
+  {
+   "id": "3c7611d0",
+   "url": "https://stackoverflow.com/questions/2332765/what-is-the-difference-between-lock-mutex-and-semaphore",
+   "title": "What is the difference between lock, mutex and semaphore?",
+   "text": "For a more detailed post about the differences between mutex and semaphore read here.",
+   "published": null,
+   "tokens": 22
+  },
+  {
+   "id": "e5e10c4a",
+   "url": "https://stackoverflow.com/questions/4039899/when-should-we-use-mutex-and-when-should-we-use-semaphore",
+   "title": "When should we use mutex and when should we use semaphore",
+   "text": "Oct 28, 2010 \u00b7 The difference between a Mutex and a Binary-Semaphore is the principle of ownership: A mutex is acquired by a task and therefore must also be released by the same task. See more on stackoverflow",
+   "published": null,
+   "tokens": 53
+  },
+  {
+   "id": "c46254f1",
+   "url": "https://www.tutorialspoint.com/article/mutex-vs-semaphore",
+   "title": "Mutex vs Semaphore",
+   "text": "## Conclusion\nMutex is ideal for protecting critical sections with strict ownership rules, while semaphores provide flexible signaling mechanisms for thread coordination and resource management. Understanding their differences helps choose the right synchronization primitive for specific concurrent programming scenarios.",
+   "published": "2026-03-17",
+   "tokens": 81
+  },
+  {
+   "id": "9473c50a",
+   "url": "https://gizmodo.com/what-is-this-65-5330151",
+   "title": "What Is This?",
+   "text": "Please, can somebody tell me what the hell is this green thing parked in a Russian airfield?",
+   "published": "2009-08-05",
+   "tokens": 23
+  },
+  {
+   "id": "d306860e",
+   "url": "https://www.tutorialspoint.com/article/mutex-vs-semaphore",
+   "title": "Mutex vs Semaphore",
+   "text": "## Conclusion\nMutex is ideal for protecting critical sections with strict ownership rules, while semaphores provide flexible signaling mechanisms for thread coordination and resource management.",
+   "published": "2026-03-17",
+   "tokens": 49
+  }
+ ],
+ "qxzv blorptangle wumpfrag": [
+  {
+   "id": "f086ace7",
+   "url": "https://www.google.de/",
+   "title": "Bevor Sie zu Google weitergehen",
+   "text": "- neue Dienste zu entwickeln und zu verbessern\n- Werbung auszuliefern und ihre Effektivit\u00e4t zu messen\n[...]\nWenn Sie \u201eAlle ablehnen\u201c ausw\u00e4hlen, verwenden wir Cookies oder IP-Adressen nicht f\u00fcr diese zus\u00e4tzlichen Zwecke.",
+   "published": "2026-12-07",
+   "tokens": 55
+  },
+  {
+   "id": "f6c0cb79",
+   "url": "https://accounts.google.com/login?hl=de",
+   "title": "Anmeldung",
+   "text": "Mit Google-Konto anmelden.",
+   "published": "2001-01-01",
+   "tokens": 7
+  },
+  {
+   "id": "3f829537",
+   "url": "https://www.google.de/",
+   "title": "Bevor Sie zu Google weitergehen",
+   "text": "# Bevor Sie zu Google weitergehen\nWir verwenden Cookies und Daten einschlie\u00dflich IP-Adressen, um\n\n- Google-Dienste zu erbringen und zu betreiben\n- Ausf\u00e4lle zu pr\u00fcfen und Ma\u00dfnahmen gegen Spam, Betrug und Missbrauch zu ergreifen\n- Zielgruppeninteraktionen zu messen und Websitestatistiken zu erhalten, damit wir verstehen, wie unsere Dienste verwendet werden, und die Qualit\u00e4t dieser Dienste verbessern k\u00f6nnen\n\nWenn Sie \u201eAlle akzeptieren\u201c ausw\u00e4hlen, verwenden wir Cookies und Daten einschlie\u00dflich IP-Adressen auch, um",
+   "published": "2026-12-07",
+   "tokens": 129
+  },
+  {
+   "id": "b34110d5",
+   "url": "https://www.google.de/",
+   "title": "Bevor Sie zu Google weitergehen",
+   "text": "- Zielgruppeninteraktionen zu messen und Websitestatistiken zu erhalten, damit wir verstehen, wie unsere Dienste verwendet werden, und die Qualit\u00e4t dieser Dienste verbessern k\u00f6nnen",
+   "published": "2026-12-07",
+   "tokens": 45
+  },
+  {
+   "id": "b993a211",
+   "url": "https://ipv4.google.com/?hl=de",
+   "title": "Google",
+   "text": "Gmail\nBilder\nAnmelden\nErweiterte Suche\nWerbeprogramme\nUnternehmensangebote\n\u00dcber Google\nGoogle.de\n\u00a9 2026 -\nDatenschutzerkl\u00e4rung\n-\nNutzungsbedingungen\nGoogle-Apps",
+   "published": "2026-01-01",
+   "tokens": 40
+  },
+  {
+   "id": "9e76dc00",
+   "url": "https://ipv4.google.com/?hl=de",
+   "title": "Google",
+   "text": "Nutzungsbedingungen",
+   "published": "2026-01-01",
+   "tokens": 5
+  },
+  {
+   "id": "00511d21",
+   "url": "https://www.google.de/",
+   "title": "Bevor Sie zu Google weitergehen",
+   "text": "- neue Dienste zu entwickeln und zu verbessern\n- Werbung auszuliefern und ihre Effektivit\u00e4t zu messen\n- je nach Ihren Einstellungen personalisierte Inhalte anzuzeigen\n- personalisierte Werbung anzuzeigen, abh\u00e4ngig von Ihren Einstellungen\n\nWenn Sie \u201eAlle ablehnen\u201c ausw\u00e4hlen, verwenden wir Cookies oder IP-Adressen nicht f\u00fcr diese zus\u00e4tzlichen Zwecke.",
+   "published": "2026-12-07",
+   "tokens": 88
+  }
+ ]
+}

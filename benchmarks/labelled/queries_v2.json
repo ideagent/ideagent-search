@@ -1,0 +1,29 @@
+{
+  "exact": [
+    "git bisect run automate finding bad commit",
+    "nginx proxy_pass trailing slash behavior",
+    "redis SET NX PX distributed lock",
+    "typescript satisfies operator vs type annotation",
+    "tokio spawn_blocking when to use",
+    "kubectl rollout undo to previous revision"
+  ],
+  "vague": [
+    "how to make a python command line tool installable with pip",
+    "why does my docker container exit immediately",
+    "how to pick a chunk size for RAG",
+    "is it safe to store a JWT in localStorage",
+    "how to find a memory leak in a python program"
+  ],
+  "temporal": [
+    "latest node.js LTS version",
+    "what's new in python 3.14",
+    "pytest latest release changelog"
+  ],
+  "noisy": [
+    "hwo do i undo my last git comit but keep the changes",
+    "can you please tell me what is the difference between a mutex and a semaphore"
+  ],
+  "nonsense": [
+    "qxzv blorptangle wumpfrag"
+  ]
+}

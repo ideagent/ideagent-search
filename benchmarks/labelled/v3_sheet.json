@@ -1,0 +1,1952 @@
+{
+ "postgresql CREATE INDEX CONCURRENTLY locks and caveats": [
+  {
+   "id": "12fb35ef",
+   "url": "https://www.postgresql.org/",
+   "title": "PostgreSQL",
+   "text": "Mission-critical usage of PostgreSQL continues to rapidly rise, and PostgreSQL 19\n[...]\nPostgreSQL 19 gives users better control over",
+   "published": "2026-11-19",
+   "tokens": 34
+  },
+  {
+   "id": "26987d16",
+   "url": "https://www.postgresql.org/message-id/2714.1486349397%40sss.pgh.pa.us",
+   "title": "Re: Index corruption with CREATE INDEX CONCURRENTLY",
+   "text": "| Lists: | pgsql-hackers |\n\nAndres Freund \\<andres(at)anarazel(dot)de> writes:\n\n> I've not yet read the full thread, but I'm a bit confused so far. We\n\n> obviously can get changing information about indexes here, but isn't\n\n> that something we have to deal with anyway?  If we guarantee that we\n\n> don't loose knowledge that there's a pending invalidation, why do we\n\n> have to retry?\n\nWe don't \\*have to\\* retry; the core of the fix is to not enter stale data\n\ninto the cache after we've already received an invalidation signal.  The",
+   "published": "2017-02-06",
+   "tokens": 134
+  },
+  {
+   "id": "4b9c4f6e",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "CREATE INDEX",
+   "text": "When this option is used, PostgreSQL will build the index without taking any locks that prevent concurrent inserts, updates, or deletes on the table; whereas a standard index build locks out writes (but not reads) on the table until it's done.\n[...]\nFor temporary tables, `CREATE INDEX` is always non-concurrent, as no other session can access them, and non-concurrent index creation is cheaper.",
+   "published": "2026-11-19",
+   "tokens": 99
+  },
+  {
+   "id": "67896696",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "CREATE INDEX",
+   "text": "`CONCURRENTLY`\nWhen this option is used, PostgreSQL will build the index without taking any locks that prevent concurrent inserts, updates, or deletes on the table; whereas a standard index build locks out writes (but not reads) on the table until it's done. There are several caveats to be aware of when using this option \u2014 see Building Indexes Concurrently below.\n\nFor temporary tables, `CREATE INDEX` is always non-concurrent, as no other session can access them, and non-concurrent index creation is cheaper.",
+   "published": "2026-11-19",
+   "tokens": 128
+  },
+  {
+   "id": "277d4726",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "CREATE INDEX",
+   "text": "When this option is used, PostgreSQL will build the index without taking any locks that prevent concurrent inserts, updates, or deletes on the table; whereas a standard index build locks out writes (but not reads) on the table until it's done.",
+   "published": "2026-11-19",
+   "tokens": 61
+  },
+  {
+   "id": "7de0e07d",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "CREATE INDEX",
+   "text": "`CONCURRENTLY`\nWhen this option is used, PostgreSQL will build the index without taking any locks that prevent concurrent inserts, updates, or deletes on the table; whereas a standard index build locks out writes (but not reads) on the table until it's done.\n[...]\nFor temporary tables, `CREATE INDEX` is always non-concurrent, as no other session can access them, and non-concurrent index creation is cheaper.",
+   "published": "2026-11-19",
+   "tokens": 103
+  },
+  {
+   "id": "db842cd9",
+   "url": "https://blog.2ndquadrant.com/index-corruption-in-create-index-concurrently/",
+   "title": "Corruption in CREATE INDEX CONCURRENTLY - 2ndQuadrant | PostgreS\u2026",
+   "text": "Two weeks back we discovered an ancient bug in PostgreSQL which may cause index corruption when index is built via CREATE INDEX CONCURRENTLY (aka CIC). A\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "509b7c1a",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "CREATE INDEX",
+   "text": "PostgreSQL supports building indexes without locking out writes.\nThis method is invoked by specifying the `CONCURRENTLY` option of `CREATE INDEX`.\nWhen this option is used, PostgreSQL must perform two scans of the table, and in addition it must wait for all existing transactions that could potentially modify or use the index to terminate.",
+   "published": "2026-11-19",
+   "tokens": 85
+  }
+ ],
+ "rust cannot borrow as mutable more than once at a time": [
+  {
+   "id": "a11faca7",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-cannot-borrow-mutable-rust/view",
+   "title": "How to Fix 'Cannot borrow as mutable' Errors in Rust",
+   "text": "The \"cannot borrow as mutable\" error is one of the most common errors Rust developers encounter.\nIt occurs when you try to mutate something that Rust's borrow checker considers off-limits.\n[...]\n```text\nerror[E0596]: cannot borrow `x` as mutable, as it is not declared as mutable\nerror[E0502]: cannot borrow `x` as mutable because it is also borrowed as immutable\nerror[E0499]: cannot borrow `x` as mutable more than once at a time\n```",
+   "published": "2026-01-25",
+   "tokens": 109
+  },
+  {
+   "id": "e81f5db6",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-mutable-more-than-once-error/52781",
+   "title": "Cannot borrow mutable more than once error",
+   "text": "That will force both attempted exclusive borrows to stick around, and you'll get a \"cannot borrow `alloc` as mutable more than once at a time\" error once more.",
+   "published": "2020-12-14",
+   "tokens": 40
+  },
+  {
+   "id": "e8b34920",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-cannot-borrow-mutable-rust/view",
+   "title": "How to Fix 'Cannot borrow as mutable' Errors in Rust",
+   "text": "The \"cannot borrow as mutable\" error is one of the most common errors Rust developers encounter.\n[...]\n```text\nerror[E0596]: cannot borrow `x` as mutable, as it is not declared as mutable\nerror[E0502]: cannot borrow `x` as mutable because it is also borrowed as immutable\nerror[E0499]: cannot borrow `x` as mutable more than once at a time\n```",
+   "published": "2026-01-25",
+   "tokens": 86
+  },
+  {
+   "id": "cbc3600b",
+   "url": "https://users.rust-lang.org/t/how-to-bypass-cannot-borrow-as-mutable-more-than-once/2947",
+   "title": "How to bypass \"cannot borrow as mutable more than once\"?",
+   "text": "```\nerror: cannot borrow `*req` as mutable more than once at a time\nnote: previous borrow of `req.extensions` occurs here; the mutable borrow prevents subsequent moves, borrows, or modification of `req.extensions` until the borrow ends\nnote: previous borrow ends here (end of function)\n```",
+   "published": "2015-09-21",
+   "tokens": 73
+  },
+  {
+   "id": "0156634a",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-mutable-more-than-once-error/52781",
+   "title": "Cannot borrow mutable more than once error",
+   "text": "```\n        let mut cache = StringCache::new();\n        let buf1 = String::from(\"hello\").into_bytes();\n        let result = cache.get(&buf1);\n        let result2 = cache.get(&buf1);\n```\nI get:\n\n``error[E0499]: cannot borrow `cache` as mutable more than once at a time``\nHowever I don't see why this fails, as it is not being borrowed twice as far as I can see.\n\nThe signature of get is:",
+   "published": "2020-12-14",
+   "tokens": 97
+  },
+  {
+   "id": "9802139d",
+   "url": "https://users.rust-lang.org/t/how-to-bypass-cannot-borrow-as-mutable-more-than-once/2947",
+   "title": "How to bypass \"cannot borrow as mutable more than once\"?",
+   "text": "```\npub fn init(&mut self, req: &mut Request)\n```\nI call it (inside \"hello()\") like this:\n\n```\nreq.extensions.get_mut::<App>().unwrap().init(req);\n```\nBut Rust does not like it and it tells me:\n\n```\nerror: cannot borrow `*req` as mutable more than once at a time\nnote: previous borrow of `req.extensions` occurs here; the mutable borrow prevents subsequent moves, borrows, or modification of `req.extensions` until the borrow ends\nnote: previous borrow ends here (end of function)\n```",
+   "published": "2015-09-21",
+   "tokens": 121
+  },
+  {
+   "id": "e20bddd8",
+   "url": "https://stackoverflow.com/questions/31281155/cannot-borrow-x-as-mutable-more-than-once-at-a-time",
+   "title": "Cannot borrow `x` as mutable more than once at a time",
+   "text": "Otherwise it would be possible to create two mutable references for the same data, which is a violation of Rust aliasing guarantees.",
+   "published": null,
+   "tokens": 33
+  },
+  {
+   "id": "96146f16",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-mutable-more-than-once-error/52781",
+   "title": "Cannot borrow mutable more than once error",
+   "text": "`println!(\"{:?} {:?}\", slice1, slice2);`\nThat will force both attempted exclusive borrows to stick around, and you'll get a \"cannot borrow `alloc` as mutable more than once at a time\" error once more.\n\nThe original example had a different problem. It had a method with this signature:",
+   "published": "2020-12-14",
+   "tokens": 71
+  },
+  {
+   "id": "e12a1f1c",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-as-mutable-more-than-once/17683",
+   "title": "Cannot borrow as mutable more than once",
+   "text": "```\nerror[E0499]: cannot borrow `split` as mutable more than once at a time\n  --> src/main.rs:15:9\n   |\n14 |     foo(&mut split); // line 14\n   |         ---------- first mutable borrow occurs here\n15 |     foo(&mut split); // line 15\n   |         ^^^^^^^^^^\n   |         |\n   |         second mutable borrow occurs here\n   |         borrow later used here\n```",
+   "published": "2018-05-25",
+   "tokens": 90
+  },
+  {
+   "id": "15b89d7e",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-mutable-more-than-once-error/52781",
+   "title": "Cannot borrow mutable more than once error",
+   "text": "``error[E0499]: cannot borrow `cache` as mutable more than once at a time``",
+   "published": "2020-12-14",
+   "tokens": 19
+  },
+  {
+   "id": "e3948e6a",
+   "url": "https://users.rust-lang.org/t/cannot-borrow-mutable-more-than-once-error/52781",
+   "title": "Cannot borrow mutable more than once error",
+   "text": "As for *why* this error is occuring - when running the \"no multiple mutable references\" check, Rust doesn't care about whether it's an immutable reference or a mutable reference, if it came from (has the same lifetime) a mutable reference then it's treated as mutable.",
+   "published": "2020-12-14",
+   "tokens": 67
+  },
+  {
+   "id": "ac74fbc6",
+   "url": "https://users.rust-lang.org/t/how-to-bypass-cannot-borrow-as-mutable-more-than-once/2947",
+   "title": "How to bypass \"cannot borrow as mutable more than once\"?",
+   "text": "I am really new to Rust, but I would love to use it as a web server.\nI encounter issues regarding mutable reference borrowing (using Iron, but my issue is general).",
+   "published": "2015-09-21",
+   "tokens": 41
+  },
+  {
+   "id": "af198917",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-fix-cannot-borrow-mutable-rust/view",
+   "title": "How to Fix 'Cannot borrow as mutable' Errors in Rust",
+   "text": "```rust\nfn increment(n: &mut i32) {\n    *n += 1;\n}\nfn main() {\n    let x = 5;\n    // increment(&mut x);  // Error: cannot borrow as mutable\n    // Fix: declare x as mutable\n    let mut x = 5;\n    increment(&mut x);\n    println!(\"x = {}\", x);\n}\n```\n[...]\nYou cannot have mutable and immutable borrows of the same data active simultaneously:",
+   "published": "2026-01-25",
+   "tokens": 85
+  }
+ ],
+ "docker compose depends_on condition service_healthy": [
+  {
+   "id": "fb1b21e0",
+   "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+   "title": "Control startup and shutdown order in Compose",
+   "text": "```yaml\nservices:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      redis:\n        condition: service_started\n  redis:\n    image: redis\n  db:\n    image: postgres:18\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}\"]\n      interval: 10s\n      retries: 5\n      start_period: 30s\n      timeout: 10s\n```\nCompose creates services in dependency order. `db` and `redis` are created before `web`.",
+   "published": "2026-11-20",
+   "tokens": 124
+  },
+  {
+   "id": "cf2fa5a3",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "A **Docker Compose healthcheck** is a command that Docker runs inside a container at an interval. Exit code `0` means healthy, `1` means unhealthy. You define it with the `healthcheck` key on a service. Its main use in Compose is start order: with `depends_on` and `condition: service_healthy`, a service waits until its dependency is actually ready, not just started.\n\n*Last updated: October 2026.*",
+   "published": "2026-12-04",
+   "tokens": 100
+  },
+  {
+   "id": "493d7d16",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": "## Description\n# Description of the Issue\nI wrote a compose file `docker-compose.yml` with two services and the option `depends_on` in one of the services:\n```\nversion: \"3.9\"\nservices:\n  second:\n    depends_on:\n      first:\n        condition: service_completed_successfully\n    image: second\n  first:\n    image: first\n```",
+   "published": "2021-02-24",
+   "tokens": 81
+  },
+  {
+   "id": "de4938ec",
+   "url": "http://nickjanetakis.com/blog/optional-depends-on-with-docker-compose-v2-20-2",
+   "title": "Optional depends_on with Docker Compose v2.20.2+",
+   "text": "- **April 2022**: Docker Compose v2 is considered GA (General Availability)\n[...]\n- A breaking change requires all `depends_on` services to be set and available",
+   "published": "2023-08-15",
+   "tokens": 40
+  },
+  {
+   "id": "cdb3890c",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "Its main use in Compose is start order: with `depends_on` and `condition: service_healthy`, a service waits until its dependency is actually ready, not just started.",
+   "published": "2026-12-04",
+   "tokens": 42
+  },
+  {
+   "id": "f7e7b578",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": "```\nERROR: The Compose file './docker-compose.yml' is invalid because:\nservices.second.depends_on.first.condition contains \"service_completed_successfully\", which is an invalid type, it should be a service_started, or a service_healthy\n```\n# Environment",
+   "published": "2021-02-24",
+   "tokens": 64
+  },
+  {
+   "id": "4bc54aad",
+   "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+   "title": "Control startup and shutdown order in Compose",
+   "text": "You can control the order of service startup and shutdown with the\ndepends\\_on attribute. Compose always starts and stops\ncontainers in dependency order, where dependencies are determined by\n`depends_on`, `links`, `volumes_from`, and `network_mode: \"service:...\"`.\n\nFor example, if your application needs to access a database and both services are started with `docker compose up`, there is a chance this will fail since the application service might start before the database service and won't find a database able to handle its SQL statements.",
+   "published": "2026-11-20",
+   "tokens": 137
+  },
+  {
+   "id": "387f71d7",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## `depends_on` conditions\n```yaml\nservices:\n  migrate:\n    image: ghcr.io/example/web:latest\n    command: [\"./migrate\", \"up\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  web:\n    image: ghcr.io/example/web:latest\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      migrate:\n        condition: service_completed_successfully\n```",
+   "published": "2026-12-04",
+   "tokens": 96
+  },
+  {
+   "id": "f5297639",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": ">   - `service_healthy`: specifies that a dependency is expected to be \"healthy\"",
+   "published": "2021-02-24",
+   "tokens": 20
+  },
+  {
+   "id": "11db2c71",
+   "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+   "title": "Control startup and shutdown order in Compose",
+   "text": "```yaml\nservices:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      redis:\n        condition: service_started\n  redis:\n    image: redis\n  db:\n    image: postgres:18\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}\"]\n      interval: 10s\n      retries: 5\n      start_period: 30s\n      timeout: 10s\n```",
+   "published": "2026-11-20",
+   "tokens": 101
+  },
+  {
+   "id": "1d784d03",
+   "url": "http://nickjanetakis.com/blog/optional-depends-on-with-docker-compose-v2-20-2",
+   "title": "Optional depends_on with Docker Compose v2.20.2+",
+   "text": "- **April 2022**: Docker Compose v2 is considered GA (General Availability)\n[...]\n- **June 2023**: Docker Compose v2.19 is released\n- A breaking change requires all `depends_on` services to be set and available\n- **July 2023**: Docker Compose v2.20.2 is released\n- A new `required` property is added to `depends_on` to make it explicitly optional",
+   "published": "2023-08-15",
+   "tokens": 87
+  },
+  {
+   "id": "26822afc",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": "```\nERROR: The Compose file './docker-compose.yml' is invalid because:\nservices.second.depends_on.first.condition contains \"service_completed_successfully\", which is an invalid type, it should be a service_started, or a service_healthy\n```",
+   "published": "2021-02-24",
+   "tokens": 60
+  },
+  {
+   "id": "0910aa1d",
+   "url": "http://nickjanetakis.com/blog/optional-depends-on-with-docker-compose-v2-20-2",
+   "title": "Optional depends_on with Docker Compose v2.20.2+",
+   "text": "you have `web` and `worker` services defined with `depends_on` attached to\n[...]\n##### Before v2.19 (with the \u201cbug\u201d):\n```yml\ndepends_on:\n  - \"postgres\"\n  - \"redis\"\n```\nIf you set `COMPOSE_PROFILES=\"web,worker\"`, Docker Compose would silently allow",
+   "published": "2023-08-15",
+   "tokens": 62
+  },
+  {
+   "id": "94e98dde",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": "Closed\n\n## Description\n# Description of the Issue\nI wrote a compose file `docker-compose.yml` with two services and the option `depends_on` in one of the services:\n\n```\nversion: \"3.9\"\nservices:\n  second:\n    depends_on:\n      first:\n        condition: service_completed_successfully\n    image: second\n  first:\n    image: first\n```\nAccording to compose-spec:",
+   "published": "2021-02-24",
+   "tokens": 90
+  },
+  {
+   "id": "31b21f7b",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## `depends_on` conditions\n```yaml\nservices:\n  migrate:\n    image: ghcr.io/example/web:latest\n    command: [\"./migrate\", \"up\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  web:\n    image: ghcr.io/example/web:latest\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      migrate:\n        condition: service_completed_successfully\n```\n[...]\nSame as short `depends_on: [db]` |\n| `service_healthy` | The dependency's healthcheck reports `healthy` |",
+   "published": "2026-12-04",
+   "tokens": 124
+  },
+  {
+   "id": "ff2da53a",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## `depends_on` conditions\n```yaml\nservices:\n  migrate:\n    image: ghcr.io/example/web:latest\n    command: [\"./migrate\", \"up\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  web:\n    image: ghcr.io/example/web:latest\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      migrate:\n        condition: service_completed_successfully\n```\n| Condition | `web` starts when | \n|---|---|\n| `service_started` | The dependency container has started. Same as short `depends_on: [db]` | \n| `service_healthy` | The dependency's healthcheck reports `healthy` | ",
+   "published": "2026-12-04",
+   "tokens": 150
+  },
+  {
+   "id": "612a6335",
+   "url": "https://github.com/docker/compose/issues/8154",
+   "title": "Depends_on condition service_completed_successfully \u00b7 Issue #8154 \u00b7 docker/compose",
+   "text": "> - `condition`: condition under which dependency is considered satisfied\n[...]\n>   - `service_healthy`: specifies that a dependency is expected to be \"healthy\"\n[...]\n>   - `service_completed_successfully`: specifies that a dependency is expected to run\n[...]\nHowever,  the execution of `docker-compose up` yields:",
+   "published": "2021-02-24",
+   "tokens": 79
+  },
+  {
+   "id": "5923a7cd",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## Frequently asked questions\n### How do I make a service wait for another in Docker Compose?\nAdd a healthcheck to the dependency, then use depends\\_on with condition: service\\_healthy on the waiting service.",
+   "published": "2026-12-04",
+   "tokens": 52
+  },
+  {
+   "id": "768d6074",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## `depends_on` conditions\n```yaml\nservices:\n  migrate:\n    image: ghcr.io/example/web:latest\n    command: [\"./migrate\", \"up\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  web:\n    image: ghcr.io/example/web:latest\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      migrate:\n        condition: service_completed_successfully\n```\n[...]\n| `service_healthy` | The dependency's healthcheck reports `healthy` |",
+   "published": "2026-12-04",
+   "tokens": 116
+  }
+ ],
+ "python asyncio gather return_exceptions": [
+  {
+   "id": "fa3da8a6",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "# Asyncio gather() Handle Exceptions\nWe can automatically handle exceptions in coroutines executed via **asyncio.gather()** by setting the \"**return\\_exceptions**\" argument to **True**.\n[...]\nIn this tutorial, you will discover how to **handle exceptions with asyncio.gather()**.",
+   "published": "2024-04-23",
+   "tokens": 70
+  },
+  {
+   "id": "d8665bc2",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "\u5728 3.7 \u7248\u672c\u53d1\u751f\u53d8\u66f4: \u5982\u679c *gather* \u672c\u8eab\u88ab\u53d6\u6d88\uff0c\u5219\u65e0\u8bba *return\\_exceptions* \u53d6\u503c\u4e3a\u4f55\uff0c\u53d6\u6d88\u90fd\u4f1a\u88ab\u4f20\u64ad\u3002",
+   "published": "2001-01-01",
+   "tokens": 18
+  },
+  {
+   "id": "05cd8047",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "## Example of Returning asyncio.gather() Exceptions\nWe can explore an example of configuring **asyncio.gather()** to return task exceptions as return values.\nIn this case, we can update the first example so that the \"**return\\_exceptions**\" argument to **asyncio.gather()** is set to true.\n```\n...\n# run the tasks\nawait asyncio.gather(*coros, return_exceptions=True)\n```",
+   "published": "2024-04-23",
+   "tokens": 93
+  },
+  {
+   "id": "b65f0af0",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "`async with`: if it raises `GeneratorExit` and none of the\nother tasks raise exceptions that would be reported, then the\n`GeneratorExit` is reraised.\n\n\u5bf9\u4e8e\u4efb\u52a1\u7ec4\u5e94\u5f53\u6ce8\u610f\u4e0d\u8981\u5c06\u7528\u4e8e\u201c\u5524\u9192\u201d\u5176 `__aexit__()` \u7684\u5185\u90e8\u53d6\u6d88\u8bf7\u6c42\u4e0e\u5176\u4ed6\u5730\u65b9\u5bf9\u5176\u8fd0\u884c\u7684\u4efb\u52a1\u63d0\u51fa\u7684\u53d6\u6d88\u8bf7\u6c42\u76f8\u6df7\u6dc6\u3002 \u5177\u4f53\u6765\u8bf4\uff0c\u5f53\u4e00\u4e2a\u4efb\u52a1\u7ec4\u5728\u8bed\u6cd5\u4e0a\u5d4c\u5957\u4e8e\u53e6\u4e00\u4e2a\u4efb\u52a1\u7ec4\u4e2d\uff0c\u800c\u4e24\u4e2a\u4efb\u52a1\u7ec4\u7684\u67d0\u4e2a\u5b50\u4efb\u52a1\u540c\u65f6\u53d1\u751f\u5f02\u5e38\u65f6\uff0c\u5185\u5c42\u7684\u4efb\u52a1\u7ec4\u5c06\u5904\u7406\u5176\u5f02\u5e38\uff0c\u7136\u540e\u5916\u5c42\u7684\u4efb\u52a1\u7ec4\u5c06\u6536\u5230\u53e6\u4e00\u4e2a\u53d6\u6d88\u8bf7\u6c42\u5e76\u5904\u7406\u5b83\u81ea\u5df1\u7684\u5f02\u5e38\u3002\n\n\u5bf9\u4e8e\u4efb\u52a1\u7ec4\u5728\u5916\u90e8\u88ab\u53d6\u6d88\u540c\u65f6\u5fc5\u987b\u5f15\u53d1 `ExceptionGroup` \u7684\u60c5\u51b5\uff0c\u5b83\u5c06\u8c03\u7528\u7236\u4efb\u52a1\u7684 `cancel()` \u65b9\u6cd5\u3002\u8fd9\u6837\u53ef\u4ee5\u786e\u4fdd `asyncio.CancelledError` \u4f1a\u5728\u4e0b\u4e00\u6b21 `await` \u65f6\u88ab\u5f15\u53d1\uff0c\u56e0\u6b64\u53d6\u6d88\u64cd\u4f5c\u4e0d\u4f1a\u4e22\u5931\u3002\n\n\u4efb\u52a1\u7ec4\u5c06\u4fdd\u7559 `asyncio.Task.cancelling()` \u6240\u62a5\u544a\u7684\u53d6\u6d88\u6b21\u6570\u3002\n\n\u5728 3.13 \u7248\u672c\u53d1\u751f\u53d8\u66f4: \u6539\u8fdb\u4e86\u540c\u65f6\u5904\u7406\u5185\u90e8\u548c\u5916\u90e8\u53d6\u6d88\u64cd\u4f5c\u4ee5\u53ca\u6b63\u786e\u4fdd\u7559\u53d6\u6d88\u8ba1\u6570\u7684\u529f\u80fd\u3002",
+   "published": "2001-01-01",
+   "tokens": 131
+  },
+  {
+   "id": "989d4d21",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "awaitable asyncio.gather(*\\*aws*, *return\\_exceptions=False*)\u00b6\n[...]\n\u5982\u679c *return\\_exceptions* \u4e3a `False` (\u9ed8\u8ba4)\uff0c\u6240\u5f15\u53d1\u7684\u9996\u4e2a\u5f02\u5e38\u4f1a\u7acb\u5373\u4f20\u64ad\u7ed9\u7b49\u5f85 `gather()` \u7684\u4efb\u52a1\u3002*aws* \u5e8f\u5217\u4e2d\u7684\u5176\u4ed6\u53ef\u7b49\u5f85\u5bf9\u8c61 **\u4e0d\u4f1a\u88ab\u53d6\u6d88** \u5e76\u5c06\u7ee7\u7eed\u8fd0\u884c\u3002",
+   "published": "2001-01-01",
+   "tokens": 44
+  },
+  {
+   "id": "f96e00d1",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "awaitable asyncio.gather(*\\*aws*, *return\\_exceptions=False*)\u00b6\n[...]\n\u5982\u679c *return\\_exceptions* \u4e3a `False` (\u9ed8\u8ba4)\uff0c\u6240\u5f15\u53d1\u7684\u9996\u4e2a\u5f02\u5e38\u4f1a\u7acb\u5373\u4f20\u64ad\u7ed9\u7b49\u5f85 `gather()` \u7684\u4efb\u52a1\u3002*aws* \u5e8f\u5217\u4e2d\u7684\u5176\u4ed6\u53ef\u7b49\u5f85\u5bf9\u8c61 **\u4e0d\u4f1a\u88ab\u53d6\u6d88** \u5e76\u5c06\u7ee7\u7eed\u8fd0\u884c\u3002\n\u5982\u679c *return\\_exceptions* \u4e3a `True`\uff0c\u5f02\u5e38\u4f1a\u548c\u6210\u529f\u7684\u7ed3\u679c\u4e00\u6837\u5904\u7406\uff0c\u5e76\u805a\u5408\u81f3\u7ed3\u679c\u5217\u8868\u3002\n[...]\n\u5982\u679c *aws* \u5e8f\u5217\u4e2d\u7684\u4efb\u4e00 Task \u6216 Future \u5bf9\u8c61 *\u88ab\u53d6\u6d88*\uff0c\u5b83\u5c06\u88ab\u5f53\u4f5c\u5f15\u53d1\u4e86 `CancelledError` \u4e00\u6837\u5904\u7406 -- \u5728\u6b64\u60c5\u51b5\u4e0b `gather()` \u8c03\u7528 **\u4e0d\u4f1a** \u88ab\u53d6\u6d88\u3002\u8fd9\u662f\u4e3a\u4e86\u9632\u6b62\u4e00\u4e2a\u5df2\u63d0\u4ea4\u7684 Task/Future \u88ab\u53d6\u6d88\u5bfc\u81f4\u5176\u4ed6 Tasks/Future \u4e5f\u88ab\u53d6\u6d88\u3002",
+   "published": "2001-01-01",
+   "tokens": 99
+  },
+  {
+   "id": "e92c0f2d",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "## Example of Returning asyncio.gather() Exceptions\nWe can explore an example of configuring **asyncio.gather()** to return task exceptions as return values.\n\nIn this case, we can update the first example so that the \"**return\\_exceptions**\" argument to **asyncio.gather()** is set to true.\n\n```\n...\n# run the tasks\nawait asyncio.gather(*coros, return_exceptions=True)\n```\nAnd that's it.\n\nThis will automatically trap any exceptions raised by tasks in the group.\n\nIt will allow all tasks in the group to be completed, successfully or otherwise.",
+   "published": "2024-04-23",
+   "tokens": 136
+  },
+  {
+   "id": "e343eced",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "```\n...\n# run the tasks\nawait asyncio.gather(*coros, return_exceptions=True)\n```",
+   "published": "2024-04-23",
+   "tokens": 20
+  },
+  {
+   "id": "a52d9f1b",
+   "url": "https://www.python.org/",
+   "title": "Welcome to Python.org",
+   "text": "Whether you're new to programming or an experienced developer, it's easy to learn and use Python.\n\nPython source code and installers are available for download for all versions!\n\nLatest: Python 3.15.3\n\nDocumentation for Python's standard library, along with tutorials and guides, are available online.\n\n| Building an open-source and cross-platform Azure CLI with Python *by Dan Taylor* |",
+   "published": "2026-11-30",
+   "tokens": 97
+  },
+  {
+   "id": "a4aa4045",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "You can learn more about asyncio.wait() in the tutorial:\n\n### Return Exceptions With return\\_exceptions=True\nThe preferred approach is to to return any exceptions raised by tasks and coroutines in the **asyncio.gather()** group.\n\nThis can be achieved by setting the \"**return\\_exceptions**\" argument to **True**.\n\nFor example:\n\n```\n...\n# run a collection of awaitables\nresults = await asyncio.gather(coro1(), coro2(), coro3(), return_exceptions=True)\n```\nThe effect is that it allows all coroutines in the group to complete, even if one or more raises an unhandled exception.",
+   "published": "2024-04-23",
+   "tokens": 144
+  },
+  {
+   "id": "30b1d335",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather() Handle Exceptions",
+   "text": "```\n...\n# run a collection of awaitables\nresults = await asyncio.gather(coro1(), coro2(), coro3(), return_exceptions=True)\n```",
+   "published": "2024-04-23",
+   "tokens": 32
+  },
+  {
+   "id": "660fb472",
+   "url": "https://stackoverflow.com/questions/54987361/python-asyncio-handling-exceptions-in-gather-documentation-unclear",
+   "title": "Python asyncio: handling exceptions in gather ...",
+   "text": "Mar 4, 2019 \u00b7 The switch return_exceptions controls whether a single failure should invalidate the aggregated result. By default, any failure will be immediately propagated to the gather task.",
+   "published": null,
+   "tokens": 48
+  },
+  {
+   "id": "69d85baa",
+   "url": "https://stackoverflow.com/questions/54987361/python-asyncio-handling-exceptions-in-gather-documentation-unclear",
+   "title": "Python asyncio: handling exceptions in gather ...",
+   "text": "Mar 4, 2019 \u00b7 The switch return_exceptions controls whether a single failure should invalidate the aggregated result.",
+   "published": null,
+   "tokens": 30
+  },
+  {
+   "id": "59da0bb2",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "- \nawaitable asyncio.gather(*\\*aws*, *return\\_exceptions=False*)\u00b6\n  *\u5e76\u53d1* \u8fd0\u884c *aws* \u5e8f\u5217\u4e2d\u7684 \u53ef\u7b49\u5f85\u5bf9\u8c61\u3002\n\u5982\u679c *aws* \u4e2d\u7684\u67d0\u4e2a\u53ef\u7b49\u5f85\u5bf9\u8c61\u4e3a\u534f\u7a0b\uff0c\u5b83\u5c06\u81ea\u52a8\u88ab\u4f5c\u4e3a\u4e00\u4e2a\u4efb\u52a1\u8c03\u5ea6\u3002\n\u5982\u679c\u6240\u6709\u53ef\u7b49\u5f85\u5bf9\u8c61\u90fd\u6210\u529f\u5b8c\u6210\uff0c\u7ed3\u679c\u5c06\u662f\u4e00\u4e2a\u7531\u6240\u6709\u8fd4\u56de\u503c\u805a\u5408\u800c\u6210\u7684\u5217\u8868\u3002\u7ed3\u679c\u503c\u7684\u987a\u5e8f\u4e0e *aws* \u4e2d\u53ef\u7b49\u5f85\u5bf9\u8c61\u7684\u987a\u5e8f\u4e00\u81f4\u3002\n\u5982\u679c *return\\_exceptions* \u4e3a `False` (\u9ed8\u8ba4)\uff0c\u6240\u5f15\u53d1\u7684\u9996\u4e2a\u5f02\u5e38\u4f1a\u7acb\u5373\u4f20\u64ad\u7ed9\u7b49\u5f85 `gather()` \u7684\u4efb\u52a1\u3002*aws* \u5e8f\u5217\u4e2d\u7684\u5176\u4ed6\u53ef\u7b49\u5f85\u5bf9\u8c61 **\u4e0d\u4f1a\u88ab\u53d6\u6d88** \u5e76\u5c06\u7ee7\u7eed\u8fd0\u884c\u3002\n\u5982\u679c *return\\_exceptions* \u4e3a `True`\uff0c\u5f02\u5e38\u4f1a\u548c\u6210\u529f\u7684\u7ed3\u679c\u4e00\u6837\u5904\u7406\uff0c\u5e76\u805a\u5408\u81f3\u7ed3\u679c\u5217\u8868\u3002\n\u5982\u679c `gather()` *\u88ab\u53d6\u6d88*\uff0c\u6240\u6709\u88ab\u63d0\u4ea4 (\u5c1a\u672a\u5b8c\u6210) \u7684\u53ef\u7b49\u5f85\u5bf9\u8c61\u4e5f\u4f1a *\u88ab\u53d6\u6d88*\u3002\n\u5982\u679c *aws* \u5e8f\u5217\u4e2d\u7684\u4efb\u4e00 Task \u6216 Future \u5bf9\u8c61 *\u88ab\u53d6\u6d88*\uff0c\u5b83\u5c06\u88ab\u5f53\u4f5c\u5f15\u53d1\u4e86 `CancelledError` \u4e00\u6837\u5904\u7406 -- \u5728\u6b64\u60c5\u51b5\u4e0b `gather()` \u8c03\u7528 **\u4e0d\u4f1a** \u88ab\u53d6\u6d88\u3002\u8fd9\u662f\u4e3a\u4e86\u9632\u6b62\u4e00\u4e2a\u5df2\u63d0\u4ea4\u7684 Task/Future \u88ab\u53d6\u6d88\u5bfc\u81f4\u5176\u4ed6 Tasks/Future \u4e5f\u88ab\u53d6\u6d88\u3002",
+   "published": "2001-01-01",
+   "tokens": 141
+  },
+  {
+   "id": "a09cba3a",
+   "url": "https://docs.python.org/zh-cn/3/library/asyncio-task.html",
+   "title": "\u534f\u7a0b\u4e0e\u4efb\u52a1",
+   "text": "pute factorial(3), currently i=3... # Task C: Compute factorial(4), currently i=3... # Task B: factorial(3) = 6 # Task C: Compute factorial(4), currently i=4... # Task C: factorial(4) = 24 # \\[2, 6, 24\\] \u5907\u6ce8 \u5982\u679c *return\\_exceptions* \u4e3a\u5047\u503c\uff0c\u5219\u5728 gather() \u88ab\u6807\u8bb0\u4e3a\u5b8c\u6210\u540e\u53d6\u6d88\u5b83\u5c06\u4e0d\u4f1a\u53d6\u6d88\u4efb\u4f55\u5df2\u63d0\u4ea4\u7684\u53ef\u7b49\u5f85\u5bf9\u8c61\u3002 \u4f8b\u5982\uff0c\u5728\u5c06\u4e00\u4e2a\u5f02\u5e38\u4f20\u64ad\u7ed9\u8c03\u7528\u8005\u4e4b\u540e\uff0cgather \u53ef\u88ab\u6807\u8bb0\u4e3a\u5df2\u5b8c\u6210\uff0c\u56e0\u6b64\uff0c\u5728\u4ece gather \u6355\u83b7\u4e00\u4e2a\uff08\u7531\u53ef\u7b49\u5f85\u5bf9\u8c61\u6240\u5f15\u53d1\u7684\uff09\u5f02\u5e38\u4e4b\u540e\u8c03\u7528 `gather.cancel()` \u5c06\u4e0d\u4f1a\u53d6\u6d88\u4efb\u4f55\u5176\u4ed6\u53ef\u7b49\u5f85\u5bf9\u8c61\u3002\n\u5728 3.7 \u7248\u672c\u53d1\u751f\u53d8\u66f4: \u5982\u679c *gather* \u672c\u8eab\u88ab\u53d6\u6d88\uff0c\u5219\u65e0\u8bba *return\\_exceptions* \u53d6\u503c\u4e3a\u4f55\uff0c\u53d6\u6d88\u90fd\u4f1a\u88ab\u4f20\u64ad\u3002\n\u5728 3.10 \u7248\u672c\u53d1\u751f\u53d8\u66f4: \u79fb\u9664\u4e86 *loop* \u5f62\u53c2\u3002\n\u81ea 3.10 \u7248\u672c\u5f03\u7528: \u5982\u679c\u672a\u63d0\u4f9b\u4f4d\u7f6e\u53c2\u6570\u6216\u8005\u5e76\u975e\u6240\u6709\u4f4d\u7f6e\u53c2\u6570\u5747\u4e3a Future \u7c7b\u5bf9\u8c61\u5e76\u4e14\u6ca1\u6709\u6b63\u5728\u8fd0\u884c\u7684\u4e8b\u4ef6\u5faa\u73af\u5219\u4f1a\u53d1\u51fa\u5f03\u7528\u8b66\u544a\u3002",
+   "published": "2001-01-01",
+   "tokens": 137
+  },
+  {
+   "id": "b851babc",
+   "url": "https://www.python.org/",
+   "title": "Welcome to Python.org",
+   "text": "The mission of the Python Software Foundation is to promote, protect, and advance the Python programming language, and to support and facilitate the growth of a diverse and international community of Python programmers. Learn more",
+   "published": "2026-11-30",
+   "tokens": 58
+  }
+ ],
+ "git stash apply a specific stash": [
+  {
+   "id": "170d73ce",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "> zeisberg@cassiopeia:/tmp/repo$ cd dir; git stash apply\n> error: missing object referenced by '696146c2a44d7fc4d5ae4a71589c4c0d84f59789'\n> /home/zeisberg/usr/bin/git-stash: line 111: 13618 Segmentation fault      git-merge-recursive $b\\_tree -- $c\\_tree $w\\_tree\nThis probably is a merge-recursive bug, but in the meantime,\nI think this should fix it.\n---\n git-stash.sh |    1 +\n 1 files changed, 1 insertions(+), 0 deletions(-)\ndiff --git a/git-stash.sh b/git-stash.sh\nindex de13dd1..d9cd42d 100755\n--- a/git-stash.sh\n+++ b/git-stash.sh\n@@ -6,6 +6,7 @@ USAGE='\\[ | list | show | apply | clear\\]'",
+   "published": "2007-07-25",
+   "tokens": 150
+  },
+  {
+   "id": "9cfaf8e6",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "\\* **BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works\n[...]\n\"git stash apply stash@{1}\" doesn't work, but\n\"git-stash apply stash@{1}\" does.",
+   "published": "2008-06-04",
+   "tokens": 40
+  },
+  {
+   "id": "f01e0ac0",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "This is useful if the branch on which you ran `git` `stash` `push` has\nchanged enough that `git` `stash` `apply` fails due to conflicts.\n[...]\nthe stash entry is applied on top of the commit that was HEAD at the\ntime `git` `stash` was run, it restores the originally stashed state\n[...]\nRemove a single stash entry from the list of stash entries.",
+   "published": "2026-09-28",
+   "tokens": 87
+  },
+  {
+   "id": "43907d56",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "+++ b/t/t3903-stash.sh\n@@ -66,4 +66,18 @@ test\\_expect\\_success 'apply stashed changes (including index)' '\n \ttest 1 = $(git show HEAD:file)\n '\n\n+test\\_expect\\_success 'apply in subdir' '\n+\tgit --git-dir=new init &&\n+\tcd new &&\n+\tmkdir dir &&\n+\techo one > file &&\n+\techo two > dir/file &&\n+\tgit add file dir/file &&\n+\tgit commit -m first &&\n+\techo three >> file &&\n+\tgit stash &&\n+\tcd dir &&\n+\tgit stash apply\n+'\n+\n test\\_done\n^ permalink raw reply related\t\\[**flat**|nested\\] 7+ messages in thread",
+   "published": "2007-07-25",
+   "tokens": 125
+  },
+  {
+   "id": "dbcafc3c",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "This is useful if the branch on which you ran `git` `stash` `push` has\nchanged enough that `git` `stash` `apply` fails due to conflicts.\n[...]\nthe stash entry is applied on top of the commit that was HEAD at the\ntime `git` `stash` was run, it restores the originally stashed state\n[...]\nRemove all the stash entries.\n[...]\nRemove a single stash entry from the list of stash entries.",
+   "published": "2026-09-28",
+   "tokens": 96
+  },
+  {
+   "id": "e3a2e909",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "> zeisberg@cassiopeia:/tmp/repo$ cd dir; git stash apply\n[...]\ngit-stash.sh |    1 +\n[...]\ndiff --git a/git-stash.sh b/git-stash.sh\n[...]\n--- a/git-stash.sh\n+++ b/git-stash.sh",
+   "published": "2007-07-25",
+   "tokens": 44
+  },
+  {
+   "id": "6b813524",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "Remove a single stashed state from the stash list and apply it\n[...]\noperation of `git` `stash` `push`.\n[...]\nand call `git` `stash` `drop` manually afterwards.\n- `apply` \\[`--index`\\] \\[`-q` | `--quiet`\\] \\[*\\<stash>*\\]",
+   "published": "2026-09-28",
+   "tokens": 55
+  },
+  {
+   "id": "e5328b81",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "\tgit commit -m initial\n\t# Create the stash that we'll use\n\techo \"This is correct\" > file\n\tgit stash save \"Save off correct line in what will be stash@{1}\"\n\t# Create another stash (the default one) which we won't use\n\techo \"This should not be shown\" > file\n\tgit stash save \"Save off incorrect line in what will be stash@{0}\"\n\t# They are correctly created\n\tgit stash list\n\t# \"git-stash apply arg\" works\n\tgit reset --hard\n\tgit-stash apply stash@{1}\n\techo \"git-stash apply respects its argument\"\n\tcat file\n\t# But \"git stash apply arg\" doesn't\n\tgit reset --hard\n\tgit stash apply stash@{1}",
+   "published": "2008-06-04",
+   "tokens": 146
+  },
+  {
+   "id": "52859c70",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "# Create the stash that we'll use\necho \"This is correct\" > file\ngit stash save \"Save off correct line in what will be stash@{1}\"\n# Create another stash (the default one) which we won't use\necho \"This should not be shown\" > file\ngit stash save \"Save off incorrect line in what will be stash@{0}\"\n# They are correctly created\ngit stash list\n# \"git-stash apply arg\" works\ngit reset --hard\ngit-stash apply stash@{1}\necho \"git-stash apply respects its argument\"\n[...]\n# But \"git stash apply arg\" doesn't\ngit reset --hard\ngit stash apply stash@{1}",
+   "published": "2008-06-04",
+   "tokens": 136
+  },
+  {
+   "id": "ca783b10",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "+\tgit stash apply",
+   "published": "2007-07-25",
+   "tokens": 5
+  },
+  {
+   "id": "4bb932a0",
+   "url": "https://stackoverflow.com/questions/15212882/how-can-i-apply-only-some-of-a-git-stash",
+   "title": "How can I apply only some of a git stash? - Stack Overflow",
+   "text": "Mar 4, 2013 \u00b7 This will let you choose piece by piece what you want to apply to your work tree from the stash. After you're done using git checkout -p, the changes you accepted will have been applied to your work tree and added to the cache/index, ready to commit.",
+   "published": null,
+   "tokens": 66
+  },
+  {
+   "id": "31844bfd",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "+++ b/t/t3903-stash.sh\n@@ -66,4 +66,18 @@ test\\_expect\\_success 'apply stashed changes (including index)' '\n[...]\n+\tgit add file dir/file &&\n[...]\n+\tgit stash &&\n[...]\n+\tgit stash apply",
+   "published": "2007-07-25",
+   "tokens": 47
+  },
+  {
+   "id": "ebfbe3cf",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "operation of `git` `stash` `push`.\n[...]\n- `apply` \\[`--index`\\] \\[`-q` | `--quiet`\\] \\[*\\<stash>*\\]",
+   "published": "2026-09-28",
+   "tokens": 25
+  },
+  {
+   "id": "36d749df",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "`git` `stash` `list` \\[*\\<log-options>*\\]\n`git` `stash` `show` \\[`-u` | `--include-untracked` | `--only-untracked`\\] \\[*\\<diff-options>*\\] \\[*\\<stash>*\\]\n`git` `stash` `drop` \\[`-q` | `--quiet`\\] \\[*\\<stash>*\\]\n`git` `stash` `pop` \\[`--index`\\] \\[`-q` | `--quiet`\\] \\[*\\<stash>*\\]\n`git` `stash` `apply` \\[`--index`\\] \\[`-q` | `--quiet`\\] \\[`--label-ours=`*\\<label>*\\] \\[`--label-theirs=`*\\<label>*\\] \\[`--label-base=`*\\<label>*\\] \\[*\\<stash>*\\]\n`git` `stash` `branch` *\\<branchname>* \\[*\\<stash>*\\]",
+   "published": "2026-09-28",
+   "tokens": 125
+  },
+  {
+   "id": "e77dff29",
+   "url": "https://stackoverflow.com/questions/1910082/how-can-i-apply-a-specific-stash-entry",
+   "title": "git - How can I apply a specific stash entry? - Stack Overflow",
+   "text": "Dec 15, 2009 \u00b7 The user always has to say \"stash@ {$N}\" when naming a single element in the default location of the stash, i.e. reflogs in refs/stash. The \"git stash\" command learned to accept \"git stash apply 4\" as a short-hand for \"git stash apply stash@ {4}\" See more on stackoverflow",
+   "published": null,
+   "tokens": 72
+  },
+  {
+   "id": "264a67b2",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "\\* **Re: BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works**\n2008-06-04 23:46 BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works Eric Raible\n[...]\n> \"git stash apply stash@{1}\" doesn't work, but\n> \"git-stash apply stash@{1}\" does.",
+   "published": "2008-06-04",
+   "tokens": 67
+  },
+  {
+   "id": "6af21204",
+   "url": "https://git-scm.com/docs/git-stash",
+   "title": "Git",
+   "text": "`git` `stash` `drop` \\[`-q` | `--quiet`\\] \\[*\\<stash>*\\]\n[...]\n`git` `stash` `apply` \\[`--index`\\] \\[`-q` | `--quiet`\\] \\[`--label-ours=`*\\<label>*\\] \\[`--label-theirs=`*\\<label>*\\] \\[`--label-base=`*\\<label>*\\] \\[*\\<stash>*\\]\n`git` `stash` `branch` *\\<branchname>* \\[*\\<stash>*\\]",
+   "published": "2026-09-28",
+   "tokens": 70
+  },
+  {
+   "id": "936087e5",
+   "url": "https://stackoverflow.com/questions/1910082/how-can-i-apply-a-specific-stash-entry",
+   "title": "git - How can I apply a specific stash entry? - Stack Overflow",
+   "text": "The \"git stash\" command learned to accept \"git stash apply 4\" as a short-hand for \"git stash apply stash@ {4}\" See more on stackoverflow",
+   "published": null,
+   "tokens": 34
+  },
+  {
+   "id": "ac359cab",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "\\* **BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works\n[...]\nTo: git; **+Cc:** nanako3, gitster\n[...]\n\"git stash apply stash@{1}\" doesn't work, but\n\"git-stash apply stash@{1}\" does.\n[...]\n# Create a minimal repo\nmkdir stash-bug\n[...]\ngit add file",
+   "published": "2008-06-04",
+   "tokens": 67
+  },
+  {
+   "id": "9cfeb6d2",
+   "url": "https://lore.kernel.org/all/20070725223244.GB21274@dervierte/T/",
+   "title": "git stash apply segfaulting when called in subdir",
+   "text": "+\tgit stash &&\n[...]\n+\tgit stash apply",
+   "published": "2007-07-25",
+   "tokens": 10
+  },
+  {
+   "id": "a4dfbc12",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "\\* **Re: BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works**\n  2008-06-04 23:46 BUG: \"git stash apply \\<arg>\" broken, \"git-stash apply \\<arg>\" works Eric Raible\n**@ 2008-06-05  0:13 \\` Johannes Schindelin**\n  2008-06-05 11:17   \\` Eric Raible\n  0 siblings, 1 reply; 3+ messages in thread\nFrom: Johannes Schindelin @ 2008-06-05  0:13 UTC (permalink / raw)\n  To: Eric Raible; **+Cc:** git, nanako3, gitster\nHi,\nOn Wed, 4 Jun 2008, Eric Raible wrote:\n> Synopsis:\n> \"git stash apply stash@{1}\" doesn't work, but\n> \"git-stash apply stash@{1}\" does.\n> \n> Platform:",
+   "published": "2008-06-04",
+   "tokens": 145
+  },
+  {
+   "id": "db143517",
+   "url": "https://public-inbox.org/git/loom.20080605T110928-264@post.gmane.org/T/",
+   "title": "BUG: \"git stash apply <arg>\" broken, \"git-stash apply <arg>\" works",
+   "text": "# \"git-stash apply arg\" works\ngit reset --hard\ngit-stash apply stash@{1}\necho \"git-stash apply respects its argument\"\n[...]\n# But \"git stash apply arg\" doesn't\ngit reset --hard\ngit stash apply stash@{1}",
+   "published": "2008-06-04",
+   "tokens": 51
+  }
+ ],
+ "sqlalchemy 2.0 select join example": [
+  {
+   "id": "08c80022",
+   "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+   "title": "Writing SELECT statements for ORM Mapped Classes",
+   "text": "The usage of `Select.join()` in an ORM context for 2.0 style",
+   "published": "2026-12-04",
+   "tokens": 15
+  },
+  {
+   "id": "05fdd167",
+   "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+   "title": "Writing SELECT statements for ORM Mapped Classes",
+   "text": "A second form of `Select.join()` allows any mapped entity or core\n[...]\nIn this usage, `Select.join()`",
+   "published": "2026-12-04",
+   "tokens": 26
+  },
+  {
+   "id": "f404e21b",
+   "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+   "title": "Writing SELECT statements for ORM Mapped Classes",
+   "text": "```\n>>> address_alias_1 = aliased(Address)\n>>> address_alias_2 = aliased(Address)\n>>> stmt = (\n...     select(User)\n...     .join(address_alias_1, User.addresses)\n...     .where(address_alias_1.email_address == \"[email\u00a0protected]\")\n...     .join(address_alias_2, User.addresses)\n...     .where(address_alias_2.email_address == \"[email\u00a0protected]\")\n... )\n>>> print(stmt)\nSELECT user_account.id, user_account.name, user_account.fullname\nFROM user_account\nJOIN address AS address_1 ON user_account.id = address_1.user_id\nJOIN address AS address_2 ON user_account.id = address_2.user_id",
+   "published": "2026-12-04",
+   "tokens": 146
+  },
+  {
+   "id": "bd6e67fe",
+   "url": "http://sqlzoo.net/wiki/SELECT_.._JOIN",
+   "title": "SQLZoo",
+   "text": "You can use a JOIN to get results from two or more related tables.\nIn this example each row of the table `games` is related to a row of the table `city`.\nIf you want to find the country where the games took place you must JOIN the games table to the city table on the common field that is games.city and city.name\n\n```\nSELECT games.yr, city.country\n  FROM scott.games JOIN scott.city\n       ON (games.city = city.name)\n```\n```\nSELECT games.yr, city.country\n  FROM games JOIN city\n       ON (games.city = city.name)\n```\n\nSee also",
+   "published": "2014-08-21",
+   "tokens": 132
+  },
+  {
+   "id": "19d797db",
+   "url": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+   "title": "Using SELECT Statements",
+   "text": "```\n>>> from sqlalchemy.orm import aliased\n>>> address_alias_1 = aliased(Address)\n>>> address_alias_2 = aliased(Address)\n>>> print(\n...     select(User)\n...     .join_from(User, address_alias_1)\n...     .where(address_alias_1.email_address == \"[email\u00a0protected]\")\n...     .join_from(User, address_alias_2)\n...     .where(address_alias_2.email_address == \"[email\u00a0protected]\")\n... )\nSELECT user_account.id, user_account.name, user_account.fullname\nFROM user_account\nJOIN address AS address_1 ON user_account.id = address_1.user_id\nJOIN address AS address_2 ON user_account.id = address_2.user_id",
+   "published": "2026-12-04",
+   "tokens": 149
+  },
+  {
+   "id": "54bb6d79",
+   "url": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+   "title": "Using SELECT Statements",
+   "text": "```\n>>> print(\n...     func.unnest(\n...         func.percentile_disc([0.25, 0.5, 0.75, 1]).within_group(user_table.c.name)\n...     )\n... )\nunnest(percentile_disc(:percentile_disc_1) WITHIN GROUP (ORDER BY user_account.name))\n```\n\u201cFILTER\u201d is supported by some backends to limit the range of an aggregate function to a\nparticular subset of rows compared to the total range of rows returned, available\nusing the `FunctionElement.filter()` method:",
+   "published": "2026-12-04",
+   "tokens": 111
+  },
+  {
+   "id": "c9c5ebee",
+   "url": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+   "title": "Using SELECT Statements",
+   "text": "```\n>>> print(\n...     func.unnest(\n...         func.percentile_disc([0.25, 0.5, 0.75, 1]).within_group(user_table.c.name)\n...     )\n... )\nunnest(percentile_disc(:percentile_disc_1) WITHIN GROUP (ORDER BY user_account.name))\n```",
+   "published": "2026-12-04",
+   "tokens": 57
+  },
+  {
+   "id": "24596896",
+   "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+   "title": "Writing SELECT statements for ORM Mapped Classes",
+   "text": "The usage of `Select.join()` in an ORM context for 2.0 style\nqueries is mostly equivalent, minus legacy use cases, to the usage of the\n`Query.join()` method in 1.x style queries.\n\n### Simple Relationship Joins\nConsider a mapping between two classes `User` and `Address`,\nwith a relationship `User.addresses` representing a collection\nof `Address` objects associated with each `User`.   The most\ncommon usage of `Select.join()`\nis to create a JOIN along this\nrelationship, using the `User.addresses` attribute as an indicator\nfor how this should occur:",
+   "published": "2026-12-04",
+   "tokens": 138
+  },
+  {
+   "id": "37b77f73",
+   "url": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+   "title": "Using SELECT Statements",
+   "text": "```\n>>> from sqlalchemy import func\n>>> print(select(func.count(\"*\")).select_from(user_table))\nSELECT count(:count_2) AS count_1\nFROM user_account\n```\n[...]\nregarding the interaction of `Select.select_from()` and\n`Select.join()`.",
+   "published": "2026-12-04",
+   "tokens": 58
+  },
+  {
+   "id": "87f25b23",
+   "url": "http://www.sqlalchemy.org/docs/orm/examples.html",
+   "title": "ORM Examples \u2014 SQLAlchemy 2.0 Documentation",
+   "text": "The SQLAlchemy distribution includes a variety of code examples illustrating a select set of patterns, some typical and some not so typical. All are runna\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "bc98d37d",
+   "url": "https://docs.sqlalchemy.org/en/20/tutorial/data_select.html",
+   "title": "Using SELECT Statements",
+   "text": "SQLAlchemy\u2019s `Select` construct supports compositions of this",
+   "published": "2026-12-04",
+   "tokens": 16
+  },
+  {
+   "id": "7e379d69",
+   "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+   "title": "Writing SELECT statements for ORM Mapped Classes",
+   "text": "The usage of `Select.join()` in an ORM context for 2.0 style\n[...]\n`Query.join()` method in 1.x style queries.\n[...]\ncommon usage of `Select.join()`",
+   "published": "2026-12-04",
+   "tokens": 37
+  }
+ ],
+ "why is my react component re-rendering too often": [
+  {
+   "id": "dd4f2bf2",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "React re-rendering is a normal part of how React works.\nEvery time the state or props of a component change, React updates the UI to reflect the new data.\n[...]\nHowever, React re-rendering too often **can create performance problems**, especially in large applications.\nDevelopers sometimes notice that components update again and again even when nothing meaningful has changed.\nWhen unnecessary React re-rendering happens frequently, it can slow down the interface, increase CPU usage, and make debugging harder.",
+   "published": "2026-03-16",
+   "tokens": 129
+  },
+  {
+   "id": "5fb62d7d",
+   "url": "http://stackoverflow.com/a/38332850",
+   "title": "javascript - React component not re-rendering on state change - \u2026",
+   "text": "14 Answers 14 My scenario was a little different. And I think that many newbies like me would be stumped - so sharing here. My state variable is an array\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "904a27a7",
+   "url": "https://labs.madisoft.it/why-is-my-react-component-re-rendering/",
+   "title": "Why is my React component re-rendering?",
+   "text": "If re-rendering a component causes a problem or produces some noticeable visual artifact, it\u2019s a bug in your component!\n[...]\nMost performance problems in React apps are caused by chains of updates originating from Effects that cause your components to render over and over.",
+   "published": "2024-05-10",
+   "tokens": 69
+  },
+  {
+   "id": "a8f79131",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "In this guide, I will explore why React components re-render too often and how to prevent unnecessary updates using simple and practical techniques. All of these techniques have been used in my current or previous projects. They may look simple, but they are very effective in real-world scenarios.",
+   "published": "2026-03-16",
+   "tokens": 75
+  },
+  {
+   "id": "b95db540",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "```jsx\nconst Dashboard = () => {\n  const config = { theme: \"dark\" };\n  return <Widget settings={config} />;\n};\n```\nHere the config object is recreated on every render. Even if the values are the same, **React treats it as new data**.\n\nState management can also trigger frequent updates. When multiple components share the same state or when state is stored too high in the component tree, many components may re-render together.\n\nBefore optimizing performance, it is helpful to identify which components are re-rendering too often. Developers often rely on simple console logs during development.",
+   "published": "2026-03-16",
+   "tokens": 149
+  },
+  {
+   "id": "ce773297",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "Before optimizing performance, it is helpful to identify which components are re-rendering too often.",
+   "published": "2026-03-16",
+   "tokens": 26
+  },
+  {
+   "id": "46863238",
+   "url": "http://stackoverflow.com/a/38332850",
+   "title": "javascript - React component not re-rendering on state change - \u2026",
+   "text": "14 Answers 14 My scenario was a little different.\n[...]\nMy state variable is an array\u2026",
+   "published": null,
+   "tokens": 22
+  },
+  {
+   "id": "6c3dfa1a",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "In this guide, I will explore why React components re-render too often and how to prevent unnecessary updates using simple and practical techniques.",
+   "published": "2026-03-16",
+   "tokens": 37
+  },
+  {
+   "id": "d519c744",
+   "url": "https://labs.madisoft.it/why-is-my-react-component-re-rendering/",
+   "title": "Why is my React component re-rendering?",
+   "text": "3. Keep your rendering logic pure. If re-rendering a component causes a problem or produces some noticeable visual artifact, it\u2019s a bug in your component! Fix the bug instead of adding memoization.\n4. Avoid unnecessary Effects that update state. Most performance problems in React apps are caused by chains of updates originating from Effects that cause your components to render over and over.\n5. Try to remove unnecessary dependencies from your Effects. For example, instead of memoization, it\u2019s often simpler to move some object or a function inside an Effect or outside the component.",
+   "published": "2024-05-10",
+   "tokens": 147
+  },
+  {
+   "id": "de7d48fd",
+   "url": "https://labs.madisoft.it/why-is-my-react-component-re-rendering/",
+   "title": "Why is my React component re-rendering?",
+   "text": "While the current app delivers a smooth experience, it\u2019s important to consider future scalability. Unnecessary re-renders can become a performance bottleneck as the application grows with more features and components. To illustrate this potential challenge, let\u2019s introduce a `SlowComponent` simulating a computationally expensive component or a large component tree. The top right counter tracks re-renders, excluding double re-renders due to React\u2019s Strict Mode.",
+   "published": "2024-05-10",
+   "tokens": 116
+  },
+  {
+   "id": "38a3e1e6",
+   "url": "https://labs.madisoft.it/why-is-my-react-component-re-rendering/",
+   "title": "Why is my React component re-rendering?",
+   "text": "So how could we benefit from them?\n\n### memo\nOptimizing with `memo`\u00a0 is only valuable when your component re-renders often with the same exact props, and its re-rendering logic is expensive. Remember the false myth \u201ca component re-renders only when its props change\u201d? Well, `memo` makes this statement true. When using `memo` React will apply a change detection algorithm to the component\u2019s props to decide whether to reuse its memoized version or not. Otherwise the component will always be re-rendered when its parent does.",
+   "published": "2024-05-10",
+   "tokens": 132
+  },
+  {
+   "id": "b7cc98fe",
+   "url": "https://a9kit.com/react-re-rendering-too-often/",
+   "title": "How to Fix React Re-Rendering Too Often (Causes & Solutions)",
+   "text": "One common reason for excessive React re-rendering is **parent component updates**.\nIn React, when a parent component re-renders, all its children render again unless optimization is used.",
+   "published": "2026-03-16",
+   "tokens": 47
+  },
+  {
+   "id": "d827997d",
+   "url": "https://labs.madisoft.it/why-is-my-react-component-re-rendering/",
+   "title": "Why is my React component re-rendering?",
+   "text": "### memo\nOptimizing with `memo`\u00a0 is only valuable when your component re-renders often with the same exact props, and its re-rendering logic is expensive.",
+   "published": "2024-05-10",
+   "tokens": 39
+  }
+ ],
+ "how do I speed up a slow sql query": [
+  {
+   "id": "42272a4d",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+   "title": "Troubleshoot Slow-Running Queries in SQL Server - SQL Server",
+   "text": "## How to identify slow-running queries in SQL Server\nTo establish that you have query performance issues on your SQL Server instance, start by examining queries by their execution time (elapsed time).",
+   "published": "2026-08-12",
+   "tokens": 51
+  },
+  {
+   "id": "b72481ae",
+   "url": "https://blog.mozilla.org/nfroyd/2012/05/30/slow-sql-in-xpcshell-testing/",
+   "title": "Nathan's Blog writing code to help other people write code",
+   "text": "One of the best things about performance monitoring is that it sometimes shows up problems in very unexpected areas.",
+   "published": "2012-05-30",
+   "tokens": 29
+  },
+  {
+   "id": "11baacbc",
+   "url": "https://blog.mozilla.org/nfroyd/2012/05/30/slow-sql-in-xpcshell-testing/",
+   "title": "Nathan's Blog writing code to help other people write code",
+   "text": "I\u2019m guessing that this slow SQL does not occur during all xpcshell tests, but only those that create a profile (about 5% of tests). which would translate into \\~1% of xpcshell testing time.",
+   "published": "2012-05-30",
+   "tokens": 48
+  },
+  {
+   "id": "78e521b9",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+   "title": "Troubleshoot Slow-Running Queries in SQL Server - SQL Server",
+   "text": "## Summary\nThis article describes how to troubleshoot slow-running queries in SQL Server, one of the most common performance issues that database applications experience.\nIt provides a methodology that determines whether a query is slow because it's *waiting* on a bottleneck, or because it's *running* (executing) on the CPU for a long time.",
+   "published": "2026-08-12",
+   "tokens": 86
+  },
+  {
+   "id": "fe61f0bd",
+   "url": "https://blog.mozilla.org/nfroyd/2012/05/30/slow-sql-in-xpcshell-testing/",
+   "title": "Nathan's Blog writing code to help other people write code",
+   "text": "One of the best things about performance monitoring is that it sometimes shows up problems in very unexpected areas.\u00a0 Yesterday while working on some improvements to telemetry, I noticed that the telemetry packets being sent had information for `slowSQLStartup`.\u00a0 That is, there were some SQL queries (4 of them, to be exact; 3 unique queries) that were taking more than 150 ms to run just during xpcshell testing.\n\nThese queries were run by the addons manager and already have a bug on file.",
+   "published": "2012-05-30",
+   "tokens": 123
+  },
+  {
+   "id": "58f6d8b5",
+   "url": "https://www.datacamp.com/blog/sql-query-optimization",
+   "title": "SQL Query Optimization: 15 Techniques for Better Performance",
+   "text": "Jan 30, 2025 \u00b7 Learn the top SQL query optimization techniques, including indexing, efficient joins, and subqueries, to improve performance and reduce database load.",
+   "published": null,
+   "tokens": 42
+  },
+  {
+   "id": "190b753f",
+   "url": "https://blog.mozilla.org/nfroyd/2012/05/30/slow-sql-in-xpcshell-testing/",
+   "title": "Nathan's Blog writing code to help other people write code",
+   "text": "I\u2019m guessing that this slow SQL does not occur during all xpcshell tests, but only those that create a profile (about 5% of tests). which would translate into \\~1% of xpcshell testing time. Still, speedups are speedups, and fixing these queries would be a good speedup for Firefox users generally.",
+   "published": "2012-05-30",
+   "tokens": 75
+  },
+  {
+   "id": "2f119d84",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+   "title": "Troubleshoot Slow-Running Queries in SQL Server - SQL Server",
+   "text": "## Summary\nThis article describes how to troubleshoot slow-running queries in SQL Server, one of the most common performance issues that database applications experience.",
+   "published": "2026-08-12",
+   "tokens": 43
+  },
+  {
+   "id": "abad4626",
+   "url": "https://blog.mozilla.org/nfroyd/2012/05/30/slow-sql-in-xpcshell-testing/",
+   "title": "Nathan's Blog writing code to help other people write code",
+   "text": "Yesterday while working on some improvements to telemetry, I noticed that the telemetry packets being sent had information for `slowSQLStartup`.\nThat is, there were some SQL queries (4 of them, to be exact; 3 unique queries) that were taking more than 150 ms to run just during xpcshell testing.\nThese queries were run by the addons manager and already have a bug on file.",
+   "published": "2012-05-30",
+   "tokens": 93
+  }
+ ],
+ "best way to handle secrets in a github actions workflow": [
+  {
+   "id": "0624ea01",
+   "url": "https://www.stephane-robert.info/en/docs/github-actions/workflows/variables-secrets/",
+   "title": "Variables and secrets in GitHub Actions",
+   "text": "- **Understand the `GITHUB_TOKEN`** and environment secrets\n[...]\n- **Avoid the traps**: injection through `GITHUB_ENV`, empty secrets on forks",
+   "published": "2025-12-23",
+   "tokens": 36
+  },
+  {
+   "id": "767d7a40",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "In your GitHub Actions workflow, use a `step` to call the shell script and decrypt the secret.\n[...]\n```\nname: Workflows with large secrets\non: push\njobs:\n  my-job:\n    name: My Job\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Decrypt large secret\n        run: ./decrypt_secret.sh\n        env:",
+   "published": "2026-03-10",
+   "tokens": 84
+  },
+  {
+   "id": "e82e0091",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "In your GitHub Actions workflow, use a `step` to call the shell script and decrypt the secret.",
+   "published": "2026-03-10",
+   "tokens": 24
+  },
+  {
+   "id": "65307545",
+   "url": "https://www.stephane-robert.info/en/docs/github-actions/workflows/variables-secrets/",
+   "title": "Variables and secrets in GitHub Actions",
+   "text": "| Level | Access | Configuration | \n|---|---|---|\n| Repository | This repository only | Settings, then Secrets | \n| Environment | Jobs carrying that environment | Settings, then Environments | \n| Organisation | Every repository of the organisation | Org Settings, then Secrets |\n\n### Using a secret\nA secret is **always consumed through an `env:` block**: the value becomes an\n**environment variable** the script reads without ever appearing in the workflow\ndefinition. Some actions also accept a token as a **`with:` parameter**.",
+   "published": "2025-12-23",
+   "tokens": 133
+  },
+  {
+   "id": "f93d58fb",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "To provide an action with a secret as an input or environment variable, you can use the `secrets` context to access secrets you've created in your repository.",
+   "published": "2026-03-10",
+   "tokens": 40
+  },
+  {
+   "id": "b7aedcd1",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "7. In your GitHub Actions workflow, use a `step` to call the shell script and decrypt the secret. To have a copy of your repository in the environment that your workflow runs in, you'll need to use the `actions/checkout` action. Reference your shell script using the `run` command relative to the root of your repository.\n```\nname: Workflows with large secrets\non: push\njobs:\n  my-job:\n    name: My Job\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - name: Decrypt large secret\n        run: ./decrypt_secret.sh\n        env:",
+   "published": "2026-03-10",
+   "tokens": 139
+  },
+  {
+   "id": "ccf1f71d",
+   "url": "https://www.stephane-robert.info/en/docs/github-actions/workflows/variables-secrets/",
+   "title": "Variables and secrets in GitHub Actions",
+   "text": "## What you will learn\n- **Tell variables and secrets apart** and know which to use\n- **Define variables** at four levels: workflow, job, step, configuration\n- **Consume a secret** without ever exposing it in the logs\n- **Understand the `GITHUB_TOKEN`** and environment secrets\n- **Pass values** between steps and between jobs through outputs\n- **Avoid the traps**: injection through `GITHUB_ENV`, empty secrets on forks\n\nThis guide assumes you already know how to write a workflow.",
+   "published": "2025-12-23",
+   "tokens": 121
+  },
+  {
+   "id": "294e738b",
+   "url": "https://stackoverflow.com/questions/71524542/how-to-use-reusable-github-workflows-and-keep-secrets-in-a-single-place",
+   "title": "How to use reusable GitHub workflows and keep secrets in a ...",
+   "text": "Mar 18, 2022 \u00b7 GitHub Actions simplifies using secrets with reusable workflows with the secrets: inherit keyword. Previously when passing secrets to a reusable workflow, you had to pass each secret as a separate argument. See more on stackoverflow",
+   "published": null,
+   "tokens": 62
+  },
+  {
+   "id": "bb73f9c4",
+   "url": "https://docs.github.com/en/actions/reference/security/secrets",
+   "title": "Secrets reference",
+   "text": "To store larger secrets, see Using secrets in GitHub Actions.\n[...]\nGitHub automatically redacts the following sensitive information from workflow logs.",
+   "published": "2026-03-10",
+   "tokens": 38
+  },
+  {
+   "id": "b8317003",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "For more information, see Contexts reference and Workflow syntax for GitHub Actions.",
+   "published": "2026-03-10",
+   "tokens": 21
+  },
+  {
+   "id": "bd03473c",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+   "title": "Using secrets in GitHub Actions",
+   "text": "To provide an action with a secret as an input or environment variable, you can use the `secrets` context to access secrets you've created in your repository. For more information, see Contexts reference and Workflow syntax for GitHub Actions.",
+   "published": "2026-03-10",
+   "tokens": 61
+  },
+  {
+   "id": "b1a8aa1a",
+   "url": "https://stackoverflow.com/questions/71524542/how-to-use-reusable-github-workflows-and-keep-secrets-in-a-single-place",
+   "title": "How to use reusable GitHub workflows and keep secrets in a ...",
+   "text": "Mar 18, 2022 \u00b7 GitHub Actions simplifies using secrets with reusable workflows with the secrets: inherit keyword.",
+   "published": null,
+   "tokens": 29
+  },
+  {
+   "id": "dae15a97",
+   "url": "https://stackoverflow.com/questions/71524542/how-to-use-reusable-github-workflows-and-keep-secrets-in-a-single-place",
+   "title": "How to use reusable GitHub workflows and keep secrets in a ...",
+   "text": "Mar 18, 2022 \u00b7 GitHub Actions simplifies using secrets with reusable workflows with the secrets: inherit keyword.\nPreviously when passing secrets to a reusable workflow, you had to pass each secret as a separate argument.",
+   "published": null,
+   "tokens": 56
+  },
+  {
+   "id": "0658bd72",
+   "url": "https://www.stephane-robert.info/en/docs/github-actions/workflows/variables-secrets/",
+   "title": "Variables and secrets in GitHub Actions",
+   "text": "**environment variable** the script reads without ever appearing in the workflow\n[...]\nSome actions also accept a token as a **`with:` parameter**.",
+   "published": "2025-12-23",
+   "tokens": 37
+  },
+  {
+   "id": "d9e3f565",
+   "url": "https://docs.github.com/en/actions/reference/security/secrets",
+   "title": "Secrets reference",
+   "text": "To help ensure that GitHub redacts your secrets in logs correctly, avoid using structured data as the values of secrets.\n[...]\nGitHub stores secret names as uppercase regardless of how they are entered.",
+   "published": "2026-03-10",
+   "tokens": 51
+  }
+ ],
+ "how to choose between sqlite and postgres for a small app": [
+  {
+   "id": "552b7081",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "PostgreSQL can ingest streaming data efficiently, run-heavy analytical workloads in parallel, scale-out across multiple servers, and provide enterprise-grade uptime. Choosing PostgreSQL will enable the building of a robust and scalable analytics platform.\n\nThis example illustrates when PostgreSQL is the clear choice over SQLite based on the use case requirements and benefits of PostgreSQL's capabilities.\n\nTo summarize, here are some key points to help you choose between SQLite and PostgreSQL:",
+   "published": "2023-10-17",
+   "tokens": 125
+  },
+  {
+   "id": "e2001b9b",
+   "url": "https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison",
+   "title": "SQLite vs PostgreSQL: A Detailed Comparison - DataCamp",
+   "text": "Jun 30, 2024 \u00b7 Explore the strengths, use cases, and performance differences between SQLite vs PostgreSQL. Discover which database system suits your project needs.",
+   "published": null,
+   "tokens": 41
+  },
+  {
+   "id": "2ee7edc5",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "Based on their capabilities and typical use cases, here are some guidelines on when to choose SQLite or PostgreSQL:",
+   "published": "2023-10-17",
+   "tokens": 29
+  },
+  {
+   "id": "d500c40b",
+   "url": "https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison",
+   "title": "SQLite vs PostgreSQL: A Detailed Comparison - DataCamp",
+   "text": "Jun 30, 2024 \u00b7 Explore the strengths, use cases, and performance differences between SQLite vs PostgreSQL.",
+   "published": null,
+   "tokens": 27
+  },
+  {
+   "id": "e47f45ad",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "Based on their capabilities and typical use cases, here are some guidelines on when to choose SQLite or PostgreSQL:\n**Prefer SQLite when you need:**\n- A simple, lightweight embedded database for a desktop/mobile app\n[...]\n- Basic local data management with simple SQL\n- A portable, serverless database file to bundle with an app\n**Prefer PostgreSQL when you need:**",
+   "published": "2023-10-17",
+   "tokens": 92
+  },
+  {
+   "id": "1fb003b4",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "Based on their capabilities and typical use cases, here are some guidelines on when to choose SQLite or PostgreSQL:\n\n**Prefer SQLite when you need:**\n\n- A simple, lightweight embedded database for a desktop/mobile app\n- Low-maintenance data storage for a device or product\n- Basic local data management with simple SQL\n- A portable, serverless database file to bundle with an app\n\n**Prefer PostgreSQL when you need:**",
+   "published": "2023-10-17",
+   "tokens": 105
+  },
+  {
+   "id": "564b6442",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "- **Identify use case fit** - SQLite for simple local DBs, PostgreSQL for server apps.\n- **For web/cloud apps**, PostgreSQL is usually the best fit for web/cloud apps unless a SQLite benefit like simplicity and portability is critical.",
+   "published": "2023-10-17",
+   "tokens": 59
+  },
+  {
+   "id": "24b55dd9",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "Based on their capabilities and typical use cases, here are some guidelines on when to choose SQLite or PostgreSQL:\n[...]\n- A simple, lightweight embedded database for a desktop/mobile app\n[...]\n- A portable, serverless database file to bundle with an app",
+   "published": "2023-10-17",
+   "tokens": 64
+  },
+  {
+   "id": "138fe506",
+   "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+   "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+   "text": "To summarize, here are some key points to help you choose between SQLite and PostgreSQL:",
+   "published": "2023-10-17",
+   "tokens": 22
+  }
+ ],
+ "how to reduce docker image size": [
+  {
+   "id": "7f2cdc92",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "I will keep adding tools to this list.\n\n## Summary\nThe above methods should help you build optimized Docker images and write better Dockerfiles.\n\nAlso, If you follow all the standard container best practices, you can reduce **the docker image size** to have lightweight image deployments.\n\nAlso, from a DevSecOps perspective, you can use open-source vulnerability scanning tools like Trivy to scan Docker images\n\nIf you are getting started with your Docker journey, you can check out my article on 3 methods to run docker in docker.",
+   "published": "2024-04-27",
+   "tokens": 133
+  },
+  {
+   "id": "3115a38f",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "You can reduce the docker image size up to 30x using Slim.\n3. **Docker Squash:** This utility helps you to reduce the image size by squashing image layers.",
+   "published": "2024-04-27",
+   "tokens": 39
+  },
+  {
+   "id": "2eee8cb9",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "If you want to **reduce docker image size**, you need to use the standard best practices in building a Docker Image.\nThis blog talks about different optimization techniques that you can quickly implement to make the smallest and **minimal docker image**.",
+   "published": "2024-04-27",
+   "tokens": 64
+  },
+  {
+   "id": "47e99edb",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "## How to Reduce Docker Image Size?\nIf we take a container image of a typical application, it contains a base image, **Dependencies/Files/Configs**, **and cruft** (unwanted software).\n[...]\nEither you use the examples given in the article or try the optimization techniques on existing Dockerfiles.",
+   "published": "2024-04-27",
+   "tokens": 75
+  },
+  {
+   "id": "74cbc4c0",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "### Java optimizations\nJava applications often result in large Docker images due to the JVM's size and the typical build process. Modern Java applications can leverage several techniques to significantly reduce image size.\n\nFirst, consider using the JLink tool to create a custom JRE with only the modules your application needs:\n\nFor Spring Boot applications, leverage the layered JAR feature to optimize layer caching:\n\nModern Java frameworks like Quarkus and Micronaut also offer native compilation, which can reduce both image size and startup time:",
+   "published": "2025-03-10",
+   "tokens": 139
+  },
+  {
+   "id": "d58f3e91",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "## Final thoughts\nReducing Docker image sizes is both an art and a science. By selecting appropriate base images, leveraging multi-stage builds, properly ordering your Dockerfile instructions, and implementing language-specific optimizations, you can significantly reduce image sizes without sacrificing functionality.",
+   "published": "2025-03-10",
+   "tokens": 80
+  },
+  {
+   "id": "b5e49ba4",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "## How to Reduce Docker Image Size?\nIf we take a container image of a typical application, it contains a base image, **Dependencies/Files/Configs**, **and cruft** (unwanted software).",
+   "published": "2024-04-27",
+   "tokens": 46
+  },
+  {
+   "id": "fed0c3f6",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "1. **Dive**: It is an image explorer tool that helps you discover layers in the Docker & OCI containers images. Using Dive, you can find ways to optimize your Docker images. Check out the Dive Github repo for more details.\n2. **SlimtoolKit:** It helps you optimize your Docker images for security and size. Check out the Docker Slim Github repo for more details. You can reduce the docker image size up to 30x using Slim.\n3. **Docker Squash:** This utility helps you to reduce the image size by squashing image layers. The squash feature is also available in the Docker CLI using squash flag.",
+   "published": "2024-04-27",
+   "tokens": 148
+  },
+  {
+   "id": "cee31ead",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "Also, If you follow all the standard container best practices, you can reduce **the docker image size** to have lightweight image deployments.",
+   "published": "2024-04-27",
+   "tokens": 36
+  },
+  {
+   "id": "1048beed",
+   "url": "https://stackoverflow.com/questions/43634109/how-can-i-reduce-the-size-of-docker-images",
+   "title": "How can I reduce the size of Docker images - Stack Overflow",
+   "text": "Apr 26, 2017 \u00b7 Using the official node alpine image as a base image, as most here suggested, is a simple solution to reduce the overall size of the image, because even the base alpine image is a lot smaller compared to the base ubuntu image.",
+   "published": null,
+   "tokens": 61
+  },
+  {
+   "id": "9b50f9e1",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "Docker containers have revolutionized how we package and deploy applications, but as projects grow in complexity, Docker images often become bloated.\n[...]\nOptimizing Docker images isn't just about saving space\u2014it's about creating more efficient, secure, and maintainable applications.\nThis article explores practical techniques for reducing Docker image sizes, using a Node.js application as our primary example but providing principles applicable to any technology stack.",
+   "published": "2025-03-10",
+   "tokens": 119
+  },
+  {
+   "id": "37100f9e",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "## Final thoughts\nReducing Docker image sizes is both an art and a science.",
+   "published": "2025-03-10",
+   "tokens": 19
+  },
+  {
+   "id": "7f542ff4",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "This article explores practical techniques for reducing Docker image sizes, using a Node.js application as our primary example but providing principles applicable to any technology stack.",
+   "published": "2025-03-10",
+   "tokens": 47
+  },
+  {
+   "id": "2394f6be",
+   "url": "https://devopslesson.com/tutorials/docker/docker-images-optimization",
+   "title": "Optimization",
+   "text": "# Optimization\nReduce Docker image size with slim base images, merged RUN layers, a .dockerignore file and non-root users.",
+   "published": "2026-02-04",
+   "tokens": 31
+  },
+  {
+   "id": "c6c4d506",
+   "url": "https://betterstack.com/community/guides/scaling-docker/reducing-docker-image-size/",
+   "title": "Reducing Docker Image Sizes: From 1.2GB to 150MB (or less)",
+   "text": "Modern Java applications can leverage several techniques to significantly reduce image size.\n[...]\nModern Java frameworks like Quarkus and Micronaut also offer native compilation, which can reduce both image size and startup time:",
+   "published": "2025-03-10",
+   "tokens": 58
+  },
+  {
+   "id": "3e34fa69",
+   "url": "https://stackoverflow.com/questions/43634109/how-can-i-reduce-the-size-of-docker-images",
+   "title": "How can I reduce the size of Docker images - Stack Overflow",
+   "text": "Apr 26, 2017 \u00b7 Using the official node alpine image as a base image, as most here suggested, is a simple solution to reduce the overall size of the image, because even the base alpine image is a lot smaller compared to the base ubuntu image. See more on stackoverflow",
+   "published": null,
+   "tokens": 67
+  },
+  {
+   "id": "42d2f05d",
+   "url": "https://devopslesson.com/tutorials/docker/docker-images-optimization",
+   "title": "Optimization",
+   "text": "# Optimization\nReduce Docker image size with slim base images, merged RUN layers, a .dockerignore file and non-root users. Eight practical steps with examples.\n\n## 1. Choose the Right Base Image\nYour base image has the single biggest impact on final image size. Most people just grab `node:20` or `python:3.12` without realizing there are much leaner alternatives:",
+   "published": "2026-02-04",
+   "tokens": 91
+  },
+  {
+   "id": "0d972bea",
+   "url": "https://devopscube.com/reduce-docker-image-size/",
+   "title": "How to Reduce Docker Image Size: 6 Optimization Methods",
+   "text": "If you want to **reduce docker image size**, you need to use the standard best practices in building a Docker Image.",
+   "published": "2024-04-27",
+   "tokens": 29
+  }
+ ],
+ "latest stable version of rust": [
+  {
+   "id": "1a8b3346",
+   "url": "https://github.com/rust-lang/rust/releases",
+   "title": "Releases \u00b7 rust-lang/rust",
+   "text": "## Rust 1.100.0\n## Language\n## Compiler\n## Platform Support\n- `i686-pc-windows-gnu` is now a tier 2 without host tools target",
+   "published": "2026-11-27",
+   "tokens": 32
+  },
+  {
+   "id": "28c6a9f5",
+   "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+   "title": "Announcing Rust 1.100.0 | Rust Blog",
+   "text": "When selecting versions, Cargo now skips any version published more recently than that, and tells you what it held back:\n[...]\nWhen a new version is needed right away, you can override the check for a single update:",
+   "published": "2026-11-12",
+   "tokens": 54
+  },
+  {
+   "id": "fbea0632",
+   "url": "https://tecadmin.net/software/rust/",
+   "title": "Rust Versions, Release History & EOL Dates",
+   "text": "Rust 1.0 shipped on 15 May 2015 with a stability promise, and a new stable release has followed every six weeks since.\n[...]\nFirefox adopted Rust components in 2017, the independent Rust Foundation was formed in 2021 by AWS, Google, Huawei, Microsoft and Mozilla, and Linux 6.1 merged initial support for writing kernel code in Rust at the end of 2022.",
+   "published": "2026-11-28",
+   "tokens": 88
+  },
+  {
+   "id": "7934a0c6",
+   "url": "https://releases.rs/",
+   "title": "Rust Versions",
+   "text": "## Stabilize `-Zdebuginfo-compression` as `-Cdebuginfo-compression` (339 days old)\n- *A-LLVM* - Area: Code generation parts specific to LLVM. Both correctness bugs and optimization-related issues.\n- *T-compiler* - Relevant to the compiler team, which will review and decide on the PR/issue.\n- *S-waiting-on-author* - Status: This is awaiting some action (such as code changes or more information) from the author.\n- *A-run-make* - Area: port run-make Makefiles to rmake.rs\n- *A-rust-for-linux* - Relevant for the Rust-for-Linux project\n\nOpen PR #150625",
+   "published": "2026-12-08",
+   "tokens": 138
+  },
+  {
+   "id": "94889e76",
+   "url": "https://releases.rs/",
+   "title": "Rust Versions",
+   "text": "- Stable: 1.100.1",
+   "published": "2026-12-08",
+   "tokens": 5
+  },
+  {
+   "id": "27e8d60b",
+   "url": "https://github.com/rust-lang/rust/releases",
+   "title": "Releases \u00b7 rust-lang/rust",
+   "text": "## Rust 1.97.0\n## Language\n## Platform Support\nRefer to Rust's platform support page for more information on Rust's tiered platform support.",
+   "published": "2026-11-27",
+   "tokens": 35
+  },
+  {
+   "id": "a2a2ef95",
+   "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+   "title": "Announcing Rust 1.100.0 | Rust Blog",
+   "text": "If you'd like to help us out by testing future releases, you might consider updating locally to use the beta channel (`rustup default beta`) or the nightly channel (`rustup default nightly`).\n[...]\n## What's in 1.100.0 stable\n### Never type\nAfter 10 years and 5 failed stabilization attempts, **the never type is finally stable**!",
+   "published": "2026-11-12",
+   "tokens": 83
+  },
+  {
+   "id": "95630ad7",
+   "url": "https://releases.rs/",
+   "title": "Rust Versions",
+   "text": "## Rust Versions\n#\n\n- Stable: 1.100.1\n- Beta: 1.101.0 (24 December, 2026, 16 days left)\n- Nightly: 1.102.0 (4 February, 2027, 58 days left)\n\n## Ongoing Stabilization PRs\n#",
+   "published": "2026-12-08",
+   "tokens": 43
+  },
+  {
+   "id": "4c2bc5f9",
+   "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+   "title": "Announcing Rust 1.100.0 | Rust Blog",
+   "text": "The Rust team is happy to announce a new version of Rust, 1.100.0.\n[...]\nIf you have a previous version of Rust installed via `rustup`, you can get 1.100.0 with:\n`$ rustup update stable`",
+   "published": "2026-11-12",
+   "tokens": 47
+  },
+  {
+   "id": "6b0b34f4",
+   "url": "https://tecadmin.net/software/rust/",
+   "title": "Rust Versions, Release History & EOL Dates",
+   "text": "Rust started in 2006 as a personal project of Graydon Hoare, then a Mozilla employee.\nMozilla began sponsoring it in 2009 and announced it in 2010 as a systems language that is as fast as C and C++ but safe from memory errors.\nInstead of a garbage collector, Rust checks ownership and borrowing at compile time, which rules out whole classes of bugs such as use-after-free and data races.",
+   "published": "2026-11-28",
+   "tokens": 97
+  },
+  {
+   "id": "5f4efd7c",
+   "url": "https://github.com/rust-lang/rust/releases",
+   "title": "Releases \u00b7 rust-lang/rust",
+   "text": "## Rust 1.97.0\n## Language\n## Platform Support\nRefer to Rust's platform support page for more information on Rust's tiered platform support.\n## Stabilized APIs\nThese previously stable APIs are now stable in const contexts:",
+   "published": "2026-11-27",
+   "tokens": 56
+  },
+  {
+   "id": "6af99a7b",
+   "url": "https://github.com/rust-lang/rust/releases",
+   "title": "Releases \u00b7 rust-lang/rust",
+   "text": "## Rust 1.100.1\n- library: fix regression where some types were not inferred as having `Iterator` impls\n- This backports a change to the unstable `const` version of `Iterator`, which unintentionally caused existing code to not be seen as implementing `Iterator` when a valid implementation was present.\n## Rust 1.100.0\n## Language\n## Compiler\n## Platform Support\n- `i686-pc-windows-gnu` is now a tier 2 without host tools target",
+   "published": "2026-11-27",
+   "tokens": 107
+  },
+  {
+   "id": "5d632144",
+   "url": "https://github.com/rust-lang/rust/releases",
+   "title": "Releases \u00b7 rust-lang/rust",
+   "text": "## Stabilized APIs\nThese previously stable APIs are now stable in const contexts:",
+   "published": "2026-11-27",
+   "tokens": 21
+  }
+ ],
+ "current postgresql major version": [
+  {
+   "id": "27124c77",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "#### PostgreSQL Support Lifecycle Overview\n| Aspect | Details | \n|---|---|\n| Release Frequency | One major version approximately every 12 months | \n| Support Duration | 5 years of active support for each major version | \n| What Support Includes | Regular minor releases with bug fixes and security patches | \n| End of Support | After 5 years, one final minor release is published, then no further updates | \n| EOL Definition | The point when a major version no longer receives any updates or security fixes | \n| Recommendation | Always run a major version that is within its 5-year support window |",
+   "published": "2026-11-09",
+   "tokens": 150
+  },
+  {
+   "id": "37fe70a5",
+   "url": "https://www.cybertec-postgresql.com/a-primer-on-postgresql-upgrade-methods/",
+   "title": "Upgrade to a new PostgreSQL major version | CYBERTEC PostgreSQL \u2026",
+   "text": "Upgrade to a new PostgreSQL major version Upgrade to a new major version of PostgreSQL, by Kaarel Moppel - Soon it's that time of the year again - basica\u2026",
+   "published": null,
+   "tokens": 39
+  },
+  {
+   "id": "41890a20",
+   "url": "https://databasefaqs.com/postgresql-latest-version/",
+   "title": "PostgreSQL Latest Version: 18.6, Support and EOL Dates",
+   "text": "| Latest major version | PostgreSQL 18 (first released 09/25/2025) | Versioning policy |\n[...]\n| Next major version | PostgreSQL 19, at RC 1 since 10/15/2026, not yet final | News archive |",
+   "published": "2026-03-03",
+   "tokens": 48
+  },
+  {
+   "id": "51e2837a",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "**Q4: Is it safe to run an EOL version in production?**\n\nIt is not recommended. Running an unsupported version increases security and compatibility risks significantly.\n\n**Q5: When should I upgrade my PostgreSQL version?**\n\nYou should plan the upgrade well before your current major version reaches the end of its five-year support window.",
+   "published": "2026-11-09",
+   "tokens": 85
+  },
+  {
+   "id": "b37e205e",
+   "url": "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+   "title": "PostgreSQL versions: latest 19.0 & EOL dates (Dec 2026)",
+   "text": "## The entire lifecycle of the product PostgreSQL\n## What is the PostgreSQL release strategy?\n## Frequently asked questions about PostgreSQL versions and end of life\n#### What is the latest version and patch of PostgreSQL?\nThe latest version of PostgreSQL is 19.0, the latest patch of the 19 release, published on 16 November 2026.",
+   "published": "2026-01-01",
+   "tokens": 83
+  },
+  {
+   "id": "6e16d65d",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "You should plan the upgrade well before your current major version reaches the end of its five-year support window.",
+   "published": "2026-11-09",
+   "tokens": 29
+  },
+  {
+   "id": "8313acc1",
+   "url": "https://www.postgresql.org/docs/release/",
+   "title": "Release Notes",
+   "text": "Below is the complete archive of release notes for every version of PostgreSQL.",
+   "published": "2026-11-19",
+   "tokens": 20
+  },
+  {
+   "id": "acdd2cba",
+   "url": "https://www.dict.cc/?s=current",
+   "title": "Deutsch-Englisch-W\u00f6rterbuch",
+   "text": "|  | **current** | 95 Lauf `{m}` |  | \n| **2 W\u00f6rter: Andere** | \n|  | electr. **current**-carrying `{adj}` | stromdurchflossen `[stromf\u00fchrend]` |  | \n|  | electr. **current**-carrying `{adj}` | stromf\u00fchrend |  | \n|  | electr. **current**-carrying `{adj}` | unter Strom stehend `[Draht,\u00a0Kabel, Klemme]` |  | \n|  | electr. **current**-compensated `{adj}` | stromkompensiert |  | \n|  | electr. **current**-controlled `{adj}` | stromgeregelt |  | \n|  | electr. tech. **current**-controlled `{adj}` | stromgesteuert |  | \n|  | electr. **current**-dependent `{adj}` | stromabh\u00e4ngig |  | ",
+   "published": "2019-07-14",
+   "tokens": 146
+  },
+  {
+   "id": "a6ff5996",
+   "url": "https://www.dict.cc/?s=current",
+   "title": "Deutsch-Englisch-W\u00f6rterbuch",
+   "text": "|  | **current** `{adj}` | 352 laufend \\<lfd.> `[Monat,\u00a0Jahr, Konto]` |  | \n|  | **current** `{adj}` | 113 vorliegend |  | \n|  | **current** `{adj}` | 112 amtierend `[gegenw\u00e4rtig\u00a0im Amt]` |  | \n|  | **current** `{adj} [common,\u00a0in general use]` | 104 gebr\u00e4uchlich |  | \n|  | **current** `{adj}` | 89 jeweilig `[aktuell,\u00a0herrschend]` |  | \n|  | **current** `{adj}` | 88 gel\u00e4ufig |  | \n|  | **current** `{adj} [price\u00a0list, regulations etc.]` | 86 geltend |  | \n|  | **current** `{adj}` | 80 angesagt `[ugs.] [z. B. Mode]` |  | \n|  | **current** `{adj}` | 37 markt\u00fcblich `[Preis,\u00a0Konditionen]` |  | ",
+   "published": "2019-07-14",
+   "tokens": 149
+  },
+  {
+   "id": "8de7c745",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "The best practice is to note the release year of your current major version and mark the approximate end-of-support date five years later.",
+   "published": "2026-11-09",
+   "tokens": 35
+  },
+  {
+   "id": "dc418017",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "## FAQ\n**Q1: How long is each PostgreSQL major version supported?**\n[...]\n**Q2: What is included in PostgreSQL support?**",
+   "published": "2026-11-09",
+   "tokens": 31
+  },
+  {
+   "id": "040250ca",
+   "url": "https://www.postgresql.org/docs/release/18/",
+   "title": "Release Notes",
+   "text": "The system will now favor the current session's time zone abbreviations before checking the server variable timezone\\_abbreviations.\n[...]\nSupport for MD5 passwords will be removed in a future major version release.",
+   "published": "2025-09-25",
+   "tokens": 54
+  },
+  {
+   "id": "a8460b16",
+   "url": "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+   "title": "PostgreSQL versions: latest 19.0 & EOL dates (Dec 2026)",
+   "text": "## PostgreSQL release and version history\n| Release | Release date | Versions | Latest patch version | Patch date | LTS |",
+   "published": "2026-01-01",
+   "tokens": 31
+  },
+  {
+   "id": "857f1770",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "Planning a major version upgrade before the support window closes is the safest and most cost-effective strategy.\n\n## FAQ\n**Q1: How long is each PostgreSQL major version supported?**\n\nEach major version receives official support for five years from its initial release date.\n\n**Q2: What is included in PostgreSQL support?**\n\nSupport includes regular minor releases with bug fixes, security patches, and small improvements.\n\n**Q3: What does EOL mean for PostgreSQL?**\n\nEOL means the major version has reached the end of its 5-year support period and will no longer receive any updates.",
+   "published": "2026-11-09",
+   "tokens": 146
+  },
+  {
+   "id": "560ee50c",
+   "url": "https://versionlog.com/postgresql/",
+   "title": "PostgreSQL Latest Version - Support Lifecycle & EOL",
+   "text": "## FAQ\n**Q1: How long is each PostgreSQL major version supported?**\n[...]\n**Q2: What is included in PostgreSQL support?**\n[...]\n**Q3: What does EOL mean for PostgreSQL?**",
+   "published": "2026-11-09",
+   "tokens": 43
+  },
+  {
+   "id": "456cf0d3",
+   "url": "https://databasefaqs.com/postgresql-latest-version/",
+   "title": "PostgreSQL Latest Version: 18.6, Support and EOL Dates",
+   "text": "PostgreSQL 18.6 is the newest release you can install on 11/02/2026: major version 18, minor release 18.6, shipped 08/13/2026.\nThat\u2019s the **PostgreSQL latest version** according to postgresql.org, and it\u2019s what I\u2019d put on any new server today.\n[...]\n`SELECT version();`\nMine returned `PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit`, so this Windows test box is on the latest minor.",
+   "published": "2026-03-03",
+   "tokens": 102
+  }
+ ],
+ "newest django release notes": [
+  {
+   "id": "c0edaea6",
+   "url": "https://forum.djangoproject.com/c/announcements/releases/31",
+   "title": "Releases",
+   "text": "| Django security releases issued: 6.0.3, 5.2.12, and 4.2.29  |  | 0 | 127 | March 3, 2026 |",
+   "published": "2026-12-01",
+   "tokens": 23
+  },
+  {
+   "id": "dfc7af1b",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/",
+   "title": "Release notes | Django documentation",
+   "text": "### 6.1 release\n### 6.0 release\n### 5.2 release\n### 5.1 release\n### 5.0 release\n### 4.2 release\n### 4.1 release\n### 4.0 release\n### 3.2 release\n### 3.1 release\n### 3.0 release\n### 2.2 release\n### 2.1 release\n### 2.0 release\n### 1.11 release\n### 1.10 release\n### 1.9 release\n### 1.8 release\n### 1.7 release\n### 1.6 release\n### 1.5 release\n### 1.4 release\n### 1.3 release\n### 1.2 release\n### 1.1 release\n### 1.0 release\n### Pre-1.0 releases\n## Security releases\nWhenever a security issue is disclosed via Django\u2019s security policies, appropriate release notes are now added to all affected release series.",
+   "published": "2026-01-01",
+   "tokens": 151
+  },
+  {
+   "id": "0401b28f",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/6.0/",
+   "title": "Django 6.0 release notes | Django documentation",
+   "text": "# Django 6.0 release notes\n*December 3, 2025*\n\nWelcome to Django 6.0!\n\nThese release notes cover the new features, as well as some backwards incompatible changes you should be aware of when upgrading from Django 5.2 or earlier. We\u2019ve begun the deprecation process for some features.\n\nSee the How to upgrade Django to a newer version guide if you\u2019re updating an existing project.\n\n## Python compatibility\nDjango 6.0 supports Python 3.12, 3.13, and 3.14. We **highly recommend**, and\nonly officially support, the latest release of each series.",
+   "published": "2026-01-01",
+   "tokens": 136
+  },
+  {
+   "id": "18321ff8",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/6.0/",
+   "title": "Django 6.0 release notes | Django documentation",
+   "text": "### Dropped support for Python \\< 3.12\nBecause Python 3.12 is now the minimum supported version for Django, any optional dependencies must also meet that requirement.",
+   "published": "2026-01-01",
+   "tokens": 42
+  },
+  {
+   "id": "9bcf3707",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/",
+   "title": "Release notes | Django documentation",
+   "text": "## Final releases\nBelow are release notes through Django 6.1 and its patch releases.",
+   "published": "2026-01-01",
+   "tokens": 21
+  },
+  {
+   "id": "0df8e2d3",
+   "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+   "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+   "text": "\"This issue could be exploited by applications that passed attacker-controlled bytes directly to a spatial lookup,\" Django maintainers said in the October 2026 release notes.",
+   "published": "2026-12-02",
+   "tokens": 44
+  },
+  {
+   "id": "9fceccbb",
+   "url": "https://www.djangoproject.com/weblog/2026/nov/03/security-releases/",
+   "title": "Django security releases issued: 6.1.3, 6.0.10, and 5.2.19",
+   "text": "## General notes regarding security reporting\nAs always, we ask that potential security issues be reported via private email\nto `security@djangoproject.com`, and not via Django's Trac instance, nor via\nthe Django Forum. Please see\nour security policies for further\ninformation.",
+   "published": "2026-11-03",
+   "tokens": 70
+  },
+  {
+   "id": "f4ae8ce8",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/",
+   "title": "Release notes | Django documentation",
+   "text": "# Release notes\nRelease notes for the official Django releases. Each release note will tell you what\u2019s new in each version, and will also describe any backwards-incompatible changes made in that version.\n\nFor those upgrading to a new version of Django, you will need to check all the backwards-incompatible changes and deprecated features for each \u2018final\u2019 release from the one after your current Django version, up to and including the new version.",
+   "published": "2026-01-01",
+   "tokens": 112
+  },
+  {
+   "id": "32e791b6",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/6.0/",
+   "title": "Django 6.0 release notes | Django documentation",
+   "text": "# Django 6.0 release notes\n*December 3, 2025*\nWelcome to Django 6.0!\nThese release notes cover the new features, as well as some backwards incompatible changes you should be aware of when upgrading from Django 5.2 or earlier.",
+   "published": "2026-01-01",
+   "tokens": 57
+  },
+  {
+   "id": "641f5fd3",
+   "url": "https://www.django-rest-framework.org/community/release-notes/",
+   "title": "Release Notes - Django REST framework",
+   "text": "This release is considered a significant release to improve upstream support with Django and Python. Some of these may change the behavior of existing features and pre-existing behavior.",
+   "published": null,
+   "tokens": 47
+  },
+  {
+   "id": "0bee29d0",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/6.0/",
+   "title": "Django 6.0 release notes | Django documentation",
+   "text": "# Django 6.0 release notes\n*December 3, 2025*",
+   "published": "2026-01-01",
+   "tokens": 12
+  },
+  {
+   "id": "93a5786e",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/",
+   "title": "Release notes | Django documentation",
+   "text": "## Final releases\nBelow are release notes through Django 6.1 and its patch releases. Newer versions of the documentation contain the release notes for any later releases.",
+   "published": "2026-01-01",
+   "tokens": 43
+  },
+  {
+   "id": "166502cb",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/",
+   "title": "Release notes | Django documentation",
+   "text": "# Release notes\nRelease notes for the official Django releases.",
+   "published": "2026-01-01",
+   "tokens": 16
+  },
+  {
+   "id": "6ac1ca1f",
+   "url": "https://forum.djangoproject.com/c/announcements/releases/31",
+   "title": "Releases",
+   "text": "| Django security releases issued: 6.0.2, 5.2.11, and 4.2.28  |  | 0 | 146 | February 3, 2026 |\n[...]\n| Django 6.0 released  |  | 0 | 250 | December 3, 2025 |\n| Django security releases issued: 5.2.9, 5.1.15, and 4.2.27  |  | 0 | 113 | December 2, 2025 |\n| Django security releases issued: 5.2.8, 5.1.14, and 4.2.26  |  | 0 | 115 | November 7, 2025 |",
+   "published": "2026-12-01",
+   "tokens": 88
+  },
+  {
+   "id": "6467ea8c",
+   "url": "https://docs.djangoproject.com/en/6.1/releases/6.0/",
+   "title": "Django 6.0 release notes | Django documentation",
+   "text": "# Django 6.0 release notes\n*December 3, 2025*\nWelcome to Django 6.0!\nThese release notes cover the new features, as well as some backwards incompatible changes you should be aware of when upgrading from Django 5.2 or earlier.\n[...]\nSee the How to upgrade Django to a newer version guide if you\u2019re updating an existing project.\n## Python compatibility\nDjango 6.0 supports Python 3.12, 3.13, and 3.14.",
+   "published": "2026-01-01",
+   "tokens": 100
+  }
+ ],
+ "pyhton list compehension vs map wich is faster": [
+  {
+   "id": "14f91c66",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "- list(result) converts the map object to a list.\n## Difference between Map and List Comprehension\nHere are some key differences between map and list comprehension.",
+   "published": "2020-01-21",
+   "tokens": 41
+  },
+  {
+   "id": "ad2475a9",
+   "url": "https://stackoverflow.com/questions/1247486/list-comprehension-vs-map",
+   "title": "python - List comprehension vs map - Stack Overflow",
+   "text": "map may be microscopically faster in some cases (when you're not making a lambda for the purpose, but using the same function in map and a list comprehension).",
+   "published": null,
+   "tokens": 40
+  },
+  {
+   "id": "cc6279d5",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "List comprehension and map() both transform iterables but differ in syntax and performance.\nList comprehension is concise as the logic is applied in one line while map() applies a function to each item and returns an iterator and offering better memory efficiency for large datasets.",
+   "published": "2020-01-21",
+   "tokens": 71
+  },
+  {
+   "id": "aa250563",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "- lambda x: x \\* 2 function that doubles the element.\n- map(lambda x: x \\* 2, numbers) applies the lambda function to each element in numbers.\n- list(result) converts the map object to a list.\n\n## Difference between Map and List Comprehension\nHere are some key differences between map and list comprehension.",
+   "published": "2020-01-21",
+   "tokens": 77
+  },
+  {
+   "id": "790daa35",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "| Feature | List Comprehension | Map Function | \n|---|---|---|\n| Syntax | Concise and readable for simple transformations. | Requires a function or lambda as the first argument. | \n| Readability | Easy to read and understand for simple logic. | Can become complex with lambdas for simple tasks. | \n| Output Type | Directly produces a list. | Returns an iterator (needs to be converted to a list). | \n| Performance | Slightly slower for pre-defined functions. | Faster for pre-defined functions due to optimizations. | ",
+   "published": "2020-01-21",
+   "tokens": 130
+  },
+  {
+   "id": "3036c09a",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "| Feature | List Comprehension | Map Function |",
+   "published": "2020-01-21",
+   "tokens": 12
+  },
+  {
+   "id": "4bcbe4ab",
+   "url": "https://stackoverflow.com/questions/1247486/list-comprehension-vs-map",
+   "title": "python - List comprehension vs map - Stack Overflow",
+   "text": "map may be microscopically faster in some cases (when you're not making a lambda for the purpose, but using the same function in map and a list comprehension). List comprehensions may be faster in other cases and most (not all) Pythonistas consider them more direct and clearer.",
+   "published": null,
+   "tokens": 70
+  },
+  {
+   "id": "a82b3936",
+   "url": "https://www.geeksforgeeks.org/python/python-map-vs-list-comprehension/",
+   "title": "Map vs List comprehension - Python",
+   "text": "List comprehension and map() both transform iterables but differ in syntax and performance.",
+   "published": "2020-01-21",
+   "tokens": 23
+  }
+ ],
+ "hey so i was wondering how do i check which process is using port 3000 on mac": [
+  {
+   "id": "e2ba7d49",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "# How to Find and Kill the Process Using a Port on Mac\nPort 3000 already in use? Find out which process is listening on a port and stop it, with lsof and kill in Terminal, Activity Monitor, or the free Port Manager extension.\n\nYou run `npm run dev` and get \u201cEADDRINUSE: address already in use\u201d. Somewhere on your Mac, an old dev server is still holding the port. Maybe it's a terminal tab you closed, maybe it's a process that never shut down properly.",
+   "published": "2026-11-13",
+   "tokens": 113
+  },
+  {
+   "id": "1bafb60b",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "## Step 4 of 4Verifying the Port is Free\n1. **Check the Port Again**: Use the lsof command again to ensure the port is free:`sudo lsof -i :8080`\n2. **No Output is Good**: If the command returns no output, it means no process is using port 8080, and it\u2019s now free for you to use.",
+   "published": "2023-12-15",
+   "tokens": 70
+  },
+  {
+   "id": "aa730481",
+   "url": "https://www.openmel.dev/guides/find-process-using-port",
+   "title": "How to find which process is using a port",
+   "text": "`kill -9 12345`\n`-9` ends the process at once, without letting it save or clean up. Use it as a last resort.\n\n## Windows\n1. **Find the process ID in Command Prompt or PowerShell.**\n\n`netstat -ano | findstr :3000`\nLook for a line with `LISTENING`. The number at the end is the PID. `findstr :3000` also matches ports such as `30001`, so check the local address column ends in `:3000`.\n\n1. **See which program it is.**\n\n`tasklist /FI \"PID eq 12345\"`\n1. **Stop it.**",
+   "published": "2026-10-25",
+   "tokens": 116
+  },
+  {
+   "id": "03ac7a9f",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "# How to Find and Kill the Process Using a Port on Mac\nPort 3000 already in use?",
+   "published": "2026-11-13",
+   "tokens": 20
+  },
+  {
+   "id": "a87611ca",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "## Step 4 of 4Verifying the Port is Free\n1. **Check the Port Again**: Use the lsof command again to ensure the port is free:`sudo lsof -i :8080` \n2. **No Output is Good**: If the command returns no output, it means no process is using port 8080, and it\u2019s now free for you to use.\n\n## Conclusion\nCongratulations! You\u2019ve successfully learned how to identify and terminate processes that are blocking ports on your macOS. This skill is invaluable for troubleshooting network-related issues and ensuring smooth operation of your services.",
+   "published": "2023-12-15",
+   "tokens": 134
+  },
+  {
+   "id": "64a52ebc",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "```bash\nlsof -nP -iTCP -sTCP:LISTEN\n```\nIf the port is 5000 or 7000 and `lsof` shows `ControlCenter`, it's not your app. Since macOS Monterey, the AirPlay Receiver listens on both ports so other Apple devices can stream to your Mac. That's why Flask's default port has been \"in use\" on so many Macs.\n\nDon't kill ControlCenter. Turn the receiver off instead:\n\nIf you use AirPlay to your Mac, leave it on and run your app on another port, like `flask run --port 5001`.\n\nIf you'd rather click than type, Activity Monitor can quit the process once you know its name or PID.",
+   "published": "2026-11-13",
+   "tokens": 143
+  },
+  {
+   "id": "4359b8da",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "The **All Ports** dropdown filters the list by that, which is a nice way to spot a dev server you accidentally exposed on caf\u00e9 Wi-Fi.",
+   "published": "2026-11-13",
+   "tokens": 34
+  },
+  {
+   "id": "c78c7516",
+   "url": "https://www.openmel.dev/guides/find-process-using-port",
+   "title": "How to find which process is using a port",
+   "text": "`findstr :3000` also matches ports such as `30001`, so check the local address column ends in `:3000`.",
+   "published": "2026-10-25",
+   "tokens": 26
+  },
+  {
+   "id": "c7d7c841",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "3. Interpreting the Output: The command will display a list of processes using the specified port. Look for entries under the COMMAND, PID (Process ID), and USER columns.",
+   "published": "2023-12-15",
+   "tokens": 43
+  },
+  {
+   "id": "d172fe2b",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "Since macOS Monterey, the AirPlay Receiver listens on both ports so other Apple devices can stream to your Mac.\nThat's why Flask's default port has been \"in use\" on so many Macs.\n[...]\nIf you use AirPlay to your Mac, leave it on and run your app on another port, like `flask run --port 5001`.",
+   "published": "2026-11-13",
+   "tokens": 73
+  },
+  {
+   "id": "1c4f4de0",
+   "url": "https://www.w3tutorials.net/blog/who-is-listening-on-a-given-tcp-port-on-mac-os-x/",
+   "title": "How to Find Which Process is Listening on a TCP Port on Mac OS X (with PID)",
+   "text": "### Step 2: Find Your Process#\n- Click the **CPU** tab (default) to see all running processes.\n[...]\n### Step 3: Inspect Process Details#\n- Select a process and click the **Info** button (\u24d8) in the toolbar.\n- In the details window, scroll down to the **Network** section to see which ports the process has open.",
+   "published": "2026-01-15",
+   "tokens": 78
+  },
+  {
+   "id": "dcf7f699",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "Have you ever encountered a situation where you\u2019re trying to start a server or a service on your Mac, only to be told that the port is already in use?\n[...]\nIn this tutorial, we\u2019ll guide you through the steps to identify and terminate these processes on macOS, ensuring your ports are free for use.",
+   "published": "2023-12-15",
+   "tokens": 75
+  },
+  {
+   "id": "e6d9db80",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "## Step 4 of 4Verifying the Port is Free\n1. **Check the Port Again**: Use the lsof command again to ensure the port is free:`sudo lsof -i :8080`",
+   "published": "2023-12-15",
+   "tokens": 36
+  },
+  {
+   "id": "35b21cc8",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "# How to Find and Kill the Process Using a Port on Mac\nPort 3000 already in use?\nFind out which process is listening on a port and stop it, with lsof and kill in Terminal, Activity Monitor, or the free Port Manager extension.\n[...]\nSomewhere on your Mac, an old dev server is still holding the port.",
+   "published": "2026-11-13",
+   "tokens": 75
+  },
+  {
+   "id": "dfde10aa",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "## Step 4 of 4Verifying the Port is Free\n1. **Check the Port Again**: Use the lsof command again to ensure the port is free:`sudo lsof -i :8080`\n2. **No Output is Good**: If the command returns no output, it means no process is using port 8080, and it\u2019s now free for you to use.\n[...]\nYou\u2019ve successfully learned how to identify and terminate processes that are blocking ports on your macOS.",
+   "published": "2023-12-15",
+   "tokens": 98
+  },
+  {
+   "id": "ae5b0971",
+   "url": "https://www.w3tutorials.net/blog/who-is-listening-on-a-given-tcp-port-on-mac-os-x/",
+   "title": "How to Find Which Process is Listening on a TCP Port on Mac OS X (with PID)",
+   "text": "## Method 4: Using Activity Monitor (GUI) \u2013 Limited but Useful#\nIf you prefer a graphical interface, macOS's built-in **Activity Monitor** can help you identify processes using network ports, though it requires a few more steps than the terminal methods.",
+   "published": "2026-01-15",
+   "tokens": 64
+  },
+  {
+   "id": "83240fd5",
+   "url": "https://www.raycast.com/guides/how-to-kill-a-process-on-a-port-on-mac",
+   "title": "Find and Kill the Process Using a Port on Mac (2026)",
+   "text": "`3000`, and whatever is listening on it is stopped.\nNo list, no extra step.`3000 (Next.js)`, so you recognize them in the list.\nEach port is tagged by color.\nGreen means only your Mac can reach it, orange means anything on your network can, and blue means it's bound to one specific interface.\nThe **All Ports** dropdown filters the list by that, which is a nice way to spot a dev server you accidentally exposed on caf\u00e9 Wi-Fi.\nA few things it does that a Terminal one-liner doesn't:",
+   "published": "2026-11-13",
+   "tokens": 121
+  },
+  {
+   "id": "98f93250",
+   "url": "https://www.openmel.dev/guides/find-process-using-port",
+   "title": "How to find which process is using a port",
+   "text": "On Mac and Linux, run `lsof -i :3000` to see which process is using port 3000.",
+   "published": "2026-10-25",
+   "tokens": 20
+  },
+  {
+   "id": "c82cdae9",
+   "url": "https://www.openmel.dev/guides/find-process-using-port",
+   "title": "How to find which process is using a port",
+   "text": "Mel \u2013 the agentic terminal\n\nThe agentic team for coding.\n\nGuides \u00b7 terminal\n\n# How to find which process is using a port\nUpdated\n\nOn Mac and Linux, run `lsof -i :3000` to see which process is using port 3000. On Windows, run `netstat -ano | findstr :3000` and read the process ID in the last column.\n\nYou usually need this when a dev server fails with \"address already in use\" or `EADDRINUSE`. Often the culprit is an old copy of the same server still running in another tab. Replace `3000` with your port in every command below.\n\n## Mac and Linux\n1. **Find the process.**",
+   "published": "2026-10-25",
+   "tokens": 143
+  },
+  {
+   "id": "29794fc0",
+   "url": "https://tecadmin.net/terminate-process-blocking-port-on-macos/",
+   "title": "Find and Terminate Processes Blocking Ports on macOS",
+   "text": "Have you ever encountered a situation where you\u2019re trying to start a server or a service on your Mac, only to be told that the port is already in use?\n[...]\nIn this tutorial, we\u2019ll guide you through the steps to identify and terminate these processes on macOS, ensuring your ports are free for use.\n## Prerequisites\n- A Mac running macOS",
+   "published": "2023-12-15",
+   "tokens": 85
+  }
+ ],
+ "zorbquantic flimmerjax plonk": [
+  {
+   "id": "d365499d",
+   "url": "https://blog.darkthread.net/blog/copilot-chat-cheatsheet/",
+   "title": "Github Copilot \u804a\u5929\u8996\u7a97\u6307\u4ee4\u6574\u7406-\u9ed1\u6697\u57f7\u884c\u7dd2",
+   "text": "- `/help` | \u986f\u793a Copilot \u57fa\u672c\u4f7f\u7528\u8aaa\u660e\n[...]\n\u4f8b\uff1a`/new README.md` (\u6703\u81ea\u52d5\u88dc\u4e0a @workspace)\u3001`/new python django \u7db2\u7ad9` \u4f9d\u8981\u6c42\u8a66\u8457\u5efa\u7acb\u5c08\u6848\uff0c\u53ef\u5148\u9810\u89bd\u751f\u6210\u7d50\u679c\n- `/newNotebook` | \u5efa\u7acb Jupyter Notebook\n[...]\n- `/search` | \u7528\u81ea\u7136\u8a9e\u8a00\u63cf\u8ff0\u8981\u627e\u4ec0\u9ebc\uff0cCopilot \u5e6b\u4f60\u60f3\u5728 VSCode \u641c\u5c0b\u7684\u95dc\u9375\u5b57",
+   "published": "2025-10-12",
+   "tokens": 54
+  },
+  {
+   "id": "1037916b",
+   "url": "https://blog.darkthread.net/blog/github-student-dev-pack-n-copliot/",
+   "title": "\u4ecb\u7d39 Github \u5b78\u751f\u5927\u79ae\u5305 - Developer Pack \u8207\u9b54\u6cd5\u6b66\u5668 Github Copilot-\u9ed1\u6697\u57f7\u884c\u7dd2",
+   "text": "\u555f\u7528 Github Copilot \u6642\u6709\u5169\u500b\u9078\u9805\u8a2d\u5b9a\uff0c\u4e00\u500b\u662f\u5426\u5141\u8a31\u5efa\u8b70\u5305\u542b\u4f86\u81ea GPL \u985e\u5c08\u6848\u4f7f\u7528\u5f8c\u518d\u516c\u958b\u6e90\u78bc\u7684\u7a0b\u5f0f\u78bc\uff0c\u53e6\u4e00\u500b\u5247\u662f\u9858\u4e0d\u9858\u610f\u5c07\u4f60\u5beb\u7684\u7a0b\u5f0f\u7576\u6210 Github Copilot \u7684\u7814\u7a76\u8cc7\u6599\uff0c\u7528\u65bc\u6539\u9032 AI \u6a21\u578b\uff1a(\u5546\u696d\u61c9\u7528\u8f03\u6703\u5728\u610f\u5f15\u7528\u516c\u958b\u6e90\u78bc\u6388\u5f15\u767c\u554f\u984c\uff0c\u5b78\u8853\u7814\u7a76\u6027\u8cea\u7684\u7a0b\u5f0f\u901a\u5e38\u7121\u6b64\u9867\u616e\uff1b\u9858\u610f\u8ca2\u737b\u81ea\u5df1\u7684\u7a0b\u5f0f\u78bc\u8b93 AI \u6a21\u578b\u66f4\u5b8c\u5584\uff0c\u5247\u4e5f\u7b26\u5408\u8b93\u4e16\u754c\u66f4\u7f8e\u597d\u7684\u5b78\u8853\u7cbe\u795e\u3002)",
+   "published": "2023-10-15",
+   "tokens": 47
+  },
+  {
+   "id": "a3e8c43b",
+   "url": "https://www.zhihu.com/question/636428649",
+   "title": "\u77e5\u4e4e - \u6709\u95ee\u9898\uff0c\u5c31\u4f1a\u6709\u7b54\u6848",
+   "text": "\u5fae\u8f6fCopilot\u6709\u54ea\u4e9b\u597d\u7528\u7684\u529f\u80fd\uff1f",
+   "published": null,
+   "tokens": 5
+  },
+  {
+   "id": "802e7789",
+   "url": "https://blog.darkthread.net/blog/copilot-chat-cheatsheet/",
+   "title": "Github Copilot \u804a\u5929\u8996\u7a97\u6307\u4ee4\u6574\u7406-\u9ed1\u6697\u57f7\u884c\u7dd2",
+   "text": "\u4e00\u4e9b\u5e38\u7528\u7684 # \u8b8a\u6578\u5982\u4e0b\uff1a",
+   "published": "2025-10-12",
+   "tokens": 4
+  },
+  {
+   "id": "dc332b63",
+   "url": "https://www.zhihu.com/question/1942161452443068226",
+   "title": "\u963f\u91cc\u53d1\u5e03\u7684Qoder \u4e0a\u624b\u4f53\u9a8c\u5982\u4f55\uff1f\u76f8\u6bd4 Copilot\u3001Cursor \u5b66\u4e60\u6210\u672c\u9ad8\u4e0d \u2026",
+   "text": "\u963f\u91cc\u53d1\u5e03\u7684Qoder \u4e0a\u624b\u4f53\u9a8c\u5982\u4f55\uff1f \u76f8\u6bd4 Copilot\u3001Cursor \u5b66\u4e60\u6210\u672c\u9ad8\u4e0d\u9ad8\uff1f 8\u670822\u65e5\uff0c\u963f\u91cc\u5df4\u5df4\u6b63\u5f0f\u53d1\u5e03\u4e86 Agentic \u7f16\u7a0b\u5e73\u53f0 \u2026",
+   "published": null,
+   "tokens": 19
+  },
+  {
+   "id": "2ea9d104",
+   "url": "https://www.zhihu.com/question/1963698332040929828",
+   "title": "GitHub Copilot\u3001Cursor\u3001CodeX \u4e0eClaude Code\uff0c\u6211\u7a76\u7adf\u8981\u4e3a\u8c01\u4ed8\u8d39\uff1f",
+   "text": "\u8fd9\u91cc\u6211\u63a8\u8350\u7684\u662f GitHub Copilot \u7684 \u547d\u4ee4\u884c\u5de5\u5177 \uff08GitHub Copilot CLI [1]\uff09\uff0c\u4e0d\u662f VS Code \u91cc\u4fa7\u8fb9\u680f\u90a3\u4e2a Copilot Chat\u3002 \u4e24\u8005\u867d\u7136\u90fd \u2026",
+   "published": null,
+   "tokens": 24
+  },
+  {
+   "id": "f210cdab",
+   "url": "https://blog.darkthread.net/blog/github-student-dev-pack-n-copliot/",
+   "title": "\u4ecb\u7d39 Github \u5b78\u751f\u5927\u79ae\u5305 - Developer Pack \u8207\u9b54\u6cd5\u6b66\u5668 Github Copilot-\u9ed1\u6697\u57f7\u884c\u7dd2",
+   "text": "\u5982\u679c\u4f60\u662f\u5728\u5b78\u5b78\u751f\uff0c\u5e73\u65e5\u6703\u5beb\u5230\u7a0b\u5f0f\u4f46\u9084\u6c92\u9ad4\u9a57\u904e\u795e\u5947\u7684 Github Copilot\uff0c\u90a3\u9019\u7bc7\u503c\u5f97\u770b\u4e00\u4e0b\uff0c\u932f\u904e\u53ef\u60dc\u3002\n\u6709\u8a31\u591a\u540c\u5b78\u9084\u4e0d\u77e5\u9053\u5728\u5b78\u5b78\u751f\u53ef\u4ee5\u514d\u8cbb\u7533\u8acb Github Copilot\uff0c\u8b93\u4f60\u5beb\u7a0b\u5f0f\u5982\u6709\u795e\u52a9\uff0c\u907f\u514d\u88ab AI \u7684\u6642\u4ee3\u5de8\u8f2a\u78be\u58d3(\u9084\u662f\u90a3\u53e5\u8001\u8a71\uff1a\u4f60\u4e0d\u6703\u88ab AI \u53d6\u4ee3\uff0c\u800c\u662f\u88ab\u6703\u7528 AI \u7684\u4eba\u53d6\u4ee3)\uff0c\u9019\u7bc7\u4f86\u7c21\u55ae\u4ecb\u7d39 Github \u7d66\u5b78\u751f\u7684\u5927\u79ae\u5305 - Github Student Developer Pack\uff0c\u958b\u5c40\u5c31\u9001~~\u9b54\u95dc\u7fbd~~ Github Copilot\u3002",
+   "published": "2023-10-15",
+   "tokens": 58
+  }
+ ],
+ "asdkjh qwpoei zmxncv lkjfd": [
+  {
+   "id": "ae3ae239",
+   "url": "https://flyradar24.eu/de/",
+   "title": "Flugradar live",
+   "text": "- **Teilen** schickt einen Link zum Flug \u00fcber Facebook, X, WhatsApp oder E-Mail (oder kopiert ihn) \u2013 er \u00f6ffnet das Radar direkt bei diesem Flugzeug.",
+   "published": "2019-01-01",
+   "tokens": 37
+  },
+  {
+   "id": "8e249212",
+   "url": "https://flugradar24.eu/flugverfolgung/",
+   "title": "Flugverfolgung live: Alle Fl\u00fcge in Echtzeit verfolgen",
+   "text": "Au\u00dferdem k\u00f6nnen Sie in der Suchzeile eine beliebige Flugnummer eingeben und erhalten sofort **alle Daten zum gew\u00fcnschten Flug, welchen Sie verfolgen m\u00f6chten.**",
+   "published": "2026-01-01",
+   "tokens": 40
+  },
+  {
+   "id": "14098674",
+   "url": "https://flyradar24.eu/de/",
+   "title": "Flugradar live",
+   "text": "## So nutzt du das Flugradar\nDie Karte zeigt Flugzeuge, die gerade ein ADS-B-Signal \u00fcber Europa und dem Rest der Welt senden.",
+   "published": "2019-01-01",
+   "tokens": 32
+  },
+  {
+   "id": "862dff4d",
+   "url": "https://flugradar24.eu/flugverfolgung/",
+   "title": "Flugverfolgung live: Alle Fl\u00fcge in Echtzeit verfolgen",
+   "text": "## **Einfache Flugverfolgung auf der Karte**\nDie online Flugverfolgung zeigt Ihnen jederzeit, wo sich ein gesuchtes Flugzeug gerade befindet und wohin es unterwegs ist.",
+   "published": "2026-01-01",
+   "tokens": 42
+  }
+ ],
+ "vrelnotha quibbledorf snazzlepunt": [
+  {
+   "id": "523247cb",
+   "url": "https://forms.office.com/Pages/PowerPointTaskpaneAddinPage.aspx",
+   "title": "Microsoft Forms",
+   "text": "PowerPoint Forms TaskpaneAddin",
+   "published": null,
+   "tokens": 8
+  },
+  {
+   "id": "395e037c",
+   "url": "https://forms.office.com/Pages/ResponseDetailPage.aspx?id=v4j5cvGGr0GRqy180BHbR5zsR558741CrNi6q8iTpANURUhKMVA3WE4wMFhHRExTVlpET1BEMlZSTCQlQCN0PWcu&rid=57684&GetResponseToken=Y_DL4FNJKdHufkug769mQ-QhVXQLqmHP3fcnPp3fJmQ&origin=rc",
+   "title": "Microsoft Forms",
+   "text": "Loading\u2026",
+   "published": "2026-12-07",
+   "tokens": 2
+  }
+ ]
+}

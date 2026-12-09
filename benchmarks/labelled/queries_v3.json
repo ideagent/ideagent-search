@@ -1,0 +1,31 @@
+{
+  "exact": [
+    "postgresql CREATE INDEX CONCURRENTLY locks and caveats",
+    "rust cannot borrow as mutable more than once at a time",
+    "docker compose depends_on condition service_healthy",
+    "python asyncio gather return_exceptions",
+    "git stash apply a specific stash",
+    "sqlalchemy 2.0 select join example"
+  ],
+  "vague": [
+    "why is my react component re-rendering too often",
+    "how do I speed up a slow sql query",
+    "best way to handle secrets in a github actions workflow",
+    "how to choose between sqlite and postgres for a small app",
+    "how to reduce docker image size"
+  ],
+  "temporal": [
+    "latest stable version of rust",
+    "current postgresql major version",
+    "newest django release notes"
+  ],
+  "noisy": [
+    "pyhton list compehension vs map wich is faster",
+    "hey so i was wondering how do i check which process is using port 3000 on mac"
+  ],
+  "nonsense": [
+    "zorbquantic flimmerjax plonk",
+    "asdkjh qwpoei zmxncv lkjfd",
+    "vrelnotha quibbledorf snazzlepunt"
+  ]
+}

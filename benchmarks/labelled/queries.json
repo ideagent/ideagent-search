@@ -1,0 +1,26 @@
+{
+  "exact": [
+    "sqlite PRAGMA journal_mode WAL",
+    "python httpx timeout configuration connect read",
+    "fastapi websocket disconnect cancel background task",
+    "git rebase --onto syntax",
+    "docker compose depends_on condition service_healthy",
+    "postgres CREATE INDEX CONCURRENTLY",
+    "pandas groupby agg named aggregation",
+    "kubernetes liveness probe vs readiness probe",
+    "asyncio.gather return_exceptions",
+    "pydantic v2 field_validator mode before"
+  ],
+  "vague": [
+    "how to reduce LLM token usage in RAG pipelines",
+    "best Kotlin AI agent framework",
+    "why is my python web scraper getting blocked",
+    "how do I make my website load faster",
+    "difference between embeddings and keyword search for retrieval",
+    "how to keep secrets out of git repositories",
+    "what is a good way to learn rust coming from python",
+    "ways to stop an LLM from hallucinating",
+    "how to run a local LLM on a laptop",
+    "how to speed up slow SQL queries"
+  ]
+}

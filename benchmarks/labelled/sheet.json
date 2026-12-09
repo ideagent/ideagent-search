@@ -1,0 +1,1086 @@
+{
+ "python httpx timeout configuration connect read": [
+  {
+   "id": "9a585336",
+   "url": "https://www.slingacademy.com/article/python-httpx-how-to-set-request-timeout/",
+   "title": "Python httpx: How to set request timeout - Sling Academy",
+   "text": "```python\ntimeout = httpx.Timeout(10.0, pool=None)\nwith httpx.Client(timeout=timeout) as client:\n    client.timeout.read = 20.0\n    response = client.get('https://example.com')\n```\nThis example shows how to alter the read timeout for a client instance, demonstrating advanced customization of `httpx`."
+  },
+  {
+   "id": "2812429b",
+   "url": "https://www.python-httpx.org/advanced/timeouts/",
+   "title": "Timeouts - HTTPX",
+   "text": "- The **connect** timeout specifies the maximum amount of time to wait until\na socket connection to the requested host is established. If HTTPX is unable to connect\nwithin this time frame, a `ConnectTimeout` exception is raised.\n- The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised.\n- The **write** timeout specifies the maximum duration to wait for a chunk of"
+  },
+  {
+   "id": "56e097ac",
+   "url": "https://django.wiki/python/python-httpx-explicit-timeouts/",
+   "title": "HTTPX Timeouts: Connect, Read, Write, and Pool Limits",
+   "text": "`python -m pip install httpx==0.28.1`\nHTTPX documents a default timeout after five seconds of network inactivity. An explicit configuration makes the intended values visible in code review, but it does not mean requests previously had no timeout. The official timeout guide distinguishes its four timeout categories."
+  },
+  {
+   "id": "445820f5",
+   "url": "https://github.com/encode/httpx/blob/master/docs/advanced/timeouts.md",
+   "title": "httpx/docs/advanced/timeouts.md at master \u00b7 encode/httpx",
+   "text": "- The **connect** timeout specifies the maximum amount of time to wait until\na socket connection to the requested host is established. If HTTPX is unable to connect\nwithin this time frame, a `ConnectTimeout` exception is raised.\n- The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised.\n- The **write** timeout specifies the maximum duration to wait for a chunk of"
+  },
+  {
+   "id": "40ba8e57",
+   "url": "https://www.python-httpx.org/advanced/timeouts/",
+   "title": "Timeouts - HTTPX",
+   "text": "```\nclient = httpx.Client()              # Use a default 5s timeout everywhere.\nclient = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.\nclient = httpx.Client(timeout=None)  # Disable all timeouts by default.\n```\n## Fine tuning the configuration\n\nHTTPX also allows you to specify the timeout behavior in more fine grained detail.\n\nThere are four different types of timeouts that may occur. These are **connect**,\n**read**, **write**, and **pool** timeouts."
+  },
+  {
+   "id": "e9fc4141",
+   "url": "https://www.slingacademy.com/article/python-httpx-how-to-set-request-timeout/",
+   "title": "Python httpx: How to set request timeout - Sling Academy",
+   "text": "```python\nfrom httpx import Timeout\ncustom_timeout = Timeout(\n    connect=10.0,\n    read=10.0,\n    write=10.0,\n    pool=10.0\n)\nresponse = httpx.get('https://example.com', timeout=custom_timeout)\n```\nThe above code sets individual timeout limits for the connect, read, write, and pool operations.\n\n## Asynchronous Timeouts\nWhen working with asynchronous requests, the `timeout` parameter works similarly:"
+  },
+  {
+   "id": "a70557f1",
+   "url": "https://github.com/pydantic/httpx2/blob/main/docs/advanced/timeouts.md",
+   "title": "httpx2/docs/advanced/timeouts.md at main \u00b7 pydantic/httpx2",
+   "text": "Fine tuning the configuration HTTPX also allows you to specify the timeout behavior in more fine grained detail. There are four different types of timeouts that may occur. These are connect, read, write, and pool timeouts."
+  },
+  {
+   "id": "01a9fbcb",
+   "url": "https://pytutorial.com/python-httpxtimeout-guide-http-timeouts/",
+   "title": "Python httpx.Timeout () Guide: HTTP Timeouts - PyTutorial",
+   "text": "```python\nimport httpx\n# Set different timeouts for connection, read, and write\ntimeout = httpx.Timeout(connect=2.0, read=5.0, write=2.0)\n# Make a request with the custom timeout\nresponse = httpx.get(\"https://example.com\", timeout=timeout)\nprint(response.status_code)\n    \n```\nIn this example, the connection timeout is 2 seconds, the read timeout is 5 seconds, and the write timeout is 2 seconds. This allows you to fine-tune your request handling."
+  }
+ ],
+ "git rebase --onto syntax": [
+  {
+   "id": "04fd0d83",
+   "url": "https://www.slingacademy.com/article/exploring-git-rebase-onto-command-examples/",
+   "title": "Exploring the \u2018git rebase \u2013onto\u2019 command (with examples)",
+   "text": "This tutorial aims to demystify `git rebase --onto` and demonstrate its use through practical examples. By the end, you\u2019ll have a solid understanding of how to use this powerful command in different scenarios to maintain a clean and linear project history."
+  },
+  {
+   "id": "b2df4ee4",
+   "url": "https://stackoverflow.com/questions/29914052/how-to-git-rebase-a-branch-with-the-onto-command",
+   "title": "How to git rebase a branch with the onto command? - Stack ...Code sample",
+   "text": "Rebase the commit reachable from HEAD whose parent is D on top of F. In other words, change the parent of E from D to F. The syntax of git rebase --onto is then git rebase --onto . See more on stackoverflow"
+  },
+  {
+   "id": "342f1324",
+   "url": "https://www.geeksforgeeks.org/git/rebasing-of-branches-in-git/",
+   "title": "Git Rebase - GeeksforGeeks",
+   "text": "Git rebase is a Git operation that integrates changes by replaying commits from one branch on top of another branch. It helps maintain a clean, linear commit history without creating an additional merge commit.\n\n- Reapplies feature branch commits on top of the latest base branch.\n- Creates new commit hashes because rebasing rewrites commit history.\n- Helps organize commits and simplify project history before integration.\n\n### Syntax\nThe basic syntax of Git rebase is:\n\n`git switch <feature-branch>`\n\n`git rebase <base-branch>`"
+  },
+  {
+   "id": "4dbc39e7",
+   "url": "https://womanonrails.com/git-rebase-onto",
+   "title": "Git rebase --onto an overview - Woman on Rails",
+   "text": "If we use `git rebase --onto` with three arguments, where the last one is a commit identifier, the situation will look slightly different. We can say rebase `HEAD` on top of commit `B`, where the old parent branch was a commit `D`, but only to commit `E` and switch `HEAD` there. To achieve that we will use the command:\n\ngit rebase --onto B D E\n\nWe will get *new branch* with only commit `E'` with parent commit `B`."
+  },
+  {
+   "id": "90b72c2a",
+   "url": "https://www.slingacademy.com/article/exploring-git-rebase-onto-command-examples/",
+   "title": "Exploring the \u2018git rebase \u2013onto\u2019 command (with examples)",
+   "text": "## Conclusion\nIn this guide, we explored the `git rebase --onto` command through multiple examples, from basic usage to handling specific commits and advanced scenarios. Remember, while `rebase` is a powerful tool to maintain a clean history, it rewrites it, so use it judiciously, especially on shared branches."
+  },
+  {
+   "id": "46a295fc",
+   "url": "https://www.slingacademy.com/article/exploring-git-rebase-onto-command-examples/",
+   "title": "Exploring the \u2018git rebase \u2013onto\u2019 command (with examples)",
+   "text": "## What Does \u2013onto Do?\nThe `--onto` flag allows you to specify a new base that is different from the default branch onto which you are rebasing. It is particularly useful when you want to move a series of commits onto a different branch or to a specific commit within a branch.\n\n### General Syntax\n`git rebase --onto new-base up-to upstream`\nWhere:\n\n- `new-base` is the commit onto which you want to move your commits.\n- `up-to` is the commit just before the first one you want to move.\n- `upstream` is the branch you want to change the base of."
+  },
+  {
+   "id": "04005154",
+   "url": "https://womanonrails.com/git-rebase-onto",
+   "title": "Git rebase --onto an overview - Woman on Rails",
+   "text": "This will allow as to change the current parent `<oldparent>` to new one `<newparent>`. Because we didn\u2019t specify the third argument, we will stay on our current branch. For `git rebase ---onto` with three arguments situation will look different. This is general syntax:\n\ngit rebase --onto \\<newparent> \\<oldparent> \\<until>\n\nNow we can change the old parent `<oldparent>` to new one `<newparent>`, but we will take commits only until `<until>` commit. Remember `<until>` will become the new `HEAD` after rebase is completed."
+  },
+  {
+   "id": "333be75f",
+   "url": "https://womanonrails.com/git-rebase-onto",
+   "title": "Git rebase --onto an overview - Woman on Rails",
+   "text": "```\nBefore                                 After\nA---B---C---D---E---F (HEAD branch)    A---B---C---D---E---F (branch)\n                                            \\\n                                             E' (HEAD)\n```\n## Summary git rebase \u2013onto\n\nLet\u2019s summarize how `git rebase --onto` is working. We can call `git rebase --onto` with two or three arguments. When we use two arguments general syntax looks like this:\n\ngit rebase --onto \\<newparent> \\<oldparent>"
+  }
+ ],
+ "docker compose depends_on condition service_healthy": [
+  {
+   "id": "25b6717c",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-docker-compose-depends-on/view",
+   "title": "How to Use Docker Compose Depends On - oneuptime.com",
+   "text": "```yaml\nservices:\n  frontend:\n    image: nginx:alpine\n    depends_on:\n      api:\n        condition: service_healthy\n  api:\n    image: myapp-api:latest\n    depends_on:\n      database:\n        condition: service_healthy\n      redis:\n        condition: service_healthy\n      kafka:\n        condition: service_healthy\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:8080/health\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n      start_period: 30s\n  worker:\n    image: myapp-worker:latest\n    depends_on:\n      api:"
+  },
+  {
+   "id": "dbe07259",
+   "url": "https://stackharbor.com/en/knowledge-base/docker-compose-depends-on-healthcheck/",
+   "title": "Docker Compose depends_on with healthcheck: wait until a ...",
+   "text": "The possible values are `starting`, `healthy`, and `unhealthy`. Anything other than `healthy` here means `depends_on: condition: service_healthy` is still holding your dependents back.\n\n## Validate it works\n\nTwo signals together prove the ordering is real:\n\n1. `docker compose ps` shows the dependency `(healthy)` and the app started only after. Run `docker compose up -d` then immediately `docker compose ps` \u2014 during the first 30 seconds you should see `db` as `(health: starting)` while `api` does not exist yet, then `api` appears once `db` turns `(healthy)`."
+  },
+  {
+   "id": "a4ceff4b",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## Frequently asked questions\n### How do I make a service wait for another in Docker Compose?\nAdd a healthcheck to the dependency, then use depends\\_on with condition: service\\_healthy on the waiting service. A plain depends\\_on only waits for the container to start, not for the application inside it to be ready."
+  },
+  {
+   "id": "cb17a9b5",
+   "url": "https://oneuptime.com/blog/post/2026-01-16-docker-compose-depends-on-healthcheck/view",
+   "title": "How to Use Docker Compose depends_on with Health Checks",
+   "text": "### Health Check Not Working\n```yaml\n# Make sure you're using a current Docker Compose release.\n# The top-level version key is obsolete; remove it for latest behavior.\n# Use long-form depends_on\ndepends_on:\n  database:\n    condition: service_healthy  # NOT just \"database\"\n```\n## Best Practices"
+  },
+  {
+   "id": "acd39941",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-docker-compose-depends-on/view",
+   "title": "How to Use Docker Compose Depends On - oneuptime.com",
+   "text": "```yaml\nservices:\n  api:\n    image: myapp:latest\n    depends_on:\n      database:\n        condition: service_healthy\n  database:\n    image: postgres:15\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready\"]\n      interval: 5s\n      timeout: 5s\n      retries: 5\n  # Optional debug tools\n  pgadmin:\n    image: dpage/pgadmin4\n    depends_on:\n      database:\n        condition: service_healthy\n    profiles:\n      - debug\n```\n```bash\n# Start without debug tools\ndocker compose up\n# Start with debug tools\ndocker compose --profile debug up\n```"
+  },
+  {
+   "id": "43fbe7c4",
+   "url": "https://www.mironsoft.de/en/blog/docker-compose-depends-on-with-condition-service-healthy",
+   "title": "depends_on with condition service_healthy: real startup order ...",
+   "text": "```yaml\n# compose.yaml \u2014 one-shot migration gates the application start\nservices:\n  magento-setup:\n    build: .\n    command: [\"php\", \"bin/magento\", \"setup:upgrade\"]\n    depends_on:\n      mysql:\n        condition: service_healthy\n  php-fpm:\n    build: .\n    depends_on:\n      magento-setup:\n        condition: service_completed_successfully\n      mysql:\n        condition: service_healthy\n```\n## 7. Behavior on failed healthchecks and restarts"
+  },
+  {
+   "id": "0b09d277",
+   "url": "https://www.mironsoft.de/en/blog/docker-compose-depends-on-with-condition-service-healthy",
+   "title": "depends_on with condition service_healthy: real startup order ...",
+   "text": "Another limit: condition service\\_healthy only works within a single docker compose up invocation. If an already running dependent service is manually restarted with docker compose restart while the referenced dependency is briefly unhealthy, Compose does not automatically wait in this case, because restart is a different command path than the initial up. For production like robustness, a combination of service\\_healthy for startup and retry logic in the application for ongoing operation remains the complete solution."
+  },
+  {
+   "id": "ff6b7f06",
+   "url": "https://stackharbor.com/en/knowledge-base/docker-compose-depends-on-healthcheck/",
+   "title": "Docker Compose depends_on with healthcheck: wait until a ...",
+   "text": "## Prerequisites\n- Docker Engine with Compose v2. Run it as `docker compose` (a subcommand), not the legacy `docker-compose` Python script. Check with `docker compose version`.\n- The long-form `depends_on` syntax (a map of service names to `condition:`) \u2014 the short-form list (`depends_on: [db]`) cannot express health conditions.\n- A Compose file written to the Compose Specification. The old top-level `version:` key is deprecated and ignored; you can delete it. Name the file `compose.yaml`."
+  },
+  {
+   "id": "ff2da53a",
+   "url": "https://hostim.dev/learn/docker/docker-compose-healthcheck/",
+   "title": "Docker Compose Healthcheck: Examples and depends_on (2026)",
+   "text": "## `depends_on` conditions\n```yaml\nservices:\n  migrate:\n    image: ghcr.io/example/web:latest\n    command: [\"./migrate\", \"up\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  web:\n    image: ghcr.io/example/web:latest\n    depends_on:\n      db:\n        condition: service_healthy\n        restart: true\n      migrate:\n        condition: service_completed_successfully\n```\n| Condition | `web` starts when | \n|---|---|\n| `service_started` | The dependency container has started. Same as short `depends_on: [db]` | \n| `service_healthy` | The dependency's healthcheck reports `healthy` | "
+  },
+  {
+   "id": "8b5dfe0d",
+   "url": "https://oneuptime.com/blog/post/2026-01-25-docker-compose-depends-on/view",
+   "title": "How to Use Docker Compose Depends On - oneuptime.com",
+   "text": "The `depends_on` directive with health check conditions transforms Docker Compose from a simple startup tool into a reliable orchestrator. Always define health checks for stateful services, use `service_healthy` conditions, and implement retry logic in your applications for resilience when dependencies restart.\n\n### Help improve this post\nEvery OneUptime blog post is open source. Found a typo, an inaccuracy, or have a clearer way to explain something? Anyone can contribute \u2014 your edits make this post better for everyone who reads it next."
+  }
+ ],
+ "postgres CREATE INDEX CONCURRENTLY": [
+  {
+   "id": "769280af",
+   "url": "https://developer.aliyun.com/article/590359",
+   "title": "PostgreSQL CREATE INDEX CONCURRENTLY \u7684\u539f\u7406\u4ee5\u53ca\u54ea\u4e9b\u64cd\u4f5c\u53ef\u80fd\u5835\u585e\u7d22...",
+   "text": "```\npostgres=# begin;    \nBEGIN    \npostgres=# copy a from stdin;    \nEnter data to be copied followed by a newline.    \nEnd with a backslash and a period on a line by itself, or an EOF signal.    \n>>     \n```\n3\u3001\u4f1a\u8bdd2\n\n```\npostgres=# create index idx_b_1 on b (id);    \nCREATE INDEX    \npostgres=# create index CONCURRENTLY idx_b_2 on b (id);    \n    \nhang\u4f4f(\u5b9e\u9645\u5df2\u7ed3\u675f)    \n```\n4\u3001\u4f1a\u8bdd3\uff0c\u67e5\u770b\u9501\u7b49\u5f85\u4fe1\u606f\uff0c\u5efa\u8bae\u7528\u8fd9\u4e2aQUERY\u67e5\u770b\u3002"
+  },
+  {
+   "id": "2152d5e9",
+   "url": "https://developer.aliyun.com/article/590359",
+   "title": "PostgreSQL CREATE INDEX CONCURRENTLY \u7684\u539f\u7406\u4ee5\u53ca\u54ea\u4e9b\u64cd\u4f5c\u53ef\u80fd\u5835\u585e\u7d22...",
+   "text": "### \u6807\u7b7e\nPostgreSQL , CONCURRENTLY index , snapshot , \u4e24\u9636\u6bb5 , \u7b49\u5f85 , snapshot\n\nPostgreSQL\u652f\u6301\u5728\u7ebf\u521b\u5efa\u7d22\u5f15\uff08CREATE INDEX CONCURRENTLY\uff09\uff0c\u4e0d\u5835\u585e\u5176\u4ed6\u4f1a\u8bdd\u5bf9\u88ab\u521b\u5efa\u7d22\u5f15\u8868\u7684DML\uff08INSERT,UPDATE,DELETE\uff09\u64cd\u4f5c\u3002\u7279\u522b\u9002\u5408\u4e8e\u5728\u7ebf\u4e1a\u52a1\u3002\n\n\u6ce8\u610f\uff0c\u4f20\u7edf\u7684\u521b\u5efa\u7d22\u5f15\u7684\u65b9\u6cd5\uff0c\u4f1a\u5835\u585e\u5176\u4ed6\u4f1a\u8bdd\u7684DML\u3002\n\n\u90a3\u4e48CREATE INDEX CONCURRENTLY\u7684\u5185\u90e8\u5b9e\u73b0\u5982\u4f55\uff1f\u6709\u6709\u4e00\u4e9b\u4ec0\u4e48\u9700\u8981\u6ce8\u610f\u7684\uff1f\n\n\u6bd4\u5982\u6211\u4eec\u6709\u4e00\u4e2a\u8fd9\u6837\u7684CASE\uff0c\u5728\u6267\u884cCREATE INDEX CONCURRENTLY\u524d\uff0c\u5f00\u542f\u4e86\u4e00\u4e2a\u4e8b\u52a1\uff08COPY\uff09\uff0c\u867d\u7136\u64cd\u4f5c\u7684\u5e76\u4e0d\u662f\u521b\u5efa\u7d22\u5f15\u7684\u8868\uff0c\u4f46\u662f\u5374\u5bfc\u81f4\u4e86CREATE INDEX CONCURRENTLY\u8fdf\u8fdf\u4e0d\u80fd\u7ed3\u675f\u3002\n\n\u4e3a\u4ec0\u4e48\uff1f\u9700\u8981\u7814\u7a76\u4e00\u4e0bCREATE INDEX CONCURRENTLY\u7684\u539f\u7406\u3002\n\n1\u3001\u521b\u5efa\u6d4b\u8bd5\u8868\n\n```\npostgres=# create table a(id int);    \nCREATE TABLE    \npostgres=# create table b(id int);    \nCREATE TABLE    \n```\n2\u3001\u4f1a\u8bdd1"
+  },
+  {
+   "id": "0ce8eccc",
+   "url": "https://developer.aliyun.com/article/590359",
+   "title": "PostgreSQL CREATE INDEX CONCURRENTLY \u7684\u539f\u7406\u4ee5\u53ca\u54ea\u4e9b\u64cd\u4f5c\u53ef\u80fd\u5835\u585e\u7d22...",
+   "text": "#11 0x0000000000722e57 in PortalRunMulti ()    \n#12 0x00000000007239bc in PortalRun ()    \n#13 0x000000000071fb57 in exec_simple_query ()    \n#14 0x0000000000720e02 in PostgresMain ()    \n#15 0x000000000047a96b in ServerLoop ()    \n#16 0x00000000006b9029 in PostmasterMain ()    \n#17 0x000000000047b321 in main ()    \n```\n6\u3001\u5e72\u6389\u4f1a\u8bdd\uff0c\n\n```\npostgres=# select pg_cancel_backend(17371);    \n-[ RECORD 1 ]-----+--    \npg_cancel_backend | t    \n```\n7\u3001\u7d22\u5f15\u7ed3\u675f\n\n```\npostgres=# create index CONCURRENTLY idx_b_2 on b (id);    \nCREATE INDEX    \n```\n\u4e3a\u4e86\u641e\u660e\u767d\u524d\u9762\u90a3\u4e2a\u539f\u56e0\uff0c\u9700\u8981\u4e86\u89e3CREATE INDEX CONCURRENTLY\u7684\u6d41\u7a0b\u3002"
+  },
+  {
+   "id": "3297907a",
+   "url": "https://www.bytebase.com/blog/postgres-create-index-concurrently/",
+   "title": "How to Use Postgres CREATE INDEX CONCURRENTLY - Bytebase",
+   "text": "- `true`: Index is complete and being used by the query planner\n- `false`: Index is either being built or failed during concurrent creation\n\n*Postgres doesn't have built-in INVISBLE INDEX clause. You can achieve the behavior by setting `indisvalid` to `false`*.\n\nTo prevent developers from running `CREATE INDEX` and accidentally locking the database, implement automatic SQL linting during the review process."
+  },
+  {
+   "id": "50deeb73",
+   "url": "https://www.bytebase.com/blog/postgres-create-index-concurrently/",
+   "title": "How to Use Postgres CREATE INDEX CONCURRENTLY - Bytebase",
+   "text": "PostgreSQL's `CREATE INDEX CONCURRENTLY` allows index building without blocking writes by using a **SHARE UPDATE EXCLUSIVE (ShareUpdateExclusiveLock)** instead of a SHARE lock:\n\nThe key difference lies in the lock mode used:\n\n| Operation | Lock Mode | \u274c Conflicts With | \u2705 Allows | \n|---|---|---|---|\n| `CREATE INDEX` | **ShareLock** | INSERT, UPDATE, DELETE, VACUUM, other DDL | SELECT only | \n| `CREATE INDEX CONCURRENTLY` | **ShareUpdateExclusiveLock** | Other DDL operations, multiple concurrent index builds | SELECT, INSERT, UPDATE, DELETE |"
+  },
+  {
+   "id": "4c6367a9",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "PostgreSQL: Documentation: 19: CREATE INDEX",
+   "text": "```\npostgres=# \\d tab\n       Table \"public.tab\"\n Column |  Type   | Collation | Nullable | Default\n--------+---------+-----------+----------+---------\n col    | integer |           |          |\nIndexes:\n    \"idx\" btree (col) INVALID\n```\n      The recommended recovery method in such cases is to drop the index and try again to perform `CREATE INDEX CONCURRENTLY`. (Another possibility is to rebuild the index with `REINDEX INDEX CONCURRENTLY`)."
+  },
+  {
+   "id": "34ecc12d",
+   "url": "https://stackoverflow.com/questions/43125789/postgres-building-an-index-concurrently",
+   "title": "postgresql - Postgres building an index concurrently - Stack ...",
+   "text": "Mar 30, 2017 \u00b7 This method is invoked by specifying the CONCURRENTLY option of CREATE INDEX. When this option is used, PostgreSQL must perform two scans of the table, and in addition it must wait for all existing transactions that could potentially modify or use the index to terminate."
+  },
+  {
+   "id": "97318b13",
+   "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "title": "PostgreSQL: Documentation: 19: CREATE INDEX",
+   "text": "CREATE INDEX CONCURRENTLY sales\\_quantity\\_index ON sales\\_table (quantity);\n\n`CREATE INDEX` is a PostgreSQL language extension. There are no provisions for indexes in the SQL standard.\n\nIf you see anything in the documentation that is not correct, does not match your experience with the particular feature or requires further clarification, please use this form to report a documentation issue."
+  },
+  {
+   "id": "efe2290c",
+   "url": "https://migrationpilot.dev/blog/create-index-concurrently-postgresql",
+   "title": "CREATE INDEX CONCURRENTLY: The Complete PostgreSQL Guide",
+   "text": "# CREATE INDEX CONCURRENTLY: The Complete PostgreSQL Guide\nCREATE INDEX CONCURRENTLY is the single most important command for safely adding indexes to production PostgreSQL tables. This guide covers how it works, why it sometimes fails, how to handle failures, and the related REINDEX CONCURRENTLY command.\n\n## Why Regular CREATE INDEX Is Dangerous\nA regular `CREATE INDEX` acquires a SHARE lock on the table. This lock blocks all INSERT, UPDATE, and DELETE operations for the entire duration of the index build. On a large table, that can mean minutes or even hours of write downtime."
+  }
+ ],
+ "pandas groupby agg named aggregation": [
+  {
+   "id": "dead42c7",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.NamedAgg.html",
+   "title": "pandas.NamedAgg \u2014 pandas 3.1.2 documentation",
+   "text": "# pandas.NamedAgg\n- \nclass pandas.NamedAgg(*column*, *aggfunc*, *\\*args*, *\\*\\*kwargs*)\\[source\\]#\n  Helper for column specific aggregation with control over output column names. A dataclass used with `DataFrame.groupby().agg()` to specify an\naggregation on a particular column and assign a custom name to the\nresulting column. Additional positional and keyword arguments can be\nforwarded to the aggregation function.\n  - Parameters:\n    - **column**Hashable\n      Column label in the DataFrame to apply aggfunc.\n    - **aggfunc**function or str"
+  },
+  {
+   "id": "2526015f",
+   "url": "https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.core.groupby.DataFrameGroupBy.aggregate.html",
+   "title": "pandas.core.groupby.DataFrameGroupBy.aggregate",
+   "text": ">> df.groupby('A').agg(lambda x: sum(x) + 2) B C A 1 5 2.590715 2 9 2.704907 Different aggregations per column \\>>> df.groupby('A').agg({'B': \\['min', 'max'\\], 'C': 'sum'}) B C min max sum A 1 1 2 0.590715 2 3 4 0.704907 To control the output names with different aggregations per column, pandas supports \u201cnamed aggregation\u201d \\>>> df.groupby(\"A\").agg( ... b\\_min=pd.NamedAgg(column=\"B\", aggfunc=\"min\"), ... c\\_sum=pd.NamedAgg(column=\"C\", aggfunc=\"sum\") ... ) b\\_min c\\_sum A 1 1 0.590715 2 3 0.704907 \n  - The keywords are the *output* column names"
+  },
+  {
+   "id": "458608c7",
+   "url": "https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.core.groupby.DataFrameGroupBy.aggregate.html",
+   "title": "pandas.core.groupby.DataFrameGroupBy.aggregate",
+   "text": "  - The values are tuples whose first element is the column to select\nand the second element is the aggregation to apply to that column.\nPandas provides the `pandas.NamedAgg` namedtuple with the fields `['column', 'aggfunc']` to make it clearer what the arguments are.\nAs usual, the aggregation can be a callable or a string alias.\nSee Named aggregation for more. Changed in version 1.3.0: The resulting dtype will reflect the return value of the aggregating function. \\>>> df.groupby(\"A\")\\[\\[\"B\"\\]\\].agg(lambda x: x.astype(float).min()) B A 1 1.0 2 3.0"
+  },
+  {
+   "id": "db3373bd",
+   "url": "https://pythonguides.com/pandas-groupby-aggregation-function/",
+   "title": "Pandas GroupBy Aggregation (agg, Named, Custom Functions)",
+   "text": "Named aggregation passes keyword arguments to `agg()`. Each keyword is the output column, and its value is a `(column, function)` tuple. It\u2019s been available since pandas 0.25, so any current install has it."
+  },
+  {
+   "id": "3a89a79f",
+   "url": "https://pythonguides.com/pandas-groupby-aggregation-function/",
+   "title": "Pandas GroupBy Aggregation (agg, Named, Custom Functions)",
+   "text": "If you want totals or averages for each group in your data, such as sales by region, a pandas groupby aggregation is what you need. It takes one line, as long as you call `agg()` on the grouped data.\n\nThe trouble starts when you need several numbers per group. Chained calls like `.sum()` then `.mean()` give you separate Series, and a plain dictionary gives you awkward two-level column names.\n\n**Quick answer:** group with `groupby()`, then pass named tuples to `agg()` so every result column gets a clean name:"
+  },
+  {
+   "id": "04f32859",
+   "url": "https://pythonguides.com/pandas-groupby-aggregation-function/",
+   "title": "Pandas GroupBy Aggregation (agg, Named, Custom Functions)",
+   "text": "- Write a pandas DataFrame to Excel\n- Compare two pandas DataFrames\n- Filter pandas rows on multiple conditions\n- Drop duplicate rows in pandas\n\nIt splits a DataFrame into groups with `groupby()` and reduces each group to one value, such as a sum or mean, with a method like `sum()` or with `agg()`.\n\nPass a list to `agg()`, like `df.groupby(\"region\")[\"revenue\"].agg([\"sum\", \"mean\"])`, or use named aggregation to set the output names.\n\nNone. `agg()` is an alias of `aggregate()`, and both accept a string, a function, a list or a dictionary."
+  },
+  {
+   "id": "e3a28284",
+   "url": "https://pythonguides.com/pandas-groupby-aggregation-function/",
+   "title": "Pandas GroupBy Aggregation (agg, Named, Custom Functions)",
+   "text": "`df.groupby(\"region\").agg(total=(\"revenue\", \"sum\"), avg_units=(\"units\", \"mean\"))`\nIn this tutorial, I\u2019ll walk you through **pandas groupby aggregation** on one sales table: built-in methods, lists of functions, dictionaries, named aggregation, custom functions, multi-column groups, dates, missing values and the errors I see most.\n\n`groupby()` splits the rows into groups by a key column. An aggregation then squeezes each group down to one value, and pandas combines those values into a new Series or DataFrame indexed by the key."
+  },
+  {
+   "id": "5f289408",
+   "url": "https://casrai.org/guides/pandas-agg",
+   "title": "pandas agg: groupby().agg() and Named Aggregation \u2014 CASRAI",
+   "text": "### Can I aggregate across rows instead of columns?\nYes: `axis=1` (or `axis=\"columns\"`) applies the function to each row.\n\n### Why does my agg result contain NaN?\nWith a dict or named aggregation on an ungrouped DataFrame, cells for statistics you did not request on that column are NaN. If a column has missing inputs, most built-in statistics skip them by default.\n\n## Sources\n- pandas documentation: DataFrame.agg\n- pandas user guide: Group by (aggregation and named aggregation)\n- pandas documentation: NamedAgg"
+  },
+  {
+   "id": "aa6dcb72",
+   "url": "https://casrai.org/guides/pandas-agg",
+   "title": "pandas agg: groupby().agg() and Named Aggregation \u2014 CASRAI",
+   "text": "### How do I use agg after groupby?\nCall `df.groupby(\"key\").agg(...)` with a function name, a list, a dict, or named aggregation keywords. The result has one row per group.\n\n### How do I apply different functions to different columns?\nPass a dict, `{\"sbp\": [\"mean\", \"std\"], \"age\": \"median\"}`, or use named aggregation: `agg(mean_sbp=(\"sbp\",\"mean\"), median_age=(\"age\",\"median\"))`.\n\n### How do I rename the output columns?\nUse named aggregation; the keyword is the output column name. Alternatively use a list of `(name, function)` tuples on a grouped Series, or `.rename(columns=...)`."
+  }
+ ],
+ "asyncio.gather return_exceptions": [
+  {
+   "id": "8b44b59c",
+   "url": "https://blog.csdn.net/ByteShoal/article/details/155269168",
+   "title": "asyncio.gather\u4e2d\u7684return_exceptions\uff0c\u4f60\u771f\u7684\u7528\u5bf9\u4e86\u5417\uff1f",
+   "text": "Nov 26, 2025 \u00b7 \u6587\u7ae0\u6d4f\u89c8\u9605\u8bfb381\u6b21\uff0c\u70b9\u8d5e5\u6b21\uff0c\u6536\u85cf10\u6b21\u3002 \u672c\u6587\u6df1\u5165\u89e3\u6790Python asyncio.gather\u4e2dreturn_exceptions\u53c2\u6570\u7684\u4f5c\u7528\u673a\u5236\uff0c\u5bf9\u6bd4\u5176\u5728\u4e0d\u540c\u8bbe\u7f6e\u4e0b\u7684\u5f02\u5e38\u4f20\u64ad\u884c\u4e3a\uff0c\u63ed\u793a\u5e38\u89c1\u8bef\u7528\u573a\u666f\uff0c\u5e76\u63d0\u4f9b\u9488\u5bf9\u6279\u91cf\u5f02\u6b65\u4efb\u52a1\u7684\u5b89\u5168\u5904\u7406\u65b9\u6848\u3002"
+  },
+  {
+   "id": "a4aa4045",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather () Handle Exceptions \u2013 SuperFastPython",
+   "text": "You can learn more about asyncio.wait() in the tutorial:\n\n### Return Exceptions With return\\_exceptions=True\nThe preferred approach is to to return any exceptions raised by tasks and coroutines in the **asyncio.gather()** group.\n\nThis can be achieved by setting the \"**return\\_exceptions**\" argument to **True**.\n\nFor example:\n\n```\n...\n# run a collection of awaitables\nresults = await asyncio.gather(coro1(), coro2(), coro3(), return_exceptions=True)\n```\nThe effect is that it allows all coroutines in the group to complete, even if one or more raises an unhandled exception."
+  },
+  {
+   "id": "e92c0f2d",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather () Handle Exceptions \u2013 SuperFastPython",
+   "text": "## Example of Returning asyncio.gather() Exceptions\nWe can explore an example of configuring **asyncio.gather()** to return task exceptions as return values.\n\nIn this case, we can update the first example so that the \"**return\\_exceptions**\" argument to **asyncio.gather()** is set to true.\n\n```\n...\n# run the tasks\nawait asyncio.gather(*coros, return_exceptions=True)\n```\nAnd that's it.\n\nThis will automatically trap any exceptions raised by tasks in the group.\n\nIt will allow all tasks in the group to be completed, successfully or otherwise."
+  },
+  {
+   "id": "ccfcce12",
+   "url": "https://www.pythontutorial.net/python-concurrency/python-asyncio-gather/",
+   "title": "Python asyncio.gather() - Run Multiple Asynchronous Operations",
+   "text": "### Using asyncio.gather() to return an exception in the result #\nTo get the exception in the result, you set the `return_exceptions` parameter to `True` as follows:"
+  },
+  {
+   "id": "b0be48da",
+   "url": "https://blog.csdn.net/IterLoom/article/details/155269584",
+   "title": "\u5f7b\u5e95\u641e\u61c2asyncio.gather\u5f02\u5e38\u884c\u4e3a\uff1areturn_exceptions\u76843\u79cd\u5e94\u7528\u6a21\u5f0f-CS...",
+   "text": "Nov 26, 2025 \u00b7 \u672c\u6587\u6df1\u5165\u5256\u6790asyncio.gather\u5728\u4e0d\u540creturn_exceptions\u8bbe\u7f6e\u4e0b\u7684\u5f02\u5e38\u884c\u4e3a\u3002 \u91cd\u70b9\u8bb2\u89e3False\u4e0b\u5f02\u5e38\u4e2d\u65ad\u673a\u5236\u3001True\u65f6\u5f02\u5e38\u5c01\u88c5\u7b56\u7565\uff0c\u4ee5\u53ca\u6df7\u5408\u63a7\u5236\u6a21\u5f0f\u3002 \u6db5\u76d6\u534f\u7a0b\u53d6\u6d88\u3001\u8d44\u6e90\u6e05\u7406\u3001\u8d85\u65f6\u4ea4\u4e92\u4e0e\u751f\u4ea7\u98ce\u9669\uff0c\u5e76\u63d0\u4f9b\u5fae\u670d\u52a1\u573a\u666f\u4e0b\u7684\u53ef\u89c2\u6d4b\u6027\u4e0e\u5bb9\u9519\u67b6\u6784\u5efa\u8bae\u3002"
+  },
+  {
+   "id": "09f11f62",
+   "url": "https://www.pythontutorial.net/python-concurrency/python-asyncio-gather/",
+   "title": "Python asyncio.gather() - Run Multiple Asynchronous Operations",
+   "text": "If the `return_exceptions` is `True`. The `asyncio.gather()` will add the exception if any to the result and not propagate the exception to the caller.\n\n## Python asyncio.gather() examples #\nLet\u2019s take some examples of using the `asyncio.gather()` function.\n\n### Using asyncio.gather() to run multiple asynchronous operations #\nThe following example uses the `asyncio.gather()` to run two asynchronous operations and displays the results:"
+  },
+  {
+   "id": "0ab5032a",
+   "url": "https://superfastpython.com/asyncio-gather-exception/",
+   "title": "Asyncio gather () Handle Exceptions \u2013 SuperFastPython",
+   "text": "# Asyncio gather() Handle Exceptions\nWe can automatically handle exceptions in coroutines executed via **asyncio.gather()** by setting the \"**return\\_exceptions**\" argument to **True**.\n\nBy default, if a coroutine is executed by **asyncio.gather()** fails with an unhandled exception, it will be propagated to the caller. Setting the \"**return\\_exceptions**\" argument to True will trap any unhandled exceptions and provide them as return values, allowing all other tasks in the group to complete.\n\nIn this tutorial, you will discover how to **handle exceptions with asyncio.gather()**."
+  }
+ ],
+ "pydantic v2 field_validator mode before": [
+  {
+   "id": "c6074cb6",
+   "url": "https://pythonlessonlab.com/lessons/pydantic-field-validator-v2/",
+   "title": "Pydantic field_validator: Before vs After in V2 \u2014 PythonLessonLab",
+   "text": "### 02. Validate with Pydantic V2\n```\nfrom pydantic import BaseModel, field_validator\nclass User(BaseModel):\n    handle: str\n    @field_validator('handle', mode='before')\n    @classmethod\n    def normalize(cls, value):\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError('blank handle')\n        return value.strip().casefold()\nprint(User(handle=' Ada ').handle)\n```\n`ada`\nThe decorator normalizes during model creation."
+  },
+  {
+   "id": "3a81352d",
+   "url": "https://pythonlessonlab.com/lessons/pydantic-field-validator-v2/",
+   "title": "Pydantic field_validator: Before vs After in V2 \u2014 PythonLessonLab",
+   "text": "Follow the reasoning, inspect each result, then try the suggested changes in the console below.\n\n### Choose before or after validation\nA Pydantic field validator in before mode sees the raw object from the caller. Use this mode when trimming or normalizing must happen before the field type check. Because the value may be None or a number, check its type before calling string methods. Test the same rule with a valid string, a blank string, a number, and None. Those examples reveal exactly which stage accepts raw input and make the chosen error behavior visible."
+  },
+  {
+   "id": "ed097b44",
+   "url": "https://pythonlessonlab.com/lessons/pydantic-field-validator-v2/",
+   "title": "Pydantic field_validator: Before vs After in V2 \u2014 PythonLessonLab",
+   "text": "The browser exercise implements the validator callback's pure Python normalization rule. The local block demonstrates the actual Pydantic model. The related FastAPI request-body lesson connects a model to a POST route; this page is focused on writing and testing a custom field rule in Pydantic V2.\n\n- field\\_validator attaches a rule to a field\n- before mode receives raw input\n- return value continues through validation\n- ValueError becomes field-level ValidationError\n\n## See it step by step\nRead the code, predict the output, then compare it with the result."
+  },
+  {
+   "id": "f42a8bbd",
+   "url": "https://pythonlessonlab.com/lessons/pydantic-field-validator-v2/",
+   "title": "Pydantic field_validator: Before vs After in V2 \u2014 PythonLessonLab",
+   "text": "### 03. Inspect the field location\n```\nfrom pydantic import BaseModel, ValidationError, field_validator\nclass User(BaseModel):\n    handle: str\n    @field_validator('handle', mode='before')\n    @classmethod\n    def normalize(cls, value):\n        if not isinstance(value, str) or not value.strip(): raise ValueError('blank')\n        return value.strip().casefold()\ntry: User(handle='  ')\nexcept ValidationError as error: print(error.errors()[0]['loc'])\n```\n`('handle',)`\nPydantic reports the failure at the relevant field."
+  },
+  {
+   "id": "d26ea523",
+   "url": "https://towardsdatascience.com/validations-in-pydantic-v2-15bcbb39a98b/",
+   "title": "Validations in Pydantic V2 | Towards Data Science",
+   "text": "Jul 17, 2024 \u00b7 Within one field, Pydantic's internal validation is executed before field validator decorator methods, unless mode=\"before\" is specified."
+  },
+  {
+   "id": "cb2e7203",
+   "url": "https://blog.rajpoot.dev/textbooks/pydantic/03-validators/",
+   "title": "Pydantic v2 Textbook Ch. 3 \u2014 Validators in Depth",
+   "text": "May 9, 2026 \u00b7 Chapter 3 \u2014 Pydantic v2 validators: field_validator, model_validator, before/after, BeforeValidator/AfterValidator."
+  },
+  {
+   "id": "2fc2abb6",
+   "url": "https://stackoverflow.com/questions/78320581/pydantic-change-data-in-nested-model-before-validation",
+   "title": "Pydantic - change data in nested model before validation",
+   "text": "Apr 13, 2024 \u00b7 You can update objects data before validation using field_validator with mode=before for objects field:"
+  }
+ ],
+ "how to reduce LLM token usage in RAG pipelines": [
+  {
+   "id": "a1243f27",
+   "url": "https://apxml.com/courses/optimizing-rag-for-production/chapter-5-cost-optimization-production-rag/minimize-llm-token-usage-rag",
+   "title": "Reduce LLM Token Usage in RAG | Cost Savings - apxml.com",
+   "text": "> Context optimization acts as an important intermediate step, refining the information passed to the primary LLM to reduce token load and potentially improve response quality.\n\n#### 3. Managing Conversational History\nFor RAG systems engaged in multi-turn conversations, the accumulated history can quickly lead to very long contexts."
+  },
+  {
+   "id": "2b95d9ef",
+   "url": "https://apxml.com/courses/optimizing-rag-for-production/chapter-5-cost-optimization-production-rag/minimize-llm-token-usage-rag",
+   "title": "Reduce LLM Token Usage in RAG | Cost Savings - apxml.com",
+   "text": "- **Stay Updated**: LLM providers frequently release new models or update existing ones. Newer models might be more efficient or offer better capabilities for controlling output length and verbosity.\n\nBy systematically applying these techniques, you can significantly reduce the token footprint of your RAG system's LLM interactions. This not only lowers operational costs but can also improve latency, as processing fewer tokens generally takes less time. The key is to find the right balance that maintains high-quality outputs while being mindful of the associated expenses."
+  },
+  {
+   "id": "834148ec",
+   "url": "https://apxml.com/courses/optimizing-rag-for-production/chapter-5-cost-optimization-production-rag/minimize-llm-token-usage-rag",
+   "title": "Reduce LLM Token Usage in RAG | Cost Savings - apxml.com",
+   "text": "The cost of Large Language Model (LLM) API calls, typically priced per token, represents a substantial portion of the operational expenses for RAG systems. Effectively managing token consumption is therefore a direct lever for controlling costs. Several techniques are available to minimize LLM token usage without unduly compromising the quality and utility of your RAG system's outputs. These strategies range from refining your prompts to optimizing the context provided to the LLM."
+  },
+  {
+   "id": "de46da1f",
+   "url": "https://www.sitepoint.com/optimizing-token-usage-context-compression-techniques/",
+   "title": "Context Compression Techniques: Reduce LLM Costs by 50%",
+   "text": "Aug 6, 2026 \u00b7 Master token optimization with context compression techniques. Reduce LLM API costs by 50% using extraction vs selection methods and practical RAG optimization strategies."
+  },
+  {
+   "id": "d1618b27",
+   "url": "https://www.seawingai.com/blog/50-ways-to-reduce-llm-token-usage/",
+   "title": "50 Ways to Reduce LLM Token Usage - Sea Wing AI",
+   "text": "## Frequently Asked Questions\n### What is the fastest way to reduce LLM token usage?\nUse **context engineering**: RAG with reranking, knowledge graphs (Graphify), AST-based code lookup, conversation summarization, and **prompt caching** for repeated static context.\n\n### What is context engineering?\nSelecting, compressing, and structuring information sent to the model per task, instead of dumping entire documents or repositories into every request."
+  },
+  {
+   "id": "3a11e8da",
+   "url": "https://aingestor.com/blog/reduce-token-costs-for-rag",
+   "title": "How to Reduce Token Costs for RAG Pipelines | AI Ingestor",
+   "text": "## Why RAG pipelines waste tokens\nThe problem is rarely the model itself. In many production pipelines, the largest hidden cost comes from inefficient context preparation.\n\nRaw HTML, duplicated boilerplate, oversized chunks and low-signal embeddings dramatically increase token usage across ingestion, retrieval and inference layers.\n\nAs RAG systems scale, these inefficiencies compound quickly.\n\nMost retrieval systems ingest documents that were originally designed for browsers, not language models.\n\nThat means AI systems frequently process:"
+  },
+  {
+   "id": "9f12e640",
+   "url": "https://www.seawingai.com/blog/50-ways-to-reduce-llm-token-usage/",
+   "title": "50 Ways to Reduce LLM Token Usage - Sea Wing AI",
+   "text": "### Does prompt caching reduce LLM costs?\nYes. Providers with prompt caching charge less for repeated system prompts and static context, often 50\u201390% on cache hits when combined with stable system instructions.\n\n### How does Graphify reduce tokens for coding assistants?\nIt indexes code structure so assistants query symbols and dependencies instead of re-reading full files, see the setup guide.\n\n### RAG vs full documents: which uses fewer tokens?\nRAG usually wins by injecting only top-ranked chunks. Optimize with metadata filters, reranking, and hierarchical retrieval (summaries first)."
+  },
+  {
+   "id": "1aac3763",
+   "url": "https://apxml.com/courses/optimizing-rag-for-production/chapter-5-cost-optimization-production-rag/minimize-llm-token-usage-rag",
+   "title": "Reduce LLM Token Usage in RAG | Cost Savings - apxml.com",
+   "text": "retrieved_text = \"This is a sample document retrieved by the RAG system. It contains several sentences that might be relevant to the user's query about LLM token optimization.\"\nfull_input_to_llm = f\"Context: {retrieved_text}\\n\\nInstruction: {prompt}\"\ntoken_count = count_tokens(full_input_to_llm)\n# print(f\"Estimated input tokens: {token_count}\")\n```\n\n> The `count_tokens` function provides an estimate of token usage, which is invaluable for cost analysis and pre-flight checks in your RAG pipeline."
+  },
+  {
+   "id": "a9487349",
+   "url": "https://www.seawingai.com/blog/50-ways-to-reduce-llm-token-usage/",
+   "title": "50 Ways to Reduce LLM Token Usage - Sea Wing AI",
+   "text": "Where is your LLM spend actually going, and what would cut it without hurting output quality?\n\nThe **fastest way to reduce LLM token usage** is context engineering, not shorter prompts. Retrieve only high-signal chunks, cache repeated system context, send code structure instead of full files, and compress conversation history. Teams using knowledge graphs like Graphify often see the largest savings on code-heavy workflows."
+  }
+ ],
+ "best Kotlin AI agent framework": [
+  {
+   "id": "bf46d12d",
+   "url": "https://sourceforge.net/software/ai-agent-frameworks/integrates-with-kotlin/",
+   "title": "Best AI Agent Frameworks for Kotlin - SourceForge",
+   "text": "    Koog is a Kotlin\u2011based framework for building and running AI agents entirely in idiomatic Kotlin, supporting both single\u2011run agents that process individual inputs and complex workflow agents with custom strategies and configurations. It features pure Kotlin implementation, seamless Model Control Protocol (MCP) integration for enhanced model management, vector embeddings for semantic search, and a flexible system for creating and extending tools that access external systems and APIs. Ready\u2011to\u2011use components address common AI engineering challenges, while intelligent history compression opti"
+  },
+  {
+   "id": "b3d3a3cb",
+   "url": "https://kotlinlang.org/docs/kotlin-with-ai.html",
+   "title": "Kotlin with AI",
+   "text": "Kotlin supports AI-assisted development through IDE integrations, reusable AI skills, and third-party AI tools like Claude Code, OpenAI Codex, and more.\n\nSee AI-powered Kotlin development for an overview of these tools and how to use them.\n\n### Kotlin AI skills\nKotlin AI skills are reusable, task-specific instructions that help AI agents complete Kotlin development tasks consistently.\n\nYou can provide AI skills to compatible AI agents to:\n\n- Explain Kotlin code.\n- Write tests.\n- Migrate APIs.\n- Apply Kotlin best practices.\n\nFor more information, see Kotlin AI skills."
+  },
+  {
+   "id": "b3dcf1ea",
+   "url": "https://kotlinlang.org/docs/kotlin-with-ai.html",
+   "title": "Kotlin with AI",
+   "text": "# Kotlin with AI\nYou can use AI with Kotlin in two ways:\n\nYou can use one approach or both together in the same project.\n\n## Build AI-powered apps with Kotlin\nUse Kotlin to create applications that use AI capabilities.\n\nThe Kotlin ecosystem provides libraries, frameworks, and integrations for working with AI services and models across different platforms.\n\nTo learn how to build AI-powered applications with Kotlin, see:\n\n## Develop with AI tools\nAI-powered development tools can help you write, test, and maintain your Kotlin code."
+  },
+  {
+   "id": "8c0604bd",
+   "url": "https://sourceforge.net/software/ai-agent-frameworks/integrates-with-kotlin/",
+   "title": "Best AI Agent Frameworks for Kotlin - SourceForge",
+   "text": "# Best AI Agent Frameworks for Kotlin\n## Compare the Top AI Agent Frameworks that integrate with Kotlin as of December 2026\nThis a list of AI Agent Frameworks that integrate with Kotlin. Use the filters on the left to add additional filters for products that have integrations with Kotlin. View the products that work with Kotlin in the table below.\n\n### What are AI Agent Frameworks for Kotlin?"
+  },
+  {
+   "id": "6b1b771b",
+   "url": "https://sourceforge.net/software/ai-agent-frameworks/integrates-with-kotlin/",
+   "title": "Best AI Agent Frameworks for Kotlin - SourceForge",
+   "text": "t frameworks integrate with existing machine learning models, APIs, and external systems to enable agents to interact with real-world data and services. By abstracting complex agent behaviors into reusable patterns and tools, AI agent frameworks accelerate innovation and help teams deploy reliable, scalable intelligent systems. Compare and read user reviews of the best AI Agent Frameworks for Kotlin currently available using the table below. This list is updated regularly.\n\n- \n    1"
+  },
+  {
+   "id": "2160835e",
+   "url": "https://kotlinlang.org/docs/kotlin-ai-apps-development-overview.html",
+   "title": "Kotlin for AI-powered app development | Kotlin Documentation",
+   "text": "## What's next\n- Complete the Create a Kotlin app that answers questions with Spring AI tutorial to learn more about using Spring AI with Kotlin in IntelliJ IDEA\n- Join the Kotlin community to connect with other developers building AI applications with Kotlin\n- Learn about the AI tools you can use to help you with Kotlin development."
+  },
+  {
+   "id": "2ace3c29",
+   "url": "https://kotlinlang.org/docs/kotlin-ai-apps-development-overview.html",
+   "title": "Kotlin for AI-powered app development | Kotlin Documentation",
+   "text": "# Kotlin for AI-powered app development\nKotlin provides a modern and pragmatic foundation for building AI-powered applications.\n\nIt can be used across platforms, integrates well with established AI frameworks, and supports common AI development patterns.\n\n## Koog\nKoog is an open\u2011source framework from JetBrains for building AI agents, from simple to complex. It provides multiplatform support, Spring Boot and Ktor integrations, an idiomatic DSL, and production\u2011ready features out of the box."
+  },
+  {
+   "id": "1200e291",
+   "url": "https://kotlinlang.org/docs/kotlin-ai-apps-development-overview.html",
+   "title": "Kotlin for AI-powered app development | Kotlin Documentation",
+   "text": "## Model Context Protocol (MCP) Kotlin SDK\nThe MCP Kotlin SDK is a Kotlin Multiplatform implementation of the Model Context Protocol. The SDK lets developers build AI-powered applications in Kotlin and integrate with LLM surfaces across the JVM, WebAssembly, and iOS.\n\nWith the MCP Kotlin SDK, you can:"
+  }
+ ],
+ "why is my python web scraper getting blocked": [
+  {
+   "id": "e385fb34",
+   "url": "https://www.geeksforgeeks.org/python/web-scraping-without-getting-blocked/",
+   "title": "Web Scraping Without Getting Blocked - GeeksforGeeks",
+   "text": "proxies = to_get_proxies()\n# to rotate through the list of IPs\nproxyPool = cycle(proxies)  \n# insert the url of the website you want to scrape.\nurl = ''  \nfor i in range(1, 11):\n    # Get a proxy from the pool\n    proxy = next(proxyPool)\n    print(\"Request #%d\" % i)\n    try:\n        response = requests.get(url, proxies={\"http\": proxy, \"https\": proxy})\n        print(response.json())\n    except:\n\n# One has to try the entire process as most\n        # free proxies will get connection errors\n        # We will just skip retries.\n    print(\"Skipping.  Connection error\")\n\n**Output:**"
+  },
+  {
+   "id": "8633a229",
+   "url": "https://www.myengineeringbuddy.com/blog/python-scraper-getting-blocked/",
+   "title": "Why Your Python Scraper Keeps Getting Blocked",
+   "text": "The Python scraper getting blocked is, in most cases, not a code problem. It is an infrastructure and fingerprinting problem. Fixing the IP layer with residential proxies and the protocol layer with a browser-grade TLS client will eliminate the majority of blocks you are running into, and everything else is refinement from there.\n\nFor students navigating advanced coursework where these skills intersect with exam preparation, the Advanced Placement landscape increasingly includes computational thinking components where data collection literacy matters.\n\n## Related Reading"
+  },
+  {
+   "id": "f39f4278",
+   "url": "https://www.scrapingbee.com/blog/web-scraping-without-getting-blocked/",
+   "title": "Web Scraping Without Getting Blocked: 2026 GuidePython: web scraping being blocked - Stack OverflowWhy Your Python Scraper Keeps Getting Blockedweb scraping - python web scrape but blocked - Stack OverflowWeb Scraping Without Getting Blocked: Complete 2026 GuideHow to Avoid Getting Blocked While Scraping (2026)",
+   "text": "## Web scraping blocking FAQs\n### Why does my scraper get a 403 when the page works in my browser?\nMost often, it's a TLS fingerprint mismatch. Python requests and similar HTTP clients send a TLS and header signature that no real browser produces, so anti-bot systems reject the request before any HTML is served. If the target site relies solely on network-layer fingerprinting (TLS and HTTP/2), a browser-impersonating client like curl\\_cffi can get you over the hop. If it also runs browser fingerprinting or requires JavaScript, you'll need a stealth browser paired with residential proxies."
+  },
+  {
+   "id": "2b45a45e",
+   "url": "https://www.scrapingbee.com/blog/web-scraping-without-getting-blocked/",
+   "title": "Web Scraping Without Getting Blocked: 2026 GuidePython: web scraping being blocked - Stack OverflowWhy Your Python Scraper Keeps Getting Blockedweb scraping - python web scrape but blocked - Stack OverflowWeb Scraping Without Getting Blocked: Complete 2026 GuideHow to Avoid Getting Blocked While Scraping (2026)",
+   "text": "#### Cloudscraper\nCloudscraper is a Python library designed to bypass Cloudflare's earlier anti-bot measures, but it has since fallen behind Cloudflare's current bot management systems. If you're looking to update an old scraper, check out our comprehensive tutorial on how to use Cloudscraper. To scrape Cloudflare-protected sites without getting blocked, curl\\_cffi or a managed scraping API is a better alternative."
+  },
+  {
+   "id": "07602625",
+   "url": "https://stackoverflow.com/questions/65424504/python-web-scrape-but-blocked",
+   "title": "web scraping - python web scrape but blocked - Stack Overflow",
+   "text": "I'm trying to do web scraping with BeautifulSoup and requests libraries but I got blocked by website. Instead of doing copy/paste from a website , I wanted to do it automatically so I tried with Python."
+  },
+  {
+   "id": "868493c2",
+   "url": "https://www.geeksforgeeks.org/python/web-scraping-without-getting-blocked/",
+   "title": "Web Scraping Without Getting Blocked - GeeksforGeeks",
+   "text": "When you scrape through small websites, you might not face any issues. But when you try web scraping on some big websites or even Google you might find your requests getting ignored or even your IP getting blocked.\n\nIn this article, we will suggest to you some of the best practices that can be followed while scraping data off the web without getting yourself(your IP) blocked."
+  },
+  {
+   "id": "dcd0a1cf",
+   "url": "https://www.myengineeringbuddy.com/blog/python-scraper-getting-blocked/",
+   "title": "Why Your Python Scraper Keeps Getting Blocked",
+   "text": "You built the scraper. You tested it locally, it pulled data cleanly, and you felt good about it. Then you ran it against the actual target site and got a wall of 403 errors, a CAPTCHA page, or just silence. No data. Nothing.\n\nMost people immediately blame their request rate. They add `time.sleep(2)` between calls, drop the concurrency, maybe shuffle the order of URLs. The scraper still gets blocked. So they rotate their user-agent string. Still blocked. At this point, most tutorials on the internet run out of useful things to say."
+  },
+  {
+   "id": "817c5680",
+   "url": "https://www.myengineeringbuddy.com/blog/python-scraper-getting-blocked/",
+   "title": "Why Your Python Scraper Keeps Getting Blocked",
+   "text": "**Key Takeaways**\n- Your IP address \u2014 not your request rate \u2014 is the primary reason scrapers get blocked.\n- Datacenter IPs carry low trust scores; residential proxies dramatically improve success rates.\n- TLS fingerprinting can expose Python scrapers even when proxies are in place.\n- Header order, client hints, referrer chains, and timing all compound detection risk.\n- Always check robots.txt before scraping \u2014 legal exposure is a real consideration."
+  },
+  {
+   "id": "78e59fa9",
+   "url": "https://bestscraperapi.com/guides/scraping-without-getting-blocked",
+   "title": "How to Avoid Getting Blocked While Scraping (2026)",
+   "text": "- Respect `robots.txt` and rate limits. Staying polite is also the most reliable way to stay unblocked.\n\nGetting blocked is the most common reason a scraper that worked yesterday returns nothing today. The site noticed the traffic was automated and started serving 403s, 429s, or CAPTCHA pages. This guide is the playbook I use to avoid that: nine techniques in the order I apply them, from a one-line header fix to a full scraper API. Every Python snippet here ran against httpbin.org, a request-inspection sandbox, in June 2026, so the output is real."
+  }
+ ],
+ "how do I make my website load faster": [
+  {
+   "id": "46a5ea7c",
+   "url": "https://elementor.com/blog/website-speed-optimization-techniques/",
+   "title": "15 Website Speed Optimization Techniques: A 2026 Guide for ...",
+   "text": "**6. Do I need a caching plugin if my host has caching?** It depends. If you are on a premium managed host like Elementor Hosting, they provide server-level caching, which is superior to a plugin. Using a plugin on top of this can sometimes cause conflicts. Always check with your host\u2019s documentation."
+  },
+  {
+   "id": "bca23ca3",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "There could be a number of reasons why your site load time is lagging. It could be anything from server load time to image size to the number of redirects you have.\n\nThat means there are a whole bunch of steps you can take to improve page speed. We\u2019ll look at 20 of them. But before you start troubleshooting to improve website performance, you need to have something to aim for.\n\nLet\u2019s take a look at what\u2019s considered a good load time, to give you something to shoot for."
+  },
+  {
+   "id": "68d1efcf",
+   "url": "https://elementor.com/blog/website-speed-optimization-techniques/",
+   "title": "15 Website Speed Optimization Techniques: A 2026 Guide for ...",
+   "text": "**4. Will optimizing my website speed really help my SEO?** Yes, absolutely. Google has confirmed that Core Web Vitals are a direct ranking factor. A faster, more stable site provides a better user experience, which Google rewards.\n\n**5. What\u2019s the difference between LCP, INP, and CLS?**\n\n- **LCP (Largest Contentful Paint):** How fast your main content loads.\n- **INP (Interaction to Next Paint):** How fast your page responds to a click or tap.\n- **CLS (Cumulative Layout Shift):** How much your page \u201cjumps around\u201d as it loads."
+  },
+  {
+   "id": "95ecaac8",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "## How to speed up your website\nThere are tons of factors that influence how long each page on your site takes to load, so there are many different steps you can take to increase your speed and improve user experience.\n\nIn this post, we\u2019ll go over 20 tips and best practices you can use to decrease your load times and improve your site\u2019s performance.\n\nAnd if that number sounds overwhelming \u2014 don\u2019t worry.\n\nWhile all of these tips can help you improve your site speed, you don\u2019t need to do all of them today."
+  },
+  {
+   "id": "42a22ad9",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "In fact, if you\u2019ve worked on your site speed in the past, your site may already be in line with some of these best practices.\n\nWith that in mind, let\u2019s get started.\n\n### **1. Minimize HTTP requests**\nAccording to Yahoo, <u>80% of a Web page\u2019s load time</u>\u00a0is spent downloading the different parts of the page, like images, stylesheets, and scripts.\n\nAn HTTP request is made for each one of these elements, so the more on-page components, the longer it takes for the page to render."
+  },
+  {
+   "id": "cbc834cb",
+   "url": "https://elementor.com/blog/website-speed-optimization-techniques/",
+   "title": "15 Website Speed Optimization Techniques: A 2026 Guide for ...",
+   "text": "**2. How can I make my Elementor website faster?** Start by using Elementor Hosting (which is optimized for it), the Hello Theme (which is a minimal blank canvas), and the Elementor Image Optimization plugin. After that, implement page caching and review your third-party scripts.\n\n**3. What\u2019s a good PageSpeed Insights score to aim for?** A \u201cgood\u201d score is 90+. However, do not obsess over a perfect 100. The *goal* is to have \u201cGood\u201d Core Web Vitals (all green) and a fast *perceived* load time for your users. A score of 90 with fast vitals is better than a 98 with a poor LCP."
+  },
+  {
+   "id": "3282bf3f",
+   "url": "https://designtocodes.com/blog/how-to-make-your-website-load-faster/",
+   "title": "How to Make Your Website Load Faster: The 2026 Speed ...",
+   "text": "## How do you make your website load faster?\n> To make your website load faster: optimize and correctly size your images, reduce and defer non-critical JavaScript, use browser caching and a CDN, load fonts efficiently, and set explicit image dimensions to stop layout shift. Most slow sites fail on the same handful of things \u2014 fix these and you\u2019ll pass Core Web Vitals regardless of your platform."
+  },
+  {
+   "id": "5713811d",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "This is no longer the case.\n\nNow, pages are indexed and ranked based on the experience they provide mobile users.\n\nSo if you want to maintain (or improve) your rankings and visibility, it\u2019s essential to know how to reduce loading time of website. You must have a site that provides a quick, easy user experience \u2014 on any browser or screen size.\n\n## Why is my website slow?\nYou\u2019ve conducted a site speed test and found your load time is pretty slow. (If you don\u2019t know how to do a site speed test, I will explain later on in this post)."
+  },
+  {
+   "id": "c3ca6093",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "When it comes to your website, leaner is better. The fewer elements on a page, the fewer HTTP requests a browser will need to make the page render \u2014 and the faster it will load.\n\n### **3. Use asynchronous loading for CSS and JavaScript files**\nOnce you\u2019ve minified and combined some of your files, you can also optimize the way that they load on your pages.\n\nScripts like CSS and JavaScript can be loaded in two different ways: Synchronously or Asynchronously."
+  },
+  {
+   "id": "bda60efb",
+   "url": "https://www.crazyegg.com/blog/speed-up-your-website/",
+   "title": "20 Ways to Speed Up Your Website (Improve Conversion by 7%)",
+   "text": "First, run a speed test with all of your plugins enabled. You can do this with tools like GTmetrix, Pingdom, or any other site speed tool you prefer.\n\nThen, experiment by deactivating your plugins one at a time and re-testing your speed.\n\nMake a note of your page load times after each test, and which plugins you deactivated to achieve faster speeds.\n\nIf you have a lot of plugins, this process could take a while.\n\nFortunately, there\u2019s an alternative: Installing another plugin.\n\n\u2026 yes, I see the irony here."
+  }
+ ],
+ "how to keep secrets out of git repositories": [
+  {
+   "id": "6e4dd87e",
+   "url": "https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely",
+   "title": "Storing your secrets safely - GitHub Docs",
+   "text": "There's a lot that you can do to keep your secrets safe, but there's also a lot that GitHub does to help keep your secrets secret. Everyone makes mistakes, and we're here to help with features that will catch any secrets you accidentally expose:\n\n- **Push protection**, which we'll experiment with later, blocks pushing secrets to your repositories on GitHub.\n- **Secret scanning** scans repositories and creates alerts when it discovers a secret. For some secrets, we also notify the provider so they can take action, such as revoking the secret automatically."
+  },
+  {
+   "id": "89744ab8",
+   "url": "https://github.com/orgs/community/discussions/187601",
+   "title": "How can I prevent secrets from being exposed in a public ...",
+   "text": ".env\n\n.env.\\*\n\n\\*.pem\n\n*.key\n*.p12\nsecrets.*\nconfig/local.*\n\nAlso commit an example file instead:\n\n.env.example\n\nAPI\\_URL=\n\nJWT\\_SECRET=\n\nDB\\_URL=\n\n\u2705 3) Store secrets in GitHub Secrets (not the repo)\n\nFor CI/CD and deployments:\n\nUse GitHub Actions Secrets (Repository / Environment / Organization secrets)\n\nReference them in workflows via ${{ secrets.MY\\_SECRET }}\n\nThis keeps secrets out of code and out of git history.\n\n\u2705 4) Add secret scanning + push protection\n\nEnable GitHub\u2019s:\n\nSecret scanning\n\nPush protection (blocks commits containing known secret patterns)"
+  },
+  {
+   "id": "d86440c4",
+   "url": "https://www.geeksforgeeks.org/git/how-to-handle-sensitive-data-in-a-public-git-repo/",
+   "title": "How To Handle Sensitive Data In A Public Git Repo?",
+   "text": "AWS\\_ACCESS\\_KEY\\_ID: ${{ secrets.AWS\\_ACCESS\\_KEY\\_ID }}\n\nAWS\\_SECRET\\_ACCESS\\_KEY: ${{ secrets.AWS\\_SECRET\\_ACCESS\\_KEY }}\n\nBy using GitHub secrets, you ensure that sensitive information like AWS keys are kept secure and are not exposed in your codebase.\n\n### 7. **Audit Your Git History for Sensitive Data**\nIf sensitive data has already been committed to a repository, removing it from your current files is not enough. Git\u2019s history is immutable, meaning that old commits can still contain sensitive information even after the file has been deleted or modified."
+  },
+  {
+   "id": "5b726329",
+   "url": "https://www.geeksforgeeks.org/git/how-to-handle-sensitive-data-in-a-public-git-repo/",
+   "title": "How To Handle Sensitive Data In A Public Git Repo?",
+   "text": "In public Git repositories, this data is at risk of being exposed to the public domain. Even in private repositories, it's good practice to manage sensitive data with caution, as accidental leaks or internal vulnerabilities can still pose a threat. Protecting this information is essential to safeguarding your applications, users, and systems.\n\n## Why Exposing Sensitive Data in Public Git Repositories Is Dangerous?\nPublishing sensitive data to a public Git repository can have serious consequences:"
+  },
+  {
+   "id": "f7865ee3",
+   "url": "https://github.com/orgs/community/discussions/187601",
+   "title": "How can I prevent secrets from being exposed in a public ...",
+   "text": "Repository \u2192 Settings \u2192 Security & analysis\n\n2\ufe0f\u20e3 How to scan existing commits for exposed secrets?\n\nGitHub automatically scans the entire commit history of public repositories.\n\nIf you want additional scanning:\n\nUse tools like:\n\ngitleaks\n\ntrufflehog\n\nRun them locally to scan your full git history.\n\nIf a secret is already exposed:\n\nRevoke/rotate the secret immediately.\n\nRemove it from history using tools like git filter-repo or BFG Repo Cleaner.\n\nForce push the cleaned history.\n\nImportant: Deleting the file is not enough. The secret still exists in git history unless rewritten."
+  },
+  {
+   "id": "5dc9c8ca",
+   "url": "https://github.com/orgs/community/discussions/187601",
+   "title": "How can I prevent secrets from being exposed in a public ...",
+   "text": "How can I prevent secrets from being exposed in a public repository?\n\nThe best way to prevent secrets (API keys, DB passwords, tokens, private keys) from leaking is to never commit them in the first place, and to add layers of protection so mistakes are caught early.\n\n\u2705 1) Never hardcode secrets in code\n\nDon\u2019t put secrets directly in:\n\nsource files (.js, .env, .json, etc.)\n\nconfig files\n\nbuild scripts\n\nREADME examples\n\nInstead use environment variables or a secrets manager.\n\n\u2705 2) Use .env files locally and ignore them\n\nCreate a local .env file for development, but never commit it:\n\n.gitignore"
+  },
+  {
+   "id": "ad19b091",
+   "url": "https://www.geeksforgeeks.org/git/how-to-handle-sensitive-data-in-a-public-git-repo/",
+   "title": "How To Handle Sensitive Data In A Public Git Repo?",
+   "text": "3. **Service Disruptions**: Unauthorized use of exposed credentials might result in service disruptions, excessive usage of your API quotas, or unexpected charges on your cloud services.\n4. **Compliance Violations**: For organizations subject to data protection laws like GDPR or HIPAA, exposing sensitive user information could result in legal penalties and fines, alongside reputational damage.\n\n## Key Terms and Definitions\nBefore diving into how to handle sensitive data in Git repositories, let\u2019s define a few important terms:"
+  },
+  {
+   "id": "097d9103",
+   "url": "https://github.com/orgs/community/discussions/187601",
+   "title": "How can I prevent secrets from being exposed in a public ...",
+   "text": "### Select Topic Area\nQuestion\n\n### Body\nHi everyone,\n\nI\u2019m working on a public repository and I want to make sure that no sensitive information (like API keys, tokens, or credentials) gets pushed accidentally.\n\nI\u2019m aware of .gitignore, but I\u2019d like to understand what additional GitHub security features I should enable to prevent secret leaks.\n\nSpecifically:\n\nIs GitHub Secret Scanning automatically enabled for public repositories?\n\nHow can I scan my existing commits for exposed secrets?\n\nWhat are the best practices to securely manage environment variables in GitHub Actions?"
+  }
+ ],
+ "what is a good way to learn rust coming from python": [
+  {
+   "id": "cd5ee764",
+   "url": "https://training.talkpython.fm/courses/up-and-running-with-rust",
+   "title": "Up and Running with Rust Course - training.talkpython.fm",
+   "text": "Every concept is taught by comparison to the Python you already know, so you are never learning in a vacuum. You will finish able to read the Rust powering your favorite tools and to reach for it yourself when Python needs a speed boost.\n\n## How this course works\nThe course is built in three acts that answer the \"why Rust for a Python developer?\" question head on:"
+  },
+  {
+   "id": "eb6a6208",
+   "url": "https://training.talkpython.fm/courses/up-and-running-with-rust",
+   "title": "Up and Running with Rust Course - training.talkpython.fm",
+   "text": "- Ownership, moves, copies, references, borrowing, and the borrow checker\n- Build a Rust extension module and call it from Python with PyO3 and Maturin\n- Map Python types, `*args`, `**kwargs`, and classes across the language boundary\n- Package your Rust code into Python wheels to share on PyPI\n\n## What you'll build\nYou learn by writing and running real programs at every step, then finish by crossing the language boundary:"
+  },
+  {
+   "id": "63d54e56",
+   "url": "https://rustinpieces.dev/",
+   "title": "Introduction - Rust in Pieces",
+   "text": "A top-down approach to learning Rust coming from Python (and vice-versa).\n\nThis book\u2019s goal is to bring the Python and Rust developer communities closer together, and to help more developers from one language learn how to leverage the benefits of the other."
+  },
+  {
+   "id": "bde93eac",
+   "url": "https://training.talkpython.fm/courses/up-and-running-with-rust",
+   "title": "Up and Running with Rust Course - training.talkpython.fm",
+   "text": "# Up and Running with Rust Course\n## The Python developer's fast track to Rust\nLearn the language behind Ruff, uv, Polars, and Pydantic, then build your own compiled Rust extension and call it directly from Python."
+  },
+  {
+   "id": "1795ce0f",
+   "url": "https://training.talkpython.fm/courses/up-and-running-with-rust",
+   "title": "Up and Running with Rust Course - training.talkpython.fm",
+   "text": "## What you'll learn\n- Install and manage Rust with rustup, and understand Rust editions\n- Use Cargo to create, build, check, and run projects, and pull in crates from crates.io\n- Rust syntax for Python developers: `let`/`mut`, immutability by default, loops, and conditionals\n- Rust's precise type system: sized integers, floats, `char`, `bool`, arrays, tuples, and vectors\n- How compiled code, machine language, the stack, and the heap actually work\n- Error handling the Rust way with the `Result` enum, `match`, `expect`, `unwrap`, and the `?` operator"
+  },
+  {
+   "id": "5703a386",
+   "url": "https://microsoft.github.io/RustTraining/python-book/",
+   "title": "Introduction - Rust for Python Programmers",
+   "text": "A comprehensive guide to learning Rust for developers with Python experience. This guide covers everything from basic syntax to advanced patterns, focusing on the conceptual shifts required when moving from a dynamically-typed, garbage-collected language to a statically-typed systems language with compile-time memory safety.\n\n**Self-study format**: Work through Part I (ch 1\u20136) first \u2014 these map closely to Python concepts you already know. Part II (ch 7\u201312) introduces Rust-specific ideas like ownership and traits. Part III (ch 13\u201316) covers advanced topics and migration."
+  },
+  {
+   "id": "ea0905f0",
+   "url": "https://www.kdnuggets.com/gentle-introduction-rust-python-programmers",
+   "title": "A Gentle Introduction to Rust for Python Programmers",
+   "text": "Rust is a systems programming language that emphasizes safety and performance, making it an excellent choice for building fast, resource-efficient applications. While it offers low-level control over resources, it can be challenging for Python developers due to its manual memory management. Unlike Python, Rust doesn\u2019t rely on a garbage collector, and its design ensures both safety and concurrency. This article will explain Rust to Python programmers, highlighting the key differences and challenges.\n\n## Why Learn Rust?\nHere are some reasons why Python developers might want to learn Rust:"
+  },
+  {
+   "id": "6f7b001e",
+   "url": "https://rustify.rs/articles/rust-for-python-developers",
+   "title": "Rust for Python Developers: Complete Migration Guide 2026",
+   "text": "## What Do *Side-by-Side Code Comparisons Look Like?*\n**The best way to understand the translation is through direct comparison; the same logic looks structurally similar, but with explicit types and ownership annotations throughout.**\n\n### Functions and Types\n### Data Structures\n### Error Handling\n### Iterators\nOnce you internalize that `.iter().filter().map().collect()` is Rust's answer to list comprehensions, a large portion of day-to-day data transformation code becomes readable immediately."
+  },
+  {
+   "id": "dae002c1",
+   "url": "https://www.kdnuggets.com/gentle-introduction-rust-python-programmers",
+   "title": "A Gentle Introduction to Rust for Python Programmers",
+   "text": "With clear rules for variables, data types, and functions, it effectively manages errors and ensures safe concurrency. Although different from Python, it provides significant advantages for specific tasks. Start with small programs to get comfortable with its syntax and features.\n\nLearning Rust can help you write safer, faster code. Happy coding!\n\n**Jayita Gulati** is a machine learning enthusiast and technical writer driven by her passion for building machine learning models. She holds a Master's degree in Computer Science from the University of Liverpool."
+  },
+  {
+   "id": "b55dc2f2",
+   "url": "https://rustify.rs/articles/rust-for-python-developers",
+   "title": "Rust for Python Developers: Complete Migration Guide 2026",
+   "text": "> **TL;DR**: Python developers can learn Rust in 3\u20135 months with focused study. The concepts are different but the programming thinking transfers. The career payoff: senior Rust engineers earn $185K\u2013$230K vs Python's $145K\u2013$180K; a $40K\u2013$50K annual gap at the same experience level. The main new concept is ownership; there's nothing like it in Python.\n>\n> - **What transfers**: functions, loops, pattern matching (similar to Python's `match`), iterators, error handling discipline\n> - **What's new**: ownership, static types, the borrow checker, manual memory model"
+  },
+  {
+   "id": "28a8bf27",
+   "url": "https://training.talkpython.fm/courses/up-and-running-with-rust",
+   "title": "Up and Running with Rust Course - training.talkpython.fm",
+   "text": "## A free bonus for students\nAs a thank you for taking the course, you get an exclusive discount code for Manning's *Rust in Action* by Tim McNamara, good for 50% off either the ebook or print edition. It is a great next step that pairs language syntax with a series of hands-on systems programming projects."
+  }
+ ],
+ "ways to stop an LLM from hallucinating": [
+  {
+   "id": "57e2d9e3",
+   "url": "https://www.turing.com/resources/minimize-llm-hallucinations-strategy",
+   "title": "Key Strategies to Minimize LLM Hallucinations: Expert Insights",
+   "text": "## Conclusion\nMinimizing hallucinations in LLMs is vital for enhancing their dependability and extending their utility across various sectors. The strategies discussed outline a multipronged approach to confronting this challenge effectively. Each strategy offers distinct advantages in enhancing model understanding, factual accuracy, and the continual relevance of information."
+  },
+  {
+   "id": "004ea79d",
+   "url": "https://www.simform.com/blog/llm-hallucinations/",
+   "title": "LLM Hallucinations: Causes and How to Reduce Them - Simform",
+   "text": "Despite these use cases, LLM hallucination remains a serious problem, and businesses are on the lookout for ways to reduce these fabrications.\n\n## Effective ways for organizations to reduce LLM hallucinations\nIncreasing the volume of training data for LLMs doesn\u2019t necessarily reduce hallucinations. Quality matters as much as quantity. Biased or incomplete data can lead to a higher incidence of hallucinations."
+  },
+  {
+   "id": "3a2ddb37",
+   "url": "https://www.analyticsvidhya.com/blog/2025/09/reducing-hallucinations-in-llms/",
+   "title": "7 Practical Techniques to Reduce LLM Hallucinations",
+   "text": "However, we can use the sycophantic nature of most LLMs to our advantage. We can prompt it to explicitly abstain from hallucinations. Here are some examples that work for me, and you can include them in your prompts:\n\nSounds basic enough? Would you believe if I say this technique is used by some of the biggest tech giants, too? Here\u2019s an example from Apple Intelligence:\n\nAnother example from the prompt of Grok 4:"
+  },
+  {
+   "id": "62c14100",
+   "url": "https://www.voiceflow.com/blog/prevent-llm-hallucinations",
+   "title": "How to Prevent LLM Hallucinations: 5 Proven Strategies",
+   "text": "## 5 Ways to Reduce LLM Hallucinations\n### 1. Retrieval-Augmented Generation (RAG)\nOne of the most effective ways to reduce LLM hallucinations is by integrating real-time knowledge retrieval into the response generation process. This approach, known as **retrieval-augmented generation (RAG)**, allows models to pull in relevant information from external databases before formulating an answer. Instead of relying solely on pre-trained knowledge, RAG dynamically incorporates verified sources, significantly improving accuracy."
+  },
+  {
+   "id": "82f8cc04",
+   "url": "https://www.simform.com/blog/llm-hallucinations/",
+   "title": "LLM Hallucinations: Causes and How to Reduce Them - Simform",
+   "text": "By combining these methods and considering token-level analysis, organizations can enhance their ability to detect and mitigate hallucinations in LLM-generated content. However, the best solutions can only be built upon understanding the underlying causes of LLM hallucinations. Let\u2019s explore them in the next section.\n\n## Common causes of hallucinations in large language models\nPut simply, the root cause of LLM hallucination lies in its data. Here are various ways in which data and other factors have an impact on an LLM\u2019s performance and lead to hallucinations:"
+  },
+  {
+   "id": "a38ffdbb",
+   "url": "https://www.analyticsvidhya.com/blog/2025/09/reducing-hallucinations-in-llms/",
+   "title": "7 Practical Techniques to Reduce LLM Hallucinations",
+   "text": "Luckily, the hallucinations that we are talking about are quite different from the ones we humans experience. While there are many definitions, we generally say an LLM is hallucinating when it\u2019s generating plausible (or believable) content with confidence when, in reality, it\u2019s incorrect, irrelevant, or fabricated.\n\n> *Hallucination = Plausible/Believable content + Generated with confidence + Actually is incorrect/irrelevant/fabricated*"
+  },
+  {
+   "id": "1272609f",
+   "url": "https://www.voiceflow.com/blog/prevent-llm-hallucinations",
+   "title": "How to Prevent LLM Hallucinations: 5 Proven Strategies",
+   "text": "The good news is that researchers and developers have identified several ways to reduce hallucinations and improve LLM accuracy. From enhancing model training with human feedback to integrating real-time knowledge sources, there are concrete strategies to make AI-generated responses more reliable.\n\nIn this post, we\u2019ll explore why LLMs hallucinate, what types of information cause the most errors, and five proven techniques to prevent AI from going off track."
+  },
+  {
+   "id": "77f6b154",
+   "url": "https://thenewstack.io/3-ways-to-stop-llm-hallucinations/",
+   "title": "3 Ways to Stop LLM Hallucinations - The New Stack",
+   "text": "Sep 15, 2023 \u00b7 Here, we\u2019ll look at three methods to stop LLMs from hallucinating: retrieval-augmented generation (RAG), reasoning and iterative querying. With RAG, a query comes into the knowledge base (which, in this case, is a vector database) as a semantic vector \u2014 a string of numbers."
+  },
+  {
+   "id": "f6e56809",
+   "url": "https://www.voiceflow.com/blog/prevent-llm-hallucinations",
+   "title": "How to Prevent LLM Hallucinations: 5 Proven Strategies",
+   "text": "### 2. Chain-of-Thought Prompting\nAnother powerful technique for reducing hallucinations is **chain-of-thought (CoT) prompting**, which encourages LLMs to break down their reasoning step by step before arriving at an answer. Instead of generating a response in one go, the model is prompted to explicitly outline its thought process, leading to more logical and accurate outputs."
+  }
+ ],
+ "how to run a local LLM on a laptop": [
+  {
+   "id": "abbe415f",
+   "url": "https://www.technologyreview.com/2025/07/17/1120391/how-to-run-an-llm-on-your-laptop/",
+   "title": "How to run an LLM on your laptop - MIT Technology Review",
+   "text": "\u201cRunning local models is actually a really good exercise for developing that broader intuition for what these things can do,\u201d Willison says.\n\n### **How to get started**\nLocal LLMs aren\u2019t just for proficient coders. If you\u2019re comfortable using your computer\u2019s command-line interface, which allows you to browse files and run apps using text prompts, Ollama is a great option. Once you\u2019ve installed the software, you can download and run any of the hundreds of models they offer with a single command."
+  },
+  {
+   "id": "a1fbfb64",
+   "url": "https://www.technologyreview.com/2025/07/17/1120391/how-to-run-an-llm-on-your-laptop/",
+   "title": "How to run an LLM on your laptop - MIT Technology Review",
+   "text": "The local LLM world used to have a high barrier to entry: In the early days, it was impossible to run anything useful without investing in pricey GPUs. But researchers have had so much success in shrinking down and speeding up models that anyone with a laptop, or even a smartphone, can now get in on the action. \u201cA couple of years ago, I\u2019d have said personal computers are not powerful enough to run the good models. You need a $50,000 server rack to run them,\u201d Willison says. \u201cAnd I kept on being proved wrong time and time again.\u201d"
+  },
+  {
+   "id": "c133093a",
+   "url": "https://www.geeksforgeeks.org/blogs/how-to-run-llms-model-locally/",
+   "title": "How to Run LLMs Model Locally - GeeksforGeeks",
+   "text": "## **Prerequisites to Install LLM Locally**\n**1. Operating System Required**:\n\n- macOS (Intel or Apple Silicon)\n- Linux (x86\\_64 or ARM64) | Ubuntu 24.04\n- Windows (via Windows Subsystem for Linux \\[WSL 2\\])\n\n**2. Hardware Required**:\n\n- Minimum 8GB but 16GB+ RAM (recommended for optimal performance).\n- 10GB+ free storage space.\n- A compatible GPU (optional but recommended for faster inference).\n\n**3. Softwares Required:**\n\n- Terminal access (Command Prompt/PowerShell for Windows via WSL).\n- **Basic Tools**: Python 3.10+,\u00a0pip and\u00a0git."
+  },
+  {
+   "id": "ef45046e",
+   "url": "https://www.geeksforgeeks.org/blogs/how-to-run-llms-model-locally/",
+   "title": "How to Run LLMs Model Locally - GeeksforGeeks",
+   "text": "Well, we assume that at this stage you were aware of AI and LLM and how it works but do you know that you can download and run the LLMs locally on your desktop? This lets you work offline and keep full control over your data. In this guide, you\u2019ll learn how to run open-source LLMs (such as models from DeepSeek and others) locally, step by step.\n\n> **Note:** Throughout the article we are using DeepSeek-R1 Model locally for interaction."
+  },
+  {
+   "id": "d793eebc",
+   "url": "https://www.technologyreview.com/2025/07/17/1120391/how-to-run-an-llm-on-your-laptop/",
+   "title": "How to run an LLM on your laptop - MIT Technology Review",
+   "text": "But you don\u2019t need to be planning for the end of the world to want to run an LLM on your own device. Willison, who writes a popular blog about local LLMs and software development, has plenty of compatriots: r/LocalLLaMA, a subreddit devoted to running LLMs on your own hardware, has half a million members.\n\nFor people who are concerned about privacy, want to break free from the control of the big LLM companies, or just enjoy tinkering, local models offer a compelling alternative to ChatGPT and its web-based peers."
+  },
+  {
+   "id": "fa946e7e",
+   "url": "https://www.wired.com/story/how-to-run-your-own-local-llm/",
+   "title": "How to Run a Chatbot on Your Own Computer - WIRED",
+   "text": "## An Example Local LLM Setup\nA whole host of setups are possible when it comes to local LLMs, but we'll take you step by step through the process of setting up LM Studio Bionic on Windows, to give you an idea of how it works. Once you've downloaded the installation file from the website and have LM Studio Bionic up and running, click **Create Project** to get started, and give your first project a name."
+  },
+  {
+   "id": "afdc1663",
+   "url": "https://www.wired.com/story/how-to-run-your-own-local-llm/",
+   "title": "How to Run a Chatbot on Your Own Computer - WIRED",
+   "text": "So while there's no \u201cminimum spec\u201d for running a local LLM, as much RAM as possible and a discrete graphics card will certainly help. You then need a piece of software to run the model (to act as the outer interface), plus the model itself. There are plenty of choices for both, so you can pick and choose as required."
+  },
+  {
+   "id": "1c766f94",
+   "url": "https://dupple.com/learn/how-to-run-an-llm-locally",
+   "title": "How to Run an LLM Locally in 2026: Setup and Real Cost",
+   "text": "Nov 7, 2026 \u00b7 How to run an LLM on your own computer in 2026 with Ollama or LM Studio, both free: setup steps, how much memory each model needs and what the hardware costs."
+  },
+  {
+   "id": "6f34c3b3",
+   "url": "https://www.datacamp.com/tutorial/run-llms-locally-tutorial",
+   "title": "Run LLMs Locally: 6 Simple Methods - DataCamp",
+   "text": "Jan 12, 2026 \u00b7 We\u2019ll show seven ways to run LLMs locally with GPU acceleration on Windows 11, but the methods we cover also work on macOS and Linux. If you want to learn about LLMs from scratch, a good place to start is this course on Large Learning Models (LLMs)."
+  }
+ ],
+ "how to speed up slow SQL queries": [
+  {
+   "id": "4c236a3c",
+   "url": "https://www.sql-easy.com/learn/how-to-improve-sql-query-performance/",
+   "title": "How to Improve SQL Query Performance: Expert Tips and ...",
+   "text": "By Matthew Rathbone\u00a0\u2022\u00a0**Updated:** 06/28/23\u00a0\u2022\u00a020 min read\n\nWhen working with databases, **SQL query performance** plays a crucial role in maintaining efficiency and minimizing resource usage. Slow or poorly optimized queries can lead to decreased application performance, longer load times, and ultimately a poor user experience. This article will delve into various methods you can employ to improve SQL query performance."
+  },
+  {
+   "id": "d780b5a5",
+   "url": "https://www.sql-easy.com/learn/how-to-improve-sql-query-performance/",
+   "title": "How to Improve SQL Query Performance: Expert Tips and ...",
+   "text": "## Conclusion: Enhancing SQL Query Performance\nOptimizing SQL query performance can significantly improve the efficiency of an application or system. By making use of various techniques and best practices, one can enhance the speed and accuracy of SQL database operations. Below is a summary of key points discussed throughout the article that contribute to better SQL query performance:"
+  },
+  {
+   "id": "a177f4b5",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+   "title": "Troubleshoot Slow-Running Queries in SQL Server - SQL Server",
+   "text": "## Summary\nThis article describes how to troubleshoot slow-running queries in SQL Server, one of the most common performance issues that database applications experience. It provides a methodology that determines whether a query is slow because it's *waiting* on a bottleneck, or because it's *running* (executing) on the CPU for a long time. After you identify which category a query falls into, you can apply the matching resolution, such as reducing waits, tuning indexes, updating statistics, examining the query plan, or resolving parameter-sensitive plans."
+  },
+  {
+   "id": "03f8cacc",
+   "url": "https://www.sql-easy.com/learn/how-to-improve-sql-query-performance/",
+   "title": "How to Improve SQL Query Performance: Expert Tips and ...",
+   "text": "**Indexing** is the process of creating ordered data structures to facilitate faster data retrieval. Properly designed indexes can significantly speed up querying. However, excessive indexing can lead to decreased performance, as they require more storage space and can slow down data modifications. Therefore, it\u2019s essential to strike a balance between optimizing queries and managing index overhead.\n\nHere are some good practices to follow when implementing indexes:"
+  },
+  {
+   "id": "b5c13951",
+   "url": "https://www.geeksforgeeks.org/sql/sql-performance-tuning/",
+   "title": "SQL Performance Tuning - GeeksforGeeks",
+   "text": "## SQL Query Optimization Techniques\nPoor or inefficient queries can slow down the database and affect other users, so it is important to optimize queries for better performance.\n\n### 1. SELECT fields instead of using SELECT \\*\nUsing SELECT \\* retrieves all columns, which can slow down queries.It is better to select only the required columns to improve performance.\n\n**Example:**\n\n**Inefficient:**\n\n`SELECT * FROM geeks_table;`\n**Efficient:**\n\n```\nSELECT first_name, last_name, \naddress, city, state, zip FROM geeks_table;\n```\n### 2. Avoid SELECT DISTINCT"
+  },
+  {
+   "id": "c3a7a420",
+   "url": "https://www.geeksforgeeks.org/sql/sql-performance-tuning/",
+   "title": "SQL Performance Tuning - GeeksforGeeks",
+   "text": "SQL performance tuning is the process of optimizing queries to make database operations faster and more efficient. It helps reduce response time, lower server load, and improve overall database performance.These are the key elements that influence how fast or slow a SQL query executes.\n\n- **Table Size:** Large tables take more time to scan and process.\n- **Joins:** Complex joins increase query execution time.\n- **Aggregations:** Functions like `SUM`, `COUNT`, and `AVG` require more processing.\n- **Concurrency:** Many users running queries at the same time slow down the database."
+  },
+  {
+   "id": "3d42e8b1",
+   "url": "https://www.geeksforgeeks.org/sql/sql-performance-tuning/",
+   "title": "SQL Performance Tuning - GeeksforGeeks",
+   "text": "## Ways to Find Slow SQL Queries in SQL Server\nThese are methods used to identify and analyze queries that take a long time to execute.\n\n### 1. Creating an Execution Plan\nSQL Server Management Studio allows users to view the execution plan, which details how SQL Server processes a query. This plan helps identify inefficiencies like missing indexes or unnecessary table scans. To create an execution plan:"
+  },
+  {
+   "id": "d3a35e2e",
+   "url": "https://www.mssqltips.com/sqlservertip/11722/sql-query-tuning-options/",
+   "title": "SQL Query Performance Tuning Techniques Explained",
+   "text": "Aug 26, 2026 \u00b7 Enhance your database efficiency with SQL query performance tuning. Learn query tuning and indexing techniques to speed up queries."
+  },
+  {
+   "id": "d12b1dcc",
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+   "title": "Troubleshoot Slow-Running Queries in SQL Server - SQL Server",
+   "text": "## How to identify slow-running queries in SQL Server\nTo establish that you have query performance issues on your SQL Server instance, start by examining queries by their execution time (elapsed time). Check whether the time exceeds a threshold (in milliseconds) that you set based on an established performance baseline. For example, in a stress testing environment, you might establish a threshold of no longer than 300 ms for your workload, and then use that threshold."
+  },
+  {
+   "id": "3f53d10a",
+   "url": "https://www.sql-easy.com/learn/how-to-improve-sql-query-performance/",
+   "title": "How to Improve SQL Query Performance: Expert Tips and ...",
+   "text": "Apart from these techniques, it\u2019s also important to keep your database statistics current. Up-to-date statistics enable the Query Optimizer to make better decisions when executing queries, leading to improved performance. In the following sections, we\u2019ll further explore these strategies and provide guidance on how to implement them effectively, ultimately enhancing SQL query performance."
+  }
+ ],
+ "sqlite PRAGMA journal_mode WAL": [
+  {
+   "id": "a87fa8c2",
+   "url": "https://stackoverflow.com/questions/15870104/how-to-open-sqlite-connection-in-wal-mode",
+   "title": "How to open SQLite connection in WAL mode - Stack Overflow",
+   "text": "Apr 8, 2013 \u00b7 \"Unlike the other journaling modes, PRAGMA journal_mode=WAL is persistent. If a process sets WAL mode, then closes and reopens the database, the database will come back in WAL mode.\""
+  },
+  {
+   "id": "d428af57",
+   "url": "https://sqldocs.org/sqlite-write-ahead-logging/",
+   "title": "SQLite WAL Mode: How Write-Ahead Logging Works and When to ...",
+   "text": "### Step 1: Switch the journal mode\nThe PRAGMA returns the new mode:\n\n```bash\nsqlite> PRAGMA journal_mode = WAL;\nwal\n```\n### Step 2: Check that it stuck\n\n\u201cUnlike the other journaling modes, PRAGMA journal\\_mode=WAL is persistent\u201d (Write-Ahead Logging, section 3.3). A new connection, here a new shell process, still sees WAL:\n\n```bash\nsqlite> PRAGMA journal_mode;\nwal\n```\nOther modes don\u2019t persist. A new connection goes back to `delete`:\n\n```bash\nsqlite> PRAGMA journal_mode = TRUNCATE;\ntruncate\nsqlite> PRAGMA journal_mode;\ndelete\n```\n### Step 3: Check the checkpoint threshold"
+  },
+  {
+   "id": "c3f7c59a",
+   "url": "https://sqlite.org/wal.html",
+   "title": "Write-Ahead Logging - SQLite",
+   "text": "The persistence of WAL mode means that applications can be converted\nto using SQLite in WAL mode without making any changes to the application\nitself.  One has merely to run \"`PRAGMA journal_mode=WAL;`\" on the\ndatabase file(s) using the command-line shell or other utility, then\nrestart the application.\n\nThe WAL journal mode will be set on all connections to the same database file if it is set on any one connection."
+  },
+  {
+   "id": "a1f692c8",
+   "url": "https://sqldocs.org/sqlite-write-ahead-logging/",
+   "title": "SQLite WAL Mode: How Write-Ahead Logging Works and When to ...",
+   "text": "| Statement | What it does | \n|---|---|\n| `PRAGMA journal_mode;` | Shows the current mode | \n| `PRAGMA journal_mode = WAL;` | Turns WAL on and returns the new mode | \n| `PRAGMA journal_mode = DELETE;` | Turns WAL off again | \n| `PRAGMA wal_autocheckpoint;` | Shows the page count that triggers an automatic checkpoint | \n| `PRAGMA wal_checkpoint(TRUNCATE);` | Runs a checkpoint now and empties the `-wal` file |\n\n## How to turn on WAL mode\nTo show you how this works, I will use a fresh database file, `t.db`, and run each statement from a new sqlite3 shell process."
+  },
+  {
+   "id": "4f5021b2",
+   "url": "https://sqldocs.org/sqlite-write-ahead-logging/",
+   "title": "SQLite WAL Mode: How Write-Ahead Logging Works and When to ...",
+   "text": "The benefit, in the docs\u2019 words: \u201cWAL provides more concurrency as readers do not block writers and a writer does not block readers\u201d (advantages). A new database starts in the rollback-journal mode, which SQLite reports as `delete`:\n\n```bash\nsqlite> PRAGMA journal_mode;\ndelete\n```\n## SQLite WAL mode syntax\n\nWAL is controlled by a few PRAGMAs:"
+  },
+  {
+   "id": "44c75e88",
+   "url": "https://sqlite.org/wal.html",
+   "title": "Write-Ahead Logging - SQLite",
+   "text": "Even though it is possible to open a read-only WAL-mode database, it is good practice to convert the database to PRAGMA journal\\_mode=DELETE prior to burning an SQLite database image onto read-only media."
+  },
+  {
+   "id": "062f99fc",
+   "url": "https://sqldocs.org/sqlite-write-ahead-logging/",
+   "title": "SQLite WAL Mode: How Write-Ahead Logging Works and When to ...",
+   "text": "## Conclusion\nTurn on WAL with `PRAGMA journal_mode = WAL;` once per database file. You get readers and a writer working at the same time, and the setting stays on. Keep the `-wal` file with the database at all times, and keep WAL databases off network filesystems.\n\n## Further reading\n- SQLite \u201cdatabase is locked\u201d\n- SQLite PRAGMA\n- SQLite VACUUM and VACUUM INTO\n- Python SQLite3 tutorial\n- All SQLite guides by topic\n- SQLite docs: Write-Ahead Logging\n\n*Tested with SQLite 3.51.0, Python 3.13.14 (SQLite 3.53.4) and Python 3.9.6 on macOS, 7 October 2026.*"
+  },
+  {
+   "id": "22c6d50e",
+   "url": "https://sqldocs.org/sqlite-write-ahead-logging/",
+   "title": "SQLite WAL Mode: How Write-Ahead Logging Works and When to ...",
+   "text": "```bash\nsqlite> PRAGMA journal_mode = DELETE;\ndelete\nsqlite> PRAGMA journal_mode;\ndelete\n```\n## Edge cases\n\nWAL\u2019s extra files and its single writer have limits:\n\n### After a crash, the -wal file holds your data\nI wrote 3 rows in WAL mode and exited without closing or checkpointing, like a crash. The rows existed only in `crash.db-wal`. Opening the database again found all 3. A copy of `crash.db` on its own didn\u2019t even have the table:"
+  }
+ ],
+ "fastapi websocket disconnect cancel background task": [
+  {
+   "id": "5bf3ff94",
+   "url": "https://gist.github.com/benoit-cty/01a4dd1e81c6ded86395c760490f3b73",
+   "title": "Demonstrates how to cancel a task when the client disconnects ...",
+   "text": "|  | 4. When the client disconnects, the task group is cancelled and the task that was waiting for the event will be cancelled too | \n|  | 5. The CancelledError will be caught in the outer task group, which will then cancel the inner task group | \n|  | 6. The inner task group will cancel all its tasks | \n|  | \"\"\" | \n|  | async def cancel\\_on\\_disconnect(): | \n|  | await wait\\_for\\_disconnect(request) | \n|  | print(\"create\\_request\\_task\\_group - Client disconnected, raising CancelledError\") | \n|  | raise asyncio.CancelledError() | \n|  | async with create\\_task\\_group() as outer\\_tg: | "
+  },
+  {
+   "id": "5db92c1b",
+   "url": "https://gist.github.com/benoit-cty/01a4dd1e81c6ded86395c760490f3b73",
+   "title": "Demonstrates how to cancel a task when the client disconnects ...",
+   "text": "|  | \"\"\" | \n|  | Demonstrates how to cancel a task when the client disconnects in FastAPI. | \n|  | This reduce cpu consumption and memory usage for long tasks if clients stop waiting for answers. | \n|  | Code from Scott Driggers posted at https://gist.github.com/msdrigg/02c7716d6e2a0cb4e5ef08d14f180119 | \n|  | Initial discussion at here https://github.com/tiangolo/fastapi/discussions/8805 | \n|  | Note: using these methods will likely discard request body (because they call receive and discard the result) | \n|  | So it is not suitable for websocket or streaming requests. | "
+  },
+  {
+   "id": "8847be62",
+   "url": "https://gist.github.com/benoit-cty/01a4dd1e81c6ded86395c760490f3b73",
+   "title": "Demonstrates how to cancel a task when the client disconnects ...",
+   "text": "- Save benoit-cty/01a4dd1e81c6ded86395c760490f3b73 to your computer and use it in GitHub Desktop.\n\nDemonstrates how to cancel a task when the client disconnects in FastAPI."
+  },
+  {
+   "id": "edda3d67",
+   "url": "https://github.com/fastapi/fastapi/discussions/8123",
+   "title": "Background Task with websocket \u00b7 fastapi fastapi \u00b7 Discussion ...",
+   "text": "**Description**\n\nIs it possible to use BackgroundTasks with websockets?\n\nI tried with a simple case:\n\n```\ndef test():\n   print('test')\n@router.post(\"/test\")\nasync def send_notification(background_tasks: BackgroundTasks):\n   background_tasks.add_task(test)\n   return {\"message\": \"Notification sent in the background\"}\n@router.websocket(\"/ws\")\nasync def listen(websocket: WebSocket, background_tasks: BackgroundTasks):\n   await websocket.accept()\n   background_tasks.add_task(test)\n```\nThe `send_notification` http endpoint example works, but the `listen` websocket endpoint doesn't.\n\nThanks!"
+  },
+  {
+   "id": "86867010",
+   "url": "https://gist.github.com/benoit-cty/01a4dd1e81c6ded86395c760490f3b73",
+   "title": "Demonstrates how to cancel a task when the client disconnects ...",
+   "text": "|  | outer\\_tg.start\\_soon(cancel\\_on\\_disconnect) | \n|  | async with create\\_task\\_group() as tg: | \n|  | yield tg | \n|  | outer\\_tg.cancel\\_scope.cancel() | \n|  | @app.get(\"/cancel\\_tg\") | \n|  | async def cancel\\_tg(request: Request, task\\_param: str = \"default\\_for\\_cancel\\_tg\"): | \n|  | \"\"\" | \n|  | Simplest way to define a task that could be canceled. | \n|  | \"\"\" | \n|  | # Generate a unique id for the task | \n|  | task\\_id = str(uuid.uuid4()) | \n|  | async with create\\_request\\_task\\_group(request) as tg: | \n|  | tg.start\\_soon(huge\\_work, task\\_id, task\\_param) | "
+  },
+  {
+   "id": "c9b05742",
+   "url": "https://github.com/fastapi/fastapi/discussions/8123",
+   "title": "Background Task with websocket \u00b7 fastapi fastapi \u00b7 Discussion ...",
+   "text": "## Replies: 7 comments 1 reply\nBackground tasks internally depend on a `Request`, and they are executed after returning the request to the client. In the case of a WebSocket, as the WebSocket is not really \"finished\" but is an ongoing connection, it wouldn't be a background task.\n\nNevertheless, you can make sure an async function is executed with `asyncio.ensure_future`: https://docs.python.org/3/library/asyncio-future.html#asyncio.ensure\\_future\n\n> @lokaimoma\n>\n> what's connection\\_manager in your case? Is it an external library?"
+  },
+  {
+   "id": "8f106ebc",
+   "url": "https://gist.github.com/benoit-cty/01a4dd1e81c6ded86395c760490f3b73",
+   "title": "Demonstrates how to cancel a task when the client disconnects ...",
+   "text": "|  | disconnect\\_task.cancel() | \n|  | # Define the Event | \n|  | CancellationEvent = Annotated\\[asyncio.Event, Depends(cancellation)\\] | \n|  | @app.get(\"/cancel\\_event\") | \n|  | async def cancel\\_event( | \n|  | event: CancellationEvent, task\\_param: str = \"default\\_for\\_cancel\\_tg\\_dependency\" | \n|  | ): | \n|  | task\\_id = str(uuid.uuid4()) | \n|  | \"\"\" | \n|  | This route will be cancelled if the client disconnects before it exits | \n|  | It use a cancellation event to cancel the task. | \n|  | \"\"\" | \n|  | async with create\\_task\\_group() as tg: | "
+  }
+ ],
+ "kubernetes liveness probe vs readiness probe": [
+  {
+   "id": "15d56f7b",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "**Readiness probe** on the other hand lets us check whether our application pods are ready to take any new request. It could happen if our Kubernetes pod is alive but due to some network error or congestion, it is not able to process any new requests, So, the readiness probe helps us know this. It is defined under **spec.containers.readinessprobe** in yaml configuration file. It will helps while using kubernetes deployments.\n\nBoth probes are defined in the pod's YAML configuration, providing automatic and continuous health monitoring to maintain robust and reliable Kubernetes deployments."
+  },
+  {
+   "id": "1bc29c4b",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "## How to Disable the Readiness Probe in Kubernetes?\nWe can disable the readiness probes in kubernetes by removing or commenting out the readines probe section from the pod's yaml configuration. The following are the steps to disable the readiness probes in Kubernetes:\n\n- **Step 1:** Edit Pod Configuration - open the Yaml configuration file of the Pod.\n- **Step 2:** Remove Readiness Probe - It delete or comment out the readinessProbe section.\n- **Step 3:** Appy Changes to Pod resource with the following command:"
+  },
+  {
+   "id": "4afdf1ff",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "`kubectl apply -f pod-config.yaml`\n- By removing the readiness probe, Kubernetes will no longer perform the health cheks to determine the pod readiness, potentially impacting the traffic management and overall application reliability.\n\n## Advantages of Using Liveness and Readiness Probes\nAs mentioned earlier liveness and readiness probes are used to check the health of the resources in Kubernetes, but this also has many added advantages. Some of them include:"
+  },
+  {
+   "id": "53d41f0b",
+   "url": "https://seagit.com/blogs/liveness-vs-readiness-probe",
+   "title": "Liveness vs Readiness Probe: What Each Does in Kubernetes",
+   "text": "Key takeaways\n\n- Liveness failure restarts the container. Readiness failure removes the pod IP from matching Service endpoints and leaves the container running.\n- If you configure a startup probe, Kubernetes runs neither liveness nor readiness until the startup probe succeeds.\n- Do not point liveness at a dependency such as a database. A slow database then restarts every healthy app pod.\n- Set liveness conservatively and readiness more aggressively. Liveness is the last resort, readiness is the everyday control."
+  },
+  {
+   "id": "7f91c757",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "### 1. Liveness Probe\nLiveness probes in kubernetes facilitates the application within a pod running as expected. If a liveness probe fails then it will that pod and then it will restarted the pod according to the restart policy. It faciliates automatic recovery from the broken state and ehance the overall system reliability."
+  },
+  {
+   "id": "8e1de345",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "## Troubleshooting of Kubernetes Liveness and Readines Probes\nThe following are the troubleshooting cases of Kubernetes Liveness and Readiness Probes:\n\n### Protect Slow Starting Containers with Startup Probes\n- **Define Startup Probes**: It specifies a seperate startup probe in the Pod's YAML configuration allowing more time for slow starting of containers to initialize.\n- **Adjust Probe Parameters:** Try on increasing the initialDelaySeconds and periodSeconds parameters of the startup probe to providesufficient time for container initialization."
+  },
+  {
+   "id": "14d755ec",
+   "url": "https://v1-34.docs.kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+   "title": "Liveness, Readiness, and Startup Probes | Kubernetes",
+   "text": "### You are viewing documentation for Kubernetes version: v1.34\nKubernetes v1.34 documentation is no longer actively maintained. The version you are currently viewing is a static snapshot. For up-to-date information, see the latest version.\n\n# Liveness, Readiness, and Startup Probes\nKubernetes has various types of probes:\n\n## Liveness probe\nLiveness probes determine when to restart a container. For example, liveness probes could catch a deadlock when an application is running but unable to make progress.\n\nIf a container fails its liveness probe repeatedly, the kubelet restarts the container."
+  },
+  {
+   "id": "3cdf1a5d",
+   "url": "https://www.geeksforgeeks.org/devops/how-to-use-kubernetes-liveness-and-readiness-probes/",
+   "title": "How To Use Kubernetes Liveness and Readiness Probes?",
+   "text": "These Kubernetes Liveness an Readiness are essential for monitoring the health of the pods. While the Liveness probes will determine the if a pod is running, restarting it if necessary and Readines probes will check if a pod is ready to serve the traffic. These can be specified directly in the Yaml configuration files. It ensures the automated recovery and smooth traffic management.\n\n## Three Types of Kubernetes Probes\nThe following are the types of the kubernetes probes and those discussed here inshort and effectively:"
+  }
+ ],
+ "difference between embeddings and keyword search for retrieval": [
+  {
+   "id": "305589fa",
+   "url": "https://vibeengines.com/handbook/embeddings-vs-keyword-search",
+   "title": "Embeddings vs Keyword Search, Explained | Vibe Engines",
+   "text": "If you're only going to build one retrieval path today, build keyword search first \u2014 it's cheaper, more explainable, and a known quantity. Add an embedding index once you've observed queries that share no vocabulary with your documents.\n\n## Why exact terms are embeddings\u2019 real blind spot"
+  },
+  {
+   "id": "a6d4fc9f",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-image-retrieval",
+   "title": "Multimodal embeddings concepts - Image Analysis 4.0 - Foundry ...",
+   "text": "## Differences between vector search and keyword search\nKeyword search is the most basic and traditional method of information retrieval. In that approach, the search engine looks for the exact match of the keywords or phrases entered by the user in the search query and compares it with the labels and tags provided for the images. The search engine then returns images that contain those exact keywords as content tags and image labels. Keyword search relies heavily on the user's ability to use relevant and specific search terms."
+  },
+  {
+   "id": "f7c74e97",
+   "url": "https://vibeengines.com/handbook/embeddings-vs-keyword-search",
+   "title": "Embeddings vs Keyword Search, Explained | Vibe Engines",
+   "text": "## The one distinction that decides everything\n**Keyword search** (classically BM25) matches on lexical term overlap, weighted by term frequency and document length \u2014 it finds documents that literally contain your words. **Embedding search** converts both query and documents into vectors and matches on geometric closeness \u2014 it finds documents about the same *meaning*, even if they share zero words with the query."
+  },
+  {
+   "id": "54832e86",
+   "url": "https://databyanjali.com/blog/embeddings-semantic-search-vs-keyword-search",
+   "title": "Embeddings and Semantic Search vs. Keyword Search: How AI ...",
+   "text": "To understand how this works, let\u2019s explore embeddings, keyword search, semantic search, and how they fit into Retrieval-Augmented Generation (RAG).\n\n## 1. What are embeddings?\nEmbeddings are numerical representations of text, images, or other data. They allow systems to compare patterns and relationships mathematically.\n\nFor text, an embedding model converts a word, sentence, or document into a list of numbers called a **vector**.\n\nConsider these two sentences:\n\n- \u201cHow can I carry over my vacation days?\u201d\n- \u201cWhat is the annual leave carry-forward policy?\u201d"
+  },
+  {
+   "id": "6064f31f",
+   "url": "https://databyanjali.com/blog/embeddings-semantic-search-vs-keyword-search",
+   "title": "Embeddings and Semantic Search vs. Keyword Search: How AI ...",
+   "text": "## 9. Key takeaways\n- **Embeddings** convert content into numerical vectors that help systems compare meaning-related patterns.\n- **Keyword search** finds and ranks content based largely on matching terms.\n- **Semantic search** uses representations of meaning to find relevant information despite differences in wording.\n- **Hybrid search** combines keyword and semantic retrieval.\n- **RAG** uses retrieved information to help an LLM generate context-aware answers.\n\nUnderstanding these concepts is an important step toward building practical AI applications."
+  },
+  {
+   "id": "6fc1e0b1",
+   "url": "https://databyanjali.com/blog/embeddings-semantic-search-vs-keyword-search",
+   "title": "Embeddings and Semantic Search vs. Keyword Search: How AI ...",
+   "text": "Document embeddings are generally created during indexing, while the query embedding is created when a user searches. When source documents change, the index may need to be updated.\n\nRAG helps connect an LLM with relevant external knowledge, but it does not automatically guarantee accurate answers. Retrieval quality, evidence checks, and evaluation still matter.\n\n## 7. Mini project: comparing keyword search and semantic search using Python\nLet\u2019s build a small HR policy search system to see the difference in practice."
+  },
+  {
+   "id": "37408f37",
+   "url": "https://www.thoughtspot.com/glossary/vector-search-vs-keyword-search",
+   "title": "Vector Search vs Keyword Search: Key Differences Explained",
+   "text": "Vector search and keyword search represent two fundamentally different approaches to information retrieval. Keyword search relies on exact or partial text matching, finding documents that contain specific words or phrases entered by the user. Vector search, in contrast, converts both queries and documents into numerical representations called embeddings, then finds results based on semantic similarity rather than literal word matches. This means vector search can understand context, meaning, and relationships between concepts, even when different terminology is used. While keyword search excel"
+  },
+  {
+   "id": "8a27dbd1",
+   "url": "https://fastcrw.com/blog/vector-embeddings-vs-keyword-search",
+   "title": "Vector Embeddings vs Keyword Search Explained | fastCRW",
+   "text": "*By the fastCRW team \u00b7 Benchmark figures verified 2026-05-18 \u00b7 Search bench is a single point-in-time run \u00b7 Verify independently before quoting.*\n\n## Vector embeddings vs keyword search: the core difference"
+  },
+  {
+   "id": "b11696d0",
+   "url": "https://fastcrw.com/blog/vector-embeddings-vs-keyword-search",
+   "title": "Vector Embeddings vs Keyword Search Explained | fastCRW",
+   "text": "### Cost and latency advantages\nKeyword search needs no GPU, no embedding-model inference at query time, and no vector store to maintain. The inverted index is small relative to a vector index, updates incrementally, and returns results in single-digit milliseconds. For a corpus that is mostly searched by exact terms \u2014 logs, code, structured catalogs \u2014 adding an embedding pipeline buys complexity and recurring inference cost for marginal gain. Reach for embeddings when paraphrase recall is the actual bottleneck, not by default."
+  },
+  {
+   "id": "8993bd88",
+   "url": "https://www.thoughtspot.com/glossary/vector-search-vs-keyword-search",
+   "title": "Vector Search vs Keyword Search: Key Differences Explained",
+   "text": "a to discover unexpected insights.\n\nSearch-Based Analytics\n\nConversational Analytics\n\nSelf-Service Analytics\n\nBusiness Intelligence\n\nData Democratization\n\nSemantic Layer\n\nAI-Powered Analytics\n\nUnderstanding the differences between vector search and keyword search helps organizations choose the right approach for their specific analytics and information retrieval needs."
+  }
+ ]
+}

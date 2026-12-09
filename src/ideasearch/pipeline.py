@@ -1,0 +1,318 @@
+"""search -> pick pages -> fetch -> clean -> chunk -> rank -> pack to budget."""
+
+from __future__ import annotations
+
+import asyncio
+import inspect
+import re
+from collections.abc import Awaitable, Callable
+
+from .budget import estimate_tokens, pack
+from .chunk import chunk_text
+from .compress import select_units, split_units
+from .dates import recency_factor, resolve_published
+from .embed import FastEmbedder
+from .extract import extract_page
+from .fetch import Fetcher
+from .models import Passage, SearchHit, SearchResponse
+from .providers import DDGSProvider, FallbackProvider, SearXNGProvider
+from .providers.base import SearchProvider, aclose_providers
+from .rank import Embedder, EmbeddingRanker, LexicalRanker, Ranker
+
+FetchMany = Callable[[list[str]], Awaitable[dict[str, str | None]]]
+
+DEFAULT_SEARXNG_URL = "http://localhost:8080"
+
+
+_TEMPORAL_KEYWORDS = frozenset(
+    [
+        "latest",
+        "recent",
+        "newest",
+        "current",
+        "release",
+        "releases",
+        "changelog",
+        "roadmap",
+        "update",
+        "updates",
+        "version",
+    ]
+)
+
+
+def _detect_temporal_intent(query: str) -> bool:
+    q_lower = query.lower()
+    words = set(re.findall(r"\b\w+\b", q_lower))
+    if words & _TEMPORAL_KEYWORDS or "what's new" in q_lower or "whats new" in q_lower:
+        return True
+    return bool(re.search(r"\b202[0-9]\b", q_lower))
+
+
+def _supports_freshness(provider: SearchProvider) -> bool:
+    try:
+        sig = inspect.signature(provider.search)
+        return "freshness" in sig.parameters or any(
+            p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+        )
+    except (TypeError, ValueError):  # no introspectable signature
+        return False
+
+
+def _blend_with_engine_order(snippet_order: list[int], k: int = 10) -> list[int]:
+    """Reciprocal-rank fusion of our snippet ranking with the search engine's own order.
+
+    `snippet_order` lists hit indexes best first; a hit's index is its engine position.
+    Snippets are only ~150 characters, so on their own they pick the wrong pages to fetch.
+    """
+    snippet_rank = {hit: rank for rank, hit in enumerate(snippet_order)}
+    return sorted(
+        snippet_order, key=lambda hit: -(1 / (k + hit) + 1 / (k + snippet_rank[hit]))
+    )
+
+
+class WebSearch:
+    def __init__(
+        self,
+        provider: SearchProvider,
+        ranker: Ranker | None = None,
+        *,
+        fetcher: Fetcher | None = None,
+        fetch_many: FetchMany | None = None,  # injectable for tests / custom fetching
+        max_hits: int = 8,
+        fetch_top: int = 3,
+        max_tokens: int = 800,
+        passages_per_url: int = 2,
+        chunk_chars: int = 600,
+        min_score: float | None = None,
+        min_relative: float | None = 0.4,
+        trim_relative: float | None = None,
+        trim_context: int = 0,
+        trim_top_k: int | None = None,
+        auto_freshness: bool = False,
+        recency_penalty: float = 0.0,
+    ):
+        self.provider = provider
+        self.ranker = ranker or LexicalRanker()
+        self._fetcher = fetcher
+        self._fetch_many = fetch_many
+        self.max_hits, self.fetch_top = max_hits, fetch_top
+        self.max_tokens, self.passages_per_url = max_tokens, passages_per_url
+        self.chunk_chars, self.min_score = chunk_chars, min_score
+        # Fraction of the best score a passage must reach. The default 0.4 is tuned for
+        # BM25; cosine scores (EmbeddingRanker) are bunched together, so it needs ~0.85+ there.
+        self.min_relative = min_relative
+        # Keep only the sentences of a chunk scoring at least this fraction of the chunk's own
+        # score range (None = keep whole chunks). `trim_context` keeps neighbours of kept sentences.
+        self.trim_relative, self.trim_context = trim_relative, trim_context
+        self.trim_top_k = trim_top_k
+        self.auto_freshness = auto_freshness
+        # On time-sensitive queries, scores of dated pages fall linearly from 1x at one year
+        # old to (1 - recency_penalty)x at five years. 0 disables it; undated pages are kept.
+        self.recency_penalty = recency_penalty
+
+    async def _trim(self, query: str, candidates: list[Passage]) -> None:
+        """Cut each chunk down to its query-relevant sentences, so the budget buys more distinct answers."""
+        units = [split_units(c.text) for c in candidates]
+        scores = await self._rank(query, [u for chunk in units for u in chunk])
+        start = 0
+        for c, chunk in zip(candidates, units):
+            end = start + len(chunk)
+            c.text = select_units(
+                chunk, scores[start:end], self.trim_relative, self.trim_context
+            )
+            c.tokens = estimate_tokens(c.text)
+            start = end
+
+    async def _fetch(self, urls: list[str]) -> dict[str, str | None]:
+        if self._fetch_many:
+            return await self._fetch_many(urls)
+        if self._fetcher is None:
+            self._fetcher = Fetcher()
+        return await self._fetcher.fetch_many(urls)
+
+    async def _rank(self, query: str, texts: list[str]) -> list[float]:
+        # embedders are usually sync/CPU-bound: keep the event loop free
+        return await asyncio.to_thread(self.ranker.rank, query, texts)
+
+    async def aclose(self) -> None:
+        """Releases the page fetcher and any HTTP client the provider created itself."""
+        if self._fetcher:
+            await self._fetcher.aclose()
+        await aclose_providers(self.provider)
+
+    async def __aenter__(self) -> WebSearch:  # noqa: PYI034  # typing.Self needs Python 3.11
+        return self
+
+    async def __aexit__(self, *exc_info: object) -> None:
+        await self.aclose()
+
+    async def search(
+        self, query: str, *, max_tokens: int | None = None, freshness: str | None = None
+    ) -> SearchResponse:
+        """`freshness` ("day", "week", "month", "year") limits results to that recent window."""
+        budget = self.max_tokens if max_tokens is None else max_tokens
+        temporal = _detect_temporal_intent(query)
+        if freshness is None and self.auto_freshness and temporal:
+            freshness = "year"
+        provider_kw = {}
+        if freshness and _supports_freshness(self.provider):
+            provider_kw["freshness"] = freshness
+        hits = await self.provider.search(query, self.max_hits, **provider_kw)
+        if not hits:
+            return SearchResponse(query=query)
+
+        candidates: list[Passage] = []
+        fetched = 0
+
+        if self.provider.returns_passages:
+            to_fetch: list[SearchHit] = []
+            snippet_hits = hits
+        else:
+            snippet_scores = await self._rank(
+                query, [f"{h.title}\n{h.snippet}" for h in hits]
+            )
+            order = sorted(
+                range(len(hits)), key=lambda i: snippet_scores[i], reverse=True
+            )
+            order = _blend_with_engine_order(order)
+            # Try twice as many pages as needed: many sites refuse bots (403), and a spare
+            # page is cheap because the fetches run in parallel.
+            to_fetch = [hits[i] for i in order[: self.fetch_top * 2]]
+            snippet_hits = []  # filled below with the hits whose page could not be read
+
+        pages: dict[str, str | None] = {}
+        if to_fetch:
+            pages = await self._fetch([h.url for h in to_fetch])
+        by_url = {h.url: h for h in hits}
+        for url, html in pages.items():
+            if fetched >= self.fetch_top:
+                break
+            page = extract_page(html, url) if html else None
+            if not page:
+                snippet_hits.append(by_url[url])
+                continue
+            fetched += 1
+            title = page.title or by_url[url].title
+            pub_date = resolve_published(page.published, by_url[url].published, url)
+            for c in chunk_text(page.text, self.chunk_chars):
+                candidates.append(
+                    Passage(text=c, url=url, title=title, score=0.0, published=pub_date)
+                )
+
+        for h in snippet_hits:
+            if h.snippet.strip():
+                candidates.append(
+                    Passage(
+                        text=h.snippet.strip(),
+                        url=h.url,
+                        title=h.title,
+                        score=0.0,
+                        published=resolve_published(None, h.published, h.url),
+                    )
+                )
+
+        if not candidates:
+            return SearchResponse(query=query, pages_fetched=fetched)
+
+        scores = await self._rank(query, [c.text for c in candidates])
+        for c, s in zip(candidates, scores):
+            c.score = float(s)
+            c.tokens = estimate_tokens(c.text)
+            if temporal:  # on "latest ..." queries a stale page is a wrong answer, not a weaker one
+                c.score *= recency_factor(c.published, self.recency_penalty)
+        if not self.provider.returns_passages and max(c.score for c in candidates) <= 0:
+            # Nothing matches the query: better to return nothing than noise. Providers that
+            # already select passages by relevance (Tavily) are trusted, so this does not apply.
+            return SearchResponse(query=query, pages_fetched=fetched)
+        if self.min_score is not None:
+            candidates = [c for c in candidates if c.score >= self.min_score]
+        if self.min_relative is not None and candidates:
+            cutoff = self.min_relative * max(c.score for c in candidates)
+            candidates = [c for c in candidates if c.score >= cutoff]
+
+        if not candidates:
+            return SearchResponse(query=query, pages_fetched=fetched)
+
+        if temporal:
+            candidates.sort(key=lambda c: (c.score, c.published or ""), reverse=True)
+        else:
+            candidates.sort(key=lambda c: c.score, reverse=True)
+
+        if self.trim_relative is not None and not self.provider.returns_passages:
+            # Only trim top candidates that can fit in budget, saving CPU & tokens
+            trim_limit = self.trim_top_k or max(
+                10, self.fetch_top * self.passages_per_url * 2
+            )
+            to_trim = candidates[:trim_limit]
+            await self._trim(query, to_trim)
+            candidates = to_trim + candidates[trim_limit:]
+
+        chosen = pack(candidates, budget, self.passages_per_url)
+        return SearchResponse(
+            query=query,
+            passages=chosen,
+            tokens=sum(p.tokens for p in chosen),
+            pages_fetched=fetched,
+        )
+
+    def search_sync(self, query: str, **kw) -> SearchResponse:
+        return asyncio.run(self.search(query, **kw))
+
+
+class AgentWebSearch(WebSearch):
+    """WebSearch tuned specifically for autonomous LLM agents.
+
+    Defaults to token-frugal extractive trimming (saving ~70% context tokens),
+    automatic query temporal intent detection, and compact candidate budgets.
+    """
+
+    def __init__(
+        self,
+        provider: SearchProvider,
+        ranker: Ranker | None = None,
+        *,
+        max_tokens: int = 500,
+        trim_relative: float | None = 0.7,
+        trim_context: int = 0,
+        auto_freshness: bool = True,
+        min_relative: float | None = 0.5,
+        **kw,
+    ):
+        super().__init__(
+            provider=provider,
+            ranker=ranker,
+            max_tokens=max_tokens,
+            trim_relative=trim_relative,
+            trim_context=trim_context,
+            auto_freshness=auto_freshness,
+            min_relative=min_relative,
+            **kw,
+        )
+
+    @classmethod
+    def default(
+        cls,
+        searxng_url: str = DEFAULT_SEARXNG_URL,
+        *,
+        embedder: Embedder | None = None,
+        min_floor: float = 0.70,
+        min_relative: float | None = 0.85,
+        recency_penalty: float = 0.3,
+        **kw,
+    ) -> AgentWebSearch:
+        """SearXNG first, DDGS only when it returns fewer than 3 hits; embedding ranking.
+
+        Passages scoring below `min_floor` cosine similarity are dropped, so a query that
+        matches nothing returns an empty response. On time-sensitive queries, pages dated
+        years ago are scored down by up to `recency_penalty`. Needs `ideasearch[embed,ddgs]`.
+        """
+        provider = FallbackProvider(SearXNGProvider(searxng_url), DDGSProvider())
+        ranker = EmbeddingRanker(embedder or FastEmbedder(), min_floor=min_floor)
+        return cls(
+            provider,
+            ranker,
+            min_relative=min_relative,
+            recency_penalty=recency_penalty,
+            **kw,
+        )

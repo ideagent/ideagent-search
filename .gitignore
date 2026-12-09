@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# editor / OS
+.idea/
+.DS_Store
+
+# benchmark caches (regenerated on demand)
+benchmarks/labelled/embed_cache.json
+*.bak
+*.bak.json
