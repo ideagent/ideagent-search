@@ -3,11 +3,15 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ideagent_search"
+name = "ideagent-search"
 version = "0.1.0"
 description = "Token-frugal web search and passage retrieval: returns only the passages that answer the query."
 requires-python = ">=3.10"
 dependencies = ["httpx>=0.27", "trafilatura>=1.12", "numpy>=1.26"]
+authors = [{ name = "sca075" }]
+
+[project.urls]
+Homepage = "https://www.ideagent.eu"
 
 [project.optional-dependencies]
 ddgs = ["ddgs>=9.0"]
