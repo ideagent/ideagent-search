@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ideasearch"
+name = "ideagent_search"
 version = "0.1.0"
 description = "Token-frugal web search and passage retrieval: returns only the passages that answer the query."
 requires-python = ">=3.10"
