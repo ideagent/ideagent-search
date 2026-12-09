@@ -1,4 +1,4 @@
-# ideasearch
+# ideagent-search
 
 Token-frugal web search and passage retrieval for autonomous LLM agents. Returns only the concise passages that answer the query, within a tight token budget, instead of whole pages or noisy snippets.
 
@@ -12,17 +12,17 @@ Token-frugal web search and passage retrieval for autonomous LLM agents. Returns
 
 ## Install
 
-    pip install ideasearch                  # BM25 ranking, SearXNG / Tavily providers
-    pip install "ideasearch[ddgs]"          # + DuckDuckGo provider
-    pip install "ideasearch[embed]"         # + local embedding ranker (fastembed)
-    pip install "ideasearch[embed,ddgs]"    # everything `AgentWebSearch.default()` needs
+    pip install ideagent_search                  # BM25 ranking, SearXNG / Tavily providers
+    pip install "ideagent_search[ddgs]"          # + DuckDuckGo provider
+    pip install "ideagent_search[embed]"         # + local embedding ranker (fastembed)
+    pip install "ideagent_search[embed,ddgs]"    # everything `AgentWebSearch.default()` needs
 
 Python 3.10+.
 
 ## Quick start for agents: `AgentWebSearch.default()`
 
 ```python
-from ideasearch import AgentWebSearch
+from ideagent_search import AgentWebSearch
 
 async with AgentWebSearch.default() as ws:  # SearXNG on http://localhost:8080
     result = await ws.search("latest python release")
