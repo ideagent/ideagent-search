@@ -1,0 +1,11 @@
+{
+  "max_tokens": 500,
+  "auto_freshness": true,
+  "trim_relative": 0.7,
+  "trim_context": 0,
+  "min_relative_lexical": 0.5,
+  "min_relative_embedding": 0.85,
+  "min_floor": 0.7,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "recency_penalty": 0.3
+}

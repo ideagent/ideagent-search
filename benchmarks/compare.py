@@ -341,7 +341,7 @@ async def main() -> None:
             "--embed" in sys.argv
         ):  # needs `pip install ideagent_search[embed]`; the model downloads on first use
             embedder = MemoEmbedder()
-            ranker = EmbeddingRanker(embedder)
+            ranker = EmbeddingRanker(embedder, min_floor=0.0)
             try:
                 for name in ("searxng", "ddgs"):
                     for label, overrides in EMBED_CONFIGS.items():

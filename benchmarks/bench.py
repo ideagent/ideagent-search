@@ -126,14 +126,14 @@ async def main():
         await run(
             f"embedding/rel{rel}",
             dict(base, min_relative=rel),
-            EmbeddingRanker(embedder),
+            EmbeddingRanker(embedder, min_floor=0.0),
         )
     for alpha in (0.5, 0.7):
         for rel in (0.4, 0.55, 0.7, 0.85):
             await run(
                 f"hybrid a{alpha}/rel{rel}",
                 dict(base, min_relative=rel),
-                HybridRanker(embedder, alpha=alpha),
+                HybridRanker(embedder, alpha=alpha, min_floor=0.0),
             )
     CACHE.write_text(json.dumps(cache))
     await fetcher.aclose()

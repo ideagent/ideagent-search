@@ -54,8 +54,8 @@ def main() -> None:
     embedder = CachedEmbedder()
     rankers = {
         "lexical (BM25)": LexicalRanker(),
-        "embedding": EmbeddingRanker(embedder),
-        "hybrid a=0.7": HybridRanker(embedder, alpha=0.7),
+        "embedding": EmbeddingRanker(embedder, min_floor=0.0),
+        "hybrid a=0.7": HybridRanker(embedder, alpha=0.7, min_floor=0.0),
     }
     print(
         f"{'ranker':16} {'min_rel':>7} {'tokens':>7} {'kept':>5} {'precision':>9} {'recall2':>8}"

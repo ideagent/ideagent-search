@@ -10,6 +10,7 @@ from collections.abc import Awaitable, Callable
 from .budget import estimate_tokens, pack
 from .chunk import chunk_text
 from .compress import select_units, split_units
+from .config import DEFAULT_CONFIG, SearchConfig, load_config
 from .dates import recency_factor, resolve_published
 from .embed import FastEmbedder
 from .extract import extract_page
@@ -17,7 +18,7 @@ from .fetch import Fetcher
 from .models import Passage, SearchHit, SearchResponse
 from .providers import CompositeProvider, DDGSProvider, FallbackProvider, SearXNGProvider
 from .providers.base import SearchProvider, aclose_providers
-from .rank import Embedder, EmbeddingRanker, LexicalRanker, Ranker
+from .rank import Embedder, EmbeddingRanker, HybridRanker, LexicalRanker, Ranker
 
 FetchMany = Callable[[list[str]], Awaitable[dict[str, str | None]]]
 
@@ -246,6 +247,8 @@ class WebSearch:
             )
             to_trim = candidates[:trim_limit]
             await self._trim(query, to_trim)
+            # A chunk with no matching sentence trims to "": it is noise, so drop it.
+            to_trim = [c for c in to_trim if c.text]
             candidates = to_trim + candidates[trim_limit:]
 
         chosen = pack(candidates, budget, self.passages_per_url)
@@ -265,6 +268,8 @@ class AgentWebSearch(WebSearch):
 
     Defaults to token-frugal extractive trimming (saving ~70% context tokens),
     automatic query temporal intent detection, and compact candidate budgets.
+    All tuning values come from `config` (see config.py); any WebSearch keyword
+    argument passed in `kw` overrides the config value.
     """
 
     def __init__(
@@ -272,23 +277,27 @@ class AgentWebSearch(WebSearch):
         provider: SearchProvider,
         ranker: Ranker | None = None,
         *,
-        max_tokens: int = 500,
-        trim_relative: float | None = 0.7,
-        trim_context: int = 0,
-        auto_freshness: bool = True,
-        min_relative: float | None = 0.5,
+        config: SearchConfig = DEFAULT_CONFIG,
         **kw,
     ):
-        super().__init__(
-            provider=provider,
-            ranker=ranker,
-            max_tokens=max_tokens,
-            trim_relative=trim_relative,
-            trim_context=trim_context,
-            auto_freshness=auto_freshness,
-            min_relative=min_relative,
-            **kw,
-        )
+        ranker = ranker or LexicalRanker()
+        settings = {
+            "max_tokens": config.max_tokens,
+            "trim_relative": config.trim.relative,
+            "trim_context": config.trim.context,
+            "auto_freshness": config.auto_freshness,
+            "min_relative": _min_relative_for(ranker, config),
+            "recency_penalty": config.rank.recency_penalty,
+        }
+        super().__init__(provider=provider, ranker=ranker, **{**settings, **kw})
+        self.config = config
+
+    @classmethod
+    def from_config(
+        cls, path: str, searxng_url: str = DEFAULT_SEARXNG_URL, **kw
+    ) -> AgentWebSearch:
+        """`default()` built from a JSON config file (see `load_config`)."""
+        return cls.default(searxng_url, config=load_config(path), **kw)
 
     @classmethod
     def default(
@@ -296,9 +305,7 @@ class AgentWebSearch(WebSearch):
         searxng_url: str = DEFAULT_SEARXNG_URL,
         *,
         embedder: Embedder | None = None,
-        min_floor: float = 0.70,
-        min_relative: float | None = 0.85,
-        recency_penalty: float = 0.3,
+        config: SearchConfig = DEFAULT_CONFIG,
         backend: str = "composite",
         **kw,
     ) -> AgentWebSearch:
@@ -308,9 +315,11 @@ class AgentWebSearch(WebSearch):
         parallel and fused via Reciprocal Rank Fusion. To keep the old behaviour where DDGS is
         only queried when SearXNG is down or returns too few hits, pass ``backend="fallback"``.
 
-        Passages scoring below `min_floor` cosine similarity are dropped, so a query that
-        matches nothing returns an empty response. On time-sensitive queries, pages dated
-        years ago are scored down by up to `recency_penalty`. Needs `ideagent_search[embed,ddgs]`.
+        Passages scoring below `config.rank.min_floor` cosine similarity are dropped, so a query
+        that matches nothing returns an empty response. On time-sensitive queries, pages dated
+        years ago are scored down by up to `config.rank.recency_penalty`. The embedder is
+        FastEmbedder(config.rank.embedding_model) unless one is passed. Needs
+        `ideagent_search[embed,ddgs]`.
         """
         if backend == "composite":
             provider = CompositeProvider(
@@ -321,11 +330,13 @@ class AgentWebSearch(WebSearch):
         else:
             raise ValueError("backend must be 'composite' or 'fallback'")
 
-        ranker = EmbeddingRanker(embedder or FastEmbedder(), min_floor=min_floor)
-        return cls(
-            provider,
-            ranker,
-            min_relative=min_relative,
-            recency_penalty=recency_penalty,
-            **kw,
-        )
+        embedder = embedder or FastEmbedder(config.rank.embedding_model)
+        ranker = EmbeddingRanker(embedder, min_floor=config.rank.min_floor)
+        return cls(provider, ranker, config=config, **kw)
+
+
+def _min_relative_for(ranker: Ranker, config: SearchConfig) -> float:
+    """Cosine scores are bunched together, so embedding rankers need a higher cutoff."""
+    if isinstance(ranker, (EmbeddingRanker, HybridRanker)):
+        return config.rank.min_relative_embedding
+    return config.rank.min_relative_lexical

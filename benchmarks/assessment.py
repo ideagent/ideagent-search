@@ -322,6 +322,7 @@ async def main():
             emb_ranker,
             fetch_many=cached_fetch,
             min_relative=0.85,
+            recency_penalty=0.0,
         )
         configs["searxng_agent_emb"] = await evaluate_pipeline(
             "SearXNG (AgentWebSearch + Embedding floor0.70)", agent_emb

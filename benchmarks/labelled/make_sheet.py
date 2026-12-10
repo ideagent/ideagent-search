@@ -27,7 +27,11 @@ def top_ids(ranker, query: str, passages: list[dict], k: int) -> list[str]:
 def main() -> None:
     pool = json.loads((HERE / "pool.json").read_text())
     embedder = CachedEmbedder()
-    rankers = [LexicalRanker(), EmbeddingRanker(embedder), HybridRanker(embedder)]
+    rankers = [
+        LexicalRanker(),
+        EmbeddingRanker(embedder, min_floor=0.0),
+        HybridRanker(embedder, min_floor=0.0),
+    ]
     rng = random.Random(0)
     sheet: dict[str, list[dict]] = {}
     for query, passages in pool.items():

@@ -1,5 +1,6 @@
 from .budget import estimate_tokens, pack
 from .chunk import chunk_text
+from .config import SearchConfig, load_config
 from .embed import FastEmbedder
 from .extract import Page, extract_page
 from .fetch import Fetcher, is_public_url
@@ -33,6 +34,7 @@ __all__ = [
     "Ranker",
     "SearXNGProvider",
     "SearchHit",
+    "SearchConfig",
     "SearchProvider",
     "SearchResponse",
     "TavilyProvider",
@@ -41,5 +43,6 @@ __all__ = [
     "estimate_tokens",
     "extract_page",
     "is_public_url",
+    "load_config",
     "pack",
 ]

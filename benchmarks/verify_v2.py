@@ -115,7 +115,7 @@ def make_cached_fetch(fetcher: Fetcher, cache: dict):
 
 
 def make_configs(provider: CachedProvider, fetch_many, embedder: MemoEmbedder) -> dict:
-    emb = EmbeddingRanker(embedder)
+    emb = EmbeddingRanker(embedder, min_floor=0.0)
     return {
         "A WebSearch BM25 (old default)": WebSearch(
             provider, LexicalRanker(), fetch_many=fetch_many
@@ -127,7 +127,7 @@ def make_configs(provider: CachedProvider, fetch_many, embedder: MemoEmbedder) -
             provider, fetch_many=fetch_many
         ),
         "D AgentWebSearch emb rel0.9": AgentWebSearch(
-            provider, emb, fetch_many=fetch_many, min_relative=0.9
+            provider, emb, fetch_many=fetch_many, min_relative=0.9, recency_penalty=0.0
         ),
         "H D + recency_penalty 0.3": AgentWebSearch(
             provider,

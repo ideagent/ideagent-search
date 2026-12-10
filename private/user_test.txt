@@ -1,0 +1,132 @@
+(.venv) sandro@Sandros-Mac-mini ideasearch % python /Users/sandro/PycharmProjects/ideasearch/scripts/try_search.py "is ideagent for pycharm secure?" --searxng "http://localhost:8080"
+[1] IDEAgent: Private PyCharm AI Coding Assistant - https://ideagent.eu/
+- **IDEAgent PyCharm Plugin**is an independent commercial AI coding assistant.
+(.venv) sandro@Sandros-Mac-mini ideasearch % python /Users/sandro/PycharmProjects/ideasearch/scripts/try_search.py "is ideagent for pycharm secure?" --searxng "http://localhost:8080" --embed
+[1] IDEAgent: Private PyCharm AI Coding Assistant - https://ideagent.eu/
+- **IDEAgent PyCharm Plugin**is an independent commercial AI coding assistant.
+- IDEAgent is a PyCharm coding agent you host yourself.
+[2] Lidl Filialen in Deutschland - https://www.lidl.de/s/de-DE/filialen/?msockid=329523ed14c1627235383bc6151e632a
+- Mode & Accessoires
+[...]
+Schuhe & Accessoires
+Kinderbekleidung 9-15 Jahre
+Koffer & Reisezubehör
+[...]
+Spielzeug
+[...]
+Tierbedarf
+[...]
+Lidl Services
+[...]
+Lidl Connect
+[...]
+Rezepte
+[...]
+Themenwelten
+[...]
+Smart Home
+- Garching a. d.
+[...]
+Goldbach
+[...]
+Gundelfingen
+[...]
+Pöttmes
+[...]
+Pfarrkirchen
+[3] Temporarily restore --build-dir for PyCharm · Issue #9193 · pypa/pip - https://github.com/pypa/pip/issues/9193
+- You signed in with another tab or window.
+Reload to refresh your session.
+[...]
+Reload to refresh your session.
+[...]
+Reload to refresh your session.
+(.venv) sandro@Sandros-Mac-mini ideasearch % python /Users/sandro/PycharmProjects/ideasearch/scripts/try_search.py "latest python version" --searxng "http://localhost:8080" --embed
+[1] Python Release Python 3.15.0 - https://www.python.org/downloads/release/python-3150/
+- ## This is the stable release of Python 3.15.0
+Python 3.15.0 is the newest major release of the Python programming language, and it contains many new features and optimisations compared to Python 3.14, in 5,643 commits from 1,012 contributors.
+## Major new features of the 3.15 series, compared to 3.14
+Some of the major new features and changes in Python 3.15 are:
+- - PEP 799: A dedicated profiling package for organizing Python profiling tools
+[...]
+### New typing features
+- PEP 728: `TypedDict` with typed extra items
+[...]
+- PEP 782: A new `PyBytesWriter` C API to create a Python bytes object
+[2] What’s new in Python 3.15 - https://docs.python.org/3/whatsnew/3.15.html
+- # What’s new in Python 3.15
+- Editor:
+[...]
+This article explains the new features in Python 3.15, compared to 3.14.
+Python 3.15 was released on 9 October 2026.
+[...]
+## Summary – Release highlights
+Python 3.15 is the latest stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library.
+- Significant improvements in the standard library:
+New typing features:
+C API improvements:
+- **PEP 782**: A new PyBytesWriter C API to create a Python bytes object
+- **PEP 788**: Protection against finalization in the C API
+[...]
+Release changes:
+- The official Windows 64-bit binaries now use the tail-calling interpreter
+[3] Status of Python versions - https://devguide.python.org/versions/
+- # Status of Python versions
+The `main` branch is currently the future Python 3.16, and is the only
+[...]
+The latest release for each Python
+- | 2.6 | **PEP 361** | end-of-life | 2008-10-01 | 2013-10-29 | Barry Warsaw |
+
+## Full chart
+## Status key
+Python releases go through five phases, as described in **PEP 602**.  Release
+managers can adjust specific dates as needed.
+(.venv) sandro@Sandros-Mac-mini ideasearch % python /Users/sandro/PycharmProjects/ideasearch/scripts/try_search.py "IDEAgent self-hosted security" --searxng "http://localhost:8080" --embed
+[1] IDEAgent - https://github.com/ideagent
+- IDEAgent is the first fully self-hosted, privacy-first AI agent system tightly integrated with PyCharm.
+- - **No data retention on our side.** Everything runs on machines you control.
+[...]
+- **Data retention agreements are between API providers and end users.** IDEAgent is simply the delivery mechanism — transparent and auditable.
+[2] IDEAgent: Private PyCharm AI Coding Assistant - https://ideagent.eu/
+- IDEAgent is a PyCharm coding agent you host yourself.
+[...]
+it, optional gateway redaction can filter detected secrets out of
+- **IDEAgent PyCharm Plugin**is an independent commercial AI coding assistant.
+[...]
+## Core Functionalities
+Everything you need for a secure, context-aware AI coding assistant on your own infrastructure.
+[3] Buildkite agent security - http://buildkite.com/docs/agent/self-hosted/security
+- ```
+StrictHostKeyChecking=accept-new
+```
+- For GitHub repository checkout, use Buildkite-managed GitHub App tokens on self-hosted queues to avoid distributing long-lived SSH keys or personal access tokens to agents.
+[...]
+For best practices and recommendations about secret storage in the agent, see Managing pipeline secrets.
+[4] Nicole Gilliand (@nicole.gilliand) • Facebook, Connect with friends - https://www.facebook.com/nicole.gilliand/
+- Nicole Gilliand is on Facebook. Join Facebook to connect with Nicole Gilliand and others you may know. Facebook gives people the …Read more
+(.venv) sandro@Sandros-Mac-mini ideasearch % python /Users/sandro/PycharmProjects/ideasearch/scripts/try_search.py "IDEAgent setup require Docker" --searxng "http://localhost:8080" --embed
+[1] Setup Guide - https://ideagent.eu/setup
+- ## Step 3 — Docker installation prerequisite
+The IDEAgent backend runs in lightweight Docker containers.
+- Everything you need to get IDEAgent running in your development environment — from installing the plugins
+[...]
+## Full suite setup & onboarding video
+This step-by-step video demonstrates setting up the complete IDEAgent suite on a resource-constrained machine
+[2] My take on the access from anywhere Antigravity setup - Reddit - https://www.reddit.com/r/google_antigravity/comments/1q43ke4/antigravity_remote_docker_my_take_on_the_access/
+- You just clone the repo, set your password in the env file, and run it with docker-compose.
+[3] Architecture - https://ideagent.eu/architecture
+- Think of IDEAgent as a small graph, not a pile of boxes.
+A few focused components sit as nodes, connected by clean edges: the plugin lives inside PyCharm, the backend runs as Docker containers, and file watchers reach out to each machine you work on.
+- | Engineering Layer | IDEAgent ($7 - $10/mo) | Standard In-IDE Extensions |
+[4] IDE Agent Plugin for JetBrains IDEs | JetBrains Marketplace - https://plugins.jetbrains.com/plugin/34241-ide-agent
+- Follow the onboarding instructions to pull and start the required Docker containers.
+[5] How do I view previous years Street View photos? - https://support.google.com/earth/thread/6159456/how-do-i-view-previous-years-street-view-photos?hl=en
+- Skip to main content Search
+
+Clear search
+
+Close search
+
+Google apps
+
+Main menu

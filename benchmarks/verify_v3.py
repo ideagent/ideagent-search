@@ -115,7 +115,7 @@ def make_cached_fetch(fetcher: Fetcher, cache: dict):
 
 
 def make_configs(provider: CachedProvider, fetch_many, embedder: MemoEmbedder) -> dict:
-    emb = EmbeddingRanker(embedder)
+    emb = EmbeddingRanker(embedder, min_floor=0.0)
     emb_floor = EmbeddingRanker(embedder, min_floor=0.70)
     shipped = AgentWebSearch.default(embedder=embedder, fetch_many=fetch_many)
     shipped.provider = provider  # same cached hits for every config
@@ -127,10 +127,10 @@ def make_configs(provider: CachedProvider, fetch_many, embedder: MemoEmbedder) -
             provider, fetch_many=fetch_many
         ),
         "D AgentWebSearch emb rel0.9": AgentWebSearch(
-            provider, emb, fetch_many=fetch_many, min_relative=0.9
+            provider, emb, fetch_many=fetch_many, min_relative=0.9, recency_penalty=0.0
         ),
         "E AgentWebSearch emb rel0.9 floor0.70": AgentWebSearch(
-            provider, emb_floor, fetch_many=fetch_many, min_relative=0.9
+            provider, emb_floor, fetch_many=fetch_many, min_relative=0.9, recency_penalty=0.0
         ),
         "F E + recency_penalty 0.3": AgentWebSearch(
             provider,

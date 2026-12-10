@@ -52,9 +52,14 @@ def select_units(
     Scores are min-max scaled within the passage, so this works for BM25 (0 = no match) and
     for cosine similarity (all scores bunched together). `context` keeps that many neighbours
     of each kept unit. Removed stretches are marked with GAP.
+
+    Returns "" when no unit matches (best score <= 0). When every unit scores the same
+    positive value there is nothing to rank on, so the whole passage is kept.
     """
     low, high = min(scores), max(scores)
-    if high <= 0 or high - low < 1e-12:
+    if high <= 0:
+        return ""
+    if high - low < 1e-12:
         return "\n".join(units)
     keep = {i for i, s in enumerate(scores) if (s - low) / (high - low) >= relative}
     keep = {

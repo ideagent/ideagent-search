@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ideagent-search"
-version = "0.1.0"
+version = "0.2.0"
 description = "Token-frugal web search and passage retrieval: returns only the passages that answer the query."
 readme = "README.md"
 requires-python = ">=3.10"

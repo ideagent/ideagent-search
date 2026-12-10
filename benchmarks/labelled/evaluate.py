@@ -48,10 +48,10 @@ def main() -> None:
     embedder = CachedEmbedder()
     rankers = {
         "lexical (BM25)": LexicalRanker(),
-        "embedding": EmbeddingRanker(embedder),
-        "hybrid a=0.3": HybridRanker(embedder, alpha=0.3),
-        "hybrid a=0.5": HybridRanker(embedder, alpha=0.5),
-        "hybrid a=0.7": HybridRanker(embedder, alpha=0.7),
+        "embedding": EmbeddingRanker(embedder, min_floor=0.0),
+        "hybrid a=0.3": HybridRanker(embedder, alpha=0.3, min_floor=0.0),
+        "hybrid a=0.5": HybridRanker(embedder, alpha=0.5, min_floor=0.0),
+        "hybrid a=0.7": HybridRanker(embedder, alpha=0.7, min_floor=0.0),
     }
     print(f"{'ranker':16} {'group':6} {'nDCG@5':>7} {'P@5':>6} {'R@5':>6}")
     for name, ranker in rankers.items():

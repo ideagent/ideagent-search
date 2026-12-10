@@ -14,6 +14,8 @@ from typing import Protocol
 
 import numpy as np
 
+from .config import DEFAULT_MIN_FLOOR_EMBEDDING
+
 _TOKEN = re.compile(r"[A-Za-z0-9_]+")
 
 
@@ -123,9 +125,13 @@ def _minmax(xs: list[float]) -> list[float]:
 
 
 class EmbeddingRanker:
-    """Cosine similarity using any `Embedder`."""
+    """Cosine similarity using any `Embedder`.
 
-    def __init__(self, embedder: Embedder, min_floor: float = 0.0):
+    Scores below `min_floor` become 0 (no match). The default floor is calibrated for
+    config.DEFAULT_EMBEDDING_MODEL; pass min_floor=0.0 for raw cosine scores.
+    """
+
+    def __init__(self, embedder: Embedder, min_floor: float = DEFAULT_MIN_FLOOR_EMBEDDING):
         self.embedder = embedder
         self.min_floor = min_floor
 
@@ -144,7 +150,12 @@ class HybridRanker:
     """Embedding similarity blended with BM25. BM25 keeps exact identifiers
     (function names, error codes) from being lost by the embedding model."""
 
-    def __init__(self, embedder: Embedder, alpha: float = 0.7, min_floor: float = 0.0):
+    def __init__(
+        self,
+        embedder: Embedder,
+        alpha: float = 0.7,
+        min_floor: float = DEFAULT_MIN_FLOOR_EMBEDDING,
+    ):
         self.emb = EmbeddingRanker(embedder, min_floor=min_floor)
         self.lex = LexicalRanker()
         self.alpha = alpha
