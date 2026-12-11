@@ -16,7 +16,12 @@ from .embed import FastEmbedder
 from .extract import extract_page
 from .fetch import Fetcher
 from .models import Passage, SearchHit, SearchResponse
-from .providers import CompositeProvider, DDGSProvider, FallbackProvider, SearXNGProvider
+from .providers import (
+    CompositeProvider,
+    DDGSProvider,
+    FallbackProvider,
+    SearXNGProvider,
+)
 from .providers.base import SearchProvider, aclose_providers
 from .rank import Embedder, EmbeddingRanker, HybridRanker, LexicalRanker, Ranker
 
@@ -283,6 +288,9 @@ class AgentWebSearch(WebSearch):
         ranker = ranker or LexicalRanker()
         settings = {
             "max_tokens": config.max_tokens,
+            "fetch_top": config.fetch_top,
+            # Twice fetch_top, so pages refused by the site (403) can be replaced.
+            "max_hits": config.fetch_top * 2,
             "trim_relative": config.trim.relative,
             "trim_context": config.trim.context,
             "auto_freshness": config.auto_freshness,
@@ -324,6 +332,7 @@ class AgentWebSearch(WebSearch):
         if backend == "composite":
             provider = CompositeProvider(
                 [SearXNGProvider(searxng_url), DDGSProvider()],
+                per_provider=config.max_results,
             )
         elif backend == "fallback":
             provider = FallbackProvider(SearXNGProvider(searxng_url), DDGSProvider())

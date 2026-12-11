@@ -15,6 +15,10 @@ from typing import Any
 from .embed import DEFAULT_MODEL
 
 DEFAULT_MAX_TOKENS = 500
+# Pages read in full, chunked and ranked against the query.
+DEFAULT_FETCH_TOP = 10
+# Hits asked from each search engine; the composite merges them (up to 2 x 5 = 10 pages).
+DEFAULT_MAX_RESULTS = 5
 DEFAULT_TRIM_RELATIVE = 0.7
 DEFAULT_TRIM_CONTEXT = 0
 DEFAULT_AUTO_FRESHNESS = True
@@ -50,6 +54,8 @@ class RankConfig:
 @dataclass(frozen=True)
 class SearchConfig:
     max_tokens: int = DEFAULT_MAX_TOKENS
+    fetch_top: int = DEFAULT_FETCH_TOP
+    max_results: int = DEFAULT_MAX_RESULTS
     auto_freshness: bool = DEFAULT_AUTO_FRESHNESS
     trim: TrimConfig = TrimConfig()
     rank: RankConfig = RankConfig()
@@ -58,6 +64,8 @@ class SearchConfig:
         """The flat key -> value form used by the JSON file."""
         return {
             "max_tokens": self.max_tokens,
+            "fetch_top": self.fetch_top,
+            "max_results": self.max_results,
             "auto_freshness": self.auto_freshness,
             "trim_relative": self.trim.relative,
             "trim_context": self.trim.context,
@@ -97,8 +105,12 @@ def load_config(path: str | Path | None = None, **overrides: Any) -> SearchConfi
     _validate(values)
     return SearchConfig(
         max_tokens=values["max_tokens"],
+        fetch_top=values["fetch_top"],
+        max_results=values["max_results"],
         auto_freshness=values["auto_freshness"],
-        trim=TrimConfig(relative=values["trim_relative"], context=values["trim_context"]),
+        trim=TrimConfig(
+            relative=values["trim_relative"], context=values["trim_context"]
+        ),
         rank=RankConfig(
             min_relative_lexical=values["min_relative_lexical"],
             min_relative_embedding=values["min_relative_embedding"],
@@ -113,26 +125,33 @@ def _read_json(path: str | Path) -> dict[str, Any]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"{path}: config must be a JSON object, got {type(data).__name__}")
+        raise ValueError(
+            f"{path}: config must be a JSON object, got {type(data).__name__}"
+        )
     return data
 
 
 def _check_keys(values: dict[str, Any]) -> None:
     unknown = sorted(set(values) - set(KEYS))
     if unknown:
-        raise ValueError(f"unknown config key(s) {unknown}; valid keys: {', '.join(KEYS)}")
+        raise ValueError(
+            f"unknown config key(s) {unknown}; valid keys: {', '.join(KEYS)}"
+        )
 
 
 def _validate(values: dict[str, Any]) -> None:
-    for key in ("max_tokens", "trim_context"):
+    for key in ("max_tokens", "fetch_top", "max_results", "trim_context"):
         if isinstance(values[key], bool) or not isinstance(values[key], int):
             raise ValueError(f"{key} must be an integer, got {values[key]!r}")
-    if values["max_tokens"] <= 0:
-        raise ValueError(f"max_tokens must be > 0, got {values['max_tokens']}")
+    for key in ("max_tokens", "fetch_top", "max_results"):
+        if values[key] <= 0:
+            raise ValueError(f"{key} must be > 0, got {values[key]}")
     if values["trim_context"] < 0:
         raise ValueError(f"trim_context must be >= 0, got {values['trim_context']}")
     if not isinstance(values["auto_freshness"], bool):
-        raise ValueError(f"auto_freshness must be true or false, got {values['auto_freshness']!r}")
+        raise ValueError(
+            f"auto_freshness must be true or false, got {values['auto_freshness']!r}"
+        )
     model = values["embedding_model"]
     if not isinstance(model, str) or not model.strip():
         raise ValueError(f"embedding_model must be a non-empty string, got {model!r}")

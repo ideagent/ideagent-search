@@ -35,6 +35,7 @@ ws = AgentWebSearch.default(searxng_url="http://searxng:8080")
 What `default()` sets up:
 
 - **Provider**: `CompositeProvider(SearXNGProvider, DDGSProvider)`. Both engines are queried in parallel and fused via Reciprocal Rank Fusion, so you keep recall even if one is throttled or briefly offline. Hits are deduplicated by URL.
+- **Pages**: each engine is asked for `max_results=5` hits, so up to 10 distinct pages after deduplication. Up to `fetch_top=10` of them are read in full, chunked and ranked against the query.
 - **Ranker**: `EmbeddingRanker(FastEmbedder(), min_floor=0.70)`. Passages below 0.70 cosine similarity are dropped, so a query that matches nothing returns 0 passages instead of noise. Pass `embedder=` to use your own model and `config=load_config(min_floor=...)` to tune it (see [Configuration](#configuration)).
 - **Cut-off**: `min_relative=0.85`. Cosine scores are bunched together, so the BM25 cut-off of 0.5 would keep almost everything.
 - **Budget**: `max_tokens=500`, `trim_relative=0.7` (keep only the sentences that answer the query).
@@ -86,9 +87,11 @@ Caveats: 10 queries means one query moves a number by 0.1. This is a different, 
 from ideagent_search import WebSearch, SearXNGProvider, HybridRanker
 
 async with WebSearch(
-        SearXNGProvider("http://localhost:8080"),
-        ranker=HybridRanker(my_embedder),  # any object with embed(list[str]) -> list[list[float]]
-        max_tokens=800,
+    SearXNGProvider("http://localhost:8080"),
+    ranker=HybridRanker(
+        my_embedder
+    ),  # any object with embed(list[str]) -> list[list[float]]
+    max_tokens=800,
 ) as ws:
     result = await ws.search("fastapi websocket cancel task on disconnect")
     print(result.to_markdown())
@@ -100,7 +103,12 @@ async with WebSearch(
 
 ```python
 from ideagent_search import (
-    AgentWebSearch, CompositeProvider, DDGSProvider, FastEmbedder, HybridRanker, SearXNGProvider,
+    AgentWebSearch,
+    CompositeProvider,
+    DDGSProvider,
+    FastEmbedder,
+    HybridRanker,
+    SearXNGProvider,
 )
 
 # Query both engines at once and fuse the rankings (Reciprocal Rank Fusion)
@@ -159,6 +167,8 @@ Precedence, highest first:
 | Key | Type | Default | Range | What it does | Applies to |
 |---|---|---|---|---|---|
 | `max_tokens` | int | 500 | > 0 | Token budget for the returned passages. | all |
+| `fetch_top` | int | 10 | > 0 | Pages read in full, chunked and ranked. Up to twice as many hits are requested from the provider, so pages that refuse bots can be replaced. | all |
+| `max_results` | int | 5 | > 0 | Hits asked from each search engine; the composite merges them. | `default()` / `from_config()` with the composite backend |
 | `auto_freshness` | bool | true | | Sets `freshness="year"` on time-sensitive queries ("latest", "release", "2026", ...). | all |
 | `trim_relative` | float or null | 0.7 | 0 to 1 | Keeps the sentences of a chunk scoring at least this share of the chunk's own score range. `null` keeps whole chunks. | all |
 | `trim_context` | int | 0 | >= 0 | Also keeps this many neighbouring sentences around each kept one. | all |
@@ -179,6 +189,8 @@ Values are checked when loaded. An unknown key, a wrong type or an out-of-range 
 ```json
 {
   "max_tokens": 500,
+  "fetch_top": 10,
+  "max_results": 5,
   "auto_freshness": true,
   "trim_relative": 0.7,
   "trim_context": 0,
@@ -242,6 +254,12 @@ Scripts live in `benchmarks/` and cache search hits and pages under `/private/tm
     pip install -e ".[dev,embed,ddgs]" && pytest
 
 ## Changelog
+
+### 0.3.0
+
+- New config keys `fetch_top` (default 10) and `max_results` (default 5, hits per search engine). New `CompositeProvider(..., per_provider=N)` to cap the hits asked from each provider.
+- **Changed defaults** for `AgentWebSearch` (`default()`, `from_config()` and direct construction): pages read in full go from 3 to 10, and hits requested go from 8 to `2 x fetch_top` = 20. With the composite backend each engine now returns 5 hits, so up to 10 distinct pages. Searches read more pages, so they are slower and use more fetches; set `fetch_top` lower to go back.
+- Unchanged: plain `WebSearch` defaults, and `max_tokens=500`.
 
 ### 0.2.0
 

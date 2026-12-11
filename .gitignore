@@ -1,5 +1,14 @@
 # secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# private notes, test outputs and scratch files (stay in house)
+private/
+tmp/
+*.txt
 
 # environments and caches
 .venv/

@@ -1,5 +1,7 @@
 {
   "max_tokens": 500,
+  "fetch_top": 10,
+  "max_results": 5,
   "auto_freshness": true,
   "trim_relative": 0.7,
   "trim_context": 0,

@@ -30,12 +30,15 @@ class CompositeProvider:
         providers: Sequence[SearchProvider],
         rrf_k: int = 60,
         timeout_per_provider: float = 6.0,
+        per_provider: int | None = None,
     ) -> None:
+        """`per_provider` caps the hits asked from each provider (None = use `max_results`)."""
         if not providers:
             raise ValueError("CompositeProvider requires at least one provider")
         self.providers = list(providers)
         self.rrf_k = rrf_k
         self.timeout_per_provider = timeout_per_provider
+        self.per_provider = per_provider
         self.returns_passages = all(
             getattr(p, "returns_passages", False) for p in self.providers
         )
@@ -65,8 +68,9 @@ class CompositeProvider:
     async def search(
         self, query: str, max_results: int = 8, *, freshness: str | None = None
     ) -> list[SearchHit]:
+        per_provider = self.per_provider or max_results
         tasks = [
-            asyncio.create_task(self._query_single(p, query, max_results, freshness))
+            asyncio.create_task(self._query_single(p, query, per_provider, freshness))
             for p in self.providers
         ]
         results = await asyncio.gather(*tasks, return_exceptions=True)

@@ -89,6 +89,22 @@ async def test_composite_provider_merges_and_deduplicates():
 
 
 @pytest.mark.asyncio
+async def test_composite_provider_per_provider_cap():
+    def hits(prefix: str) -> list[SearchHit]:
+        return [
+            SearchHit(f"{prefix} {i}", f"https://{prefix}.com/{i}", "s")
+            for i in range(8)
+        ]
+
+    composite = CompositeProvider(
+        [MockProvider("a", hits("a")), MockProvider("b", hits("b"))], per_provider=5
+    )
+    merged = await composite.search("test query", max_results=20)
+    assert len(merged) == 10  # 5 from each provider, all distinct
+    assert sum("a.com" in h.url for h in merged) == 5
+
+
+@pytest.mark.asyncio
 async def test_composite_provider_falls_back_when_one_fails():
     p1 = MockProvider("broken", [], fail=True)
     p2 = MockProvider(

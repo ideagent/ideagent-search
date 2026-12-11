@@ -1,11 +1,13 @@
 import importlib.util
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from ideagent_search import (
     AgentWebSearch,
+    CompositeProvider,
     EmbeddingRanker,
     HybridRanker,
     LexicalRanker,
@@ -81,6 +83,9 @@ def test_unknown_kwarg_is_named():
         {"auto_freshness": "yes"},
         {"recency_penalty": True},
         {"embedding_model": ""},
+        {"fetch_top": 0},
+        {"max_results": -1},
+        {"max_results": 2.5},
     ],
 )
 def test_invalid_values_raise(bad):
@@ -94,13 +99,17 @@ def test_json_must_be_an_object(tmp_path):
 
 
 def test_trim_relative_null_turns_trimming_off(tmp_path):
-    assert load_config(write_json(tmp_path, {"trim_relative": None})).trim.relative is None
+    assert (
+        load_config(write_json(tmp_path, {"trim_relative": None})).trim.relative is None
+    )
 
 
 def test_changing_model_requires_a_floor():
     with pytest.raises(ValueError, match="min_floor"):
         load_config(embedding_model="other/model")
-    assert load_config(embedding_model="other/model", min_floor=0.5).rank.min_floor == 0.5
+    assert (
+        load_config(embedding_model="other/model", min_floor=0.5).rank.min_floor == 0.5
+    )
 
 
 def test_example_file_matches_defaults():
@@ -136,6 +145,18 @@ def test_default_and_from_config_build_from_config(tmp_path):
     assert ws.recency_penalty == cfg.DEFAULT_RECENCY_PENALTY
 
 
+def test_page_counts_come_from_config(tmp_path):
+    ws = AgentWebSearch(StubProvider())
+    assert ws.fetch_top == cfg.DEFAULT_FETCH_TOP == 10
+    assert ws.max_hits == 2 * cfg.DEFAULT_FETCH_TOP
+    path = write_json(tmp_path, {"fetch_top": 4, "max_results": 3})
+    ws = AgentWebSearch.from_config(path, embedder=StubEmbedder())
+    assert ws.fetch_top == 4
+    assert ws.max_hits == 8
+    assert isinstance(ws.provider, CompositeProvider)
+    assert ws.provider.per_provider == 3
+
+
 def test_select_units_returns_empty_when_nothing_matches():
     assert select_units(["a.", "b."], [0.0, 0.0], 0.7) == ""
 
@@ -158,15 +179,20 @@ async def test_pipeline_drops_passage_with_no_matching_sentence():
         return {u: html for u in urls}
 
     ranker = EmbeddingRanker(StubEmbedder())
-    untrimmed = AgentWebSearch(StubProvider(), ranker, fetch_many=fetch, trim_relative=None)
+    untrimmed = AgentWebSearch(
+        StubProvider(), ranker, fetch_many=fetch, trim_relative=None
+    )
     assert (await untrimmed.search(QUERY)).passages  # the passage passes the gates
     ws = AgentWebSearch(StubProvider(), ranker, fetch_many=fetch)
     # but no single sentence clears the floor, so trimming empties and drops it
     assert (await ws.search(QUERY)).passages == []
 
 
-def load_cli():
-    spec = importlib.util.spec_from_file_location("try_search", ROOT / "scripts" / "try_search.py")
+def load_cli() -> Any:
+    """Load scripts/try_search.py as a module (it is a script, not a package)."""
+    spec = importlib.util.spec_from_file_location(
+        "try_search", ROOT / "scripts" / "try_search.py"
+    )
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
