@@ -130,7 +130,11 @@ def make_configs(provider: CachedProvider, fetch_many, embedder: MemoEmbedder) -
             provider, emb, fetch_many=fetch_many, min_relative=0.9, recency_penalty=0.0
         ),
         "E AgentWebSearch emb rel0.9 floor0.70": AgentWebSearch(
-            provider, emb_floor, fetch_many=fetch_many, min_relative=0.9, recency_penalty=0.0
+            provider,
+            emb_floor,
+            fetch_many=fetch_many,
+            min_relative=0.9,
+            recency_penalty=0.0,
         ),
         "F E + recency_penalty 0.3": AgentWebSearch(
             provider,

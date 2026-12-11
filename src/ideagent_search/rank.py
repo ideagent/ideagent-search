@@ -131,7 +131,9 @@ class EmbeddingRanker:
     config.DEFAULT_EMBEDDING_MODEL; pass min_floor=0.0 for raw cosine scores.
     """
 
-    def __init__(self, embedder: Embedder, min_floor: float = DEFAULT_MIN_FLOOR_EMBEDDING):
+    def __init__(
+        self, embedder: Embedder, min_floor: float = DEFAULT_MIN_FLOOR_EMBEDDING
+    ):
         self.embedder = embedder
         self.min_floor = min_floor
 

@@ -41,7 +41,11 @@ def build_search(
 
 
 async def run(
-    query: str, searxng_url: str | None, use_embed: bool, as_json: bool, config_path: str | None
+    query: str,
+    searxng_url: str | None,
+    use_embed: bool,
+    as_json: bool,
+    config_path: str | None,
 ) -> None:
     async with build_search(searxng_url, use_embed, config_path) as ws:
         result = await ws.search(query)
@@ -56,8 +60,12 @@ def main() -> None:
     parser.add_argument("query", help="search query")
     parser.add_argument("--searxng", metavar="URL", help="use a SearXNG instance")
     parser.add_argument("--embed", action="store_true", help="use the embedding ranker")
-    parser.add_argument("--json", action="store_true", help="print JSON instead of markdown")
-    parser.add_argument("--config", metavar="PATH", help="JSON file overriding tuning defaults")
+    parser.add_argument(
+        "--json", action="store_true", help="print JSON instead of markdown"
+    )
+    parser.add_argument(
+        "--config", metavar="PATH", help="JSON file overriding tuning defaults"
+    )
     args = parser.parse_args()
     asyncio.run(run(args.query, args.searxng, args.embed, args.json, args.config))
 
