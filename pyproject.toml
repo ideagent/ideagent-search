@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ideagent-search"
-version = "0.3.0"
+version = "0.3.4"
 description = "Token-frugal web search and passage retrieval: returns only the passages that answer the query."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,7 +16,7 @@ Homepage = "https://www.ideagent.eu"
 
 [project.optional-dependencies]
 ddgs = ["ddgs>=9.0"]
-embed = ["fastembed>=0.3"]
+embed = ["fastembed>=0.4"]  # 0.4 added TextCrossEncoder (re-ranking)
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 
 [tool.setuptools.packages.find]

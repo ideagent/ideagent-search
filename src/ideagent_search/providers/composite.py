@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Sequence
+import logging
 from urllib.parse import urlparse
 
 from ..models import SearchHit
 from .base import ProviderError, SearchProvider, aclose_providers
+
+logger = logging.getLogger(__name__)
 
 
 def _norm_url(url: str) -> str:
@@ -76,11 +79,14 @@ class CompositeProvider:
         results = await asyncio.gather(*tasks, return_exceptions=True)
 
         successful_lists: list[list[SearchHit]] = []
-        errors: list[Exception] = []
-        for r in results:
-            if isinstance(r, Exception):
+        errors: list[BaseException] = []
+        for p, r in zip(self.providers, results):
+            p_name = type(p).__name__
+            if isinstance(r, BaseException):
+                logger.warning("CompositeProvider: %s failed: %s", p_name, r)
                 errors.append(r)
             else:
+                logger.debug("CompositeProvider: %s returned %d hits", p_name, len(r))
                 successful_lists.append(r)
 
         if not successful_lists:
@@ -129,4 +135,10 @@ class CompositeProvider:
             hit = canonical_hits[k]
             hit.score = rrf_scores[k]
             out.append(hit)
+        logger.debug(
+            "CompositeProvider: fused %d provider list(s) into %d unique hits (returning %d)",
+            len(successful_lists),
+            len(canonical_hits),
+            len(out),
+        )
         return out

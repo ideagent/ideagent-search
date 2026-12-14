@@ -1,15 +1,18 @@
 import hashlib
 import json
+import math
 
 import httpx
 import pytest
 
 from ideagent_search import (
     Fetcher,
+    EmbeddingRanker,
     HybridRanker,
     LexicalRanker,
     Passage,
     ProviderError,
+    Reranker,
     SearchHit,
     SearXNGProvider,
     TavilyProvider,
@@ -63,6 +66,18 @@ def test_chunk_keeps_code_fence_whole():
     text = "Intro paragraph.\n\n```python\nx = 1\n\ny = 2\n```\n\nOutro paragraph."
     chunks = chunk_text(text, max_chars=200, min_chars=1)
     assert any("x = 1\n\ny = 2" in c for c in chunks)
+
+
+def test_chunk_keeps_table_whole():
+    table = (
+        "| Question | CLI coding agents | JetBrains Air | IDEAgent |\n"
+        "|---|---|---|---|\n"
+        "| Where the agent works | In a terminal | Inside PyCharm | Plugin window |\n"
+        "| How it finds code | File reads | PyCharm MCP | Symbol index |"
+    )
+    text = f"Intro paragraph.\n\n{table}\n\nOutro paragraph."
+    chunks = chunk_text(text, max_chars=100, min_chars=1)
+    assert any(table in c for c in chunks)
 
 
 def test_pack_respects_budget_dedupes_and_caps_per_url():
@@ -579,3 +594,124 @@ async def test_snippets_stand_in_only_for_pages_that_failed_to_load():
     assert (
         "https://c.example/c" not in urls
     )  # never tried: a 150-character blurb adds only noise
+
+
+async def test_every_page_that_loads_is_ranked_not_only_the_first_fetch_top():
+    async def fetch(urls):  # distinct text per page, or pack() drops the duplicate
+        return {u: DOC.replace("task.cancel()", f"task.cancel() on {u}") for u in urls}
+
+    r = await WebSearch(
+        _three_hits(), fetch_many=fetch, fetch_top=1, min_relative=None
+    ).search("cancel task")
+    assert r.pages_fetched == 2  # both pages of the fetch_top * 2 window loaded
+    assert {p.url for p in r.passages} == {"https://a.example/a", "https://b.example/b"}
+
+
+def test_without_floor_returns_raw_cosine_scores():
+    floored = EmbeddingRanker(HashEmbedder(), min_floor=0.99)
+    texts = ["cancel task now", "cookie recipes"]
+    assert floored.rank("cancel task", texts) == [0.0, 0.0]
+    raw = floored.without_floor().rank("cancel task", texts)
+    assert raw[0] > raw[1] >= 0.0
+    hybrid = HybridRanker(HashEmbedder(), alpha=0.6, min_floor=0.99).without_floor()
+    assert hybrid.alpha == 0.6 and hybrid.emb.min_floor == 0.0
+
+
+async def test_snippets_are_ordered_with_raw_scores_not_floored_ties():
+    requested = []
+
+    async def fetch(urls):
+        requested.extend(urls)
+        return {u: None for u in urls}
+
+    class Hits:
+        returns_passages = False
+
+        async def search(self, query, max_results=8):
+            return [
+                SearchHit("Dictionary", "https://dict.example/x", "extract: translation"),
+                SearchHit("Recipes", "https://cook.example/x", "cookie baking tips"),
+                SearchHit("Text", "https://text.example/x", "extract main text python page"),
+            ]
+
+    ws = WebSearch(
+        Hits(),
+        EmbeddingRanker(HashEmbedder(), min_floor=0.99),  # floors every snippet to 0
+        fetch_many=fetch,
+        fetch_top=1,
+        min_relative=None,
+    )
+    await ws.search("extract main text from a web page python")
+    # Raw scores still put the matching snippet ahead of an earlier engine hit.
+    assert "https://text.example/x" in requested
+    assert "https://cook.example/x" not in requested
+
+
+class KeywordScorer:
+    """Cross-encoder stand-in: logit 3 when the text contains `keyword`, else -5."""
+
+    def __init__(self, keyword):
+        self.keyword = keyword
+        self.seen = []
+
+    def score(self, query, texts):
+        self.seen.append(list(texts))
+        return [3.0 if self.keyword in t else -5.0 for t in texts]
+
+
+def test_reranker_scores_only_the_top_k_and_drops_below_min_score():
+    passages = [
+        Passage(f"text {i}" + (" good" if i % 2 else ""), "u", "t", i / 10)
+        for i in range(6)
+    ]
+    scorer = KeywordScorer("good")
+    kept = Reranker(scorer, top_k=4, min_score=-2.0).rerank("q", passages)
+    assert scorer.seen == [["text 5 good", "text 4", "text 3 good", "text 2"]]
+    assert [p.text for p in kept] == ["text 5 good", "text 3 good"]
+    assert all(p.score == pytest.approx(1 / (1 + math.exp(-3.0))) for p in kept)
+
+
+async def test_reranker_replaces_the_cosine_floor_for_passages():
+    async def fetch(urls):
+        return {u: (DOC if "b.example" in u else None) for u in urls}
+
+    floored = EmbeddingRanker(HashEmbedder(), min_floor=0.99)  # floors every passage to 0
+    query = "cancel task on websocket disconnect"
+    plain = WebSearch(FakeProvider(), floored, fetch_many=fetch, chunk_chars=130)
+    assert (await plain.search(query)).passages == []
+    scorer = KeywordScorer("WebSocketDisconnect")
+    ws = WebSearch(
+        FakeProvider(),
+        floored,
+        fetch_many=fetch,
+        chunk_chars=130,
+        reranker=Reranker(scorer),
+    )
+    r = await ws.search(query)
+    assert r.passages
+    assert all("WebSocketDisconnect" in p.text for p in r.passages)
+    assert "cookie" not in r.to_markdown().lower()  # the snippet fallback was dropped
+
+
+async def test_reranker_returns_nothing_when_no_passage_clears_min_score():
+    async def fetch(urls):
+        return {u: DOC for u in urls}
+
+    ws = WebSearch(
+        FakeProvider(), fetch_many=fetch, reranker=Reranker(KeywordScorer("absent"))
+    )
+    r = await ws.search("cancel task on websocket disconnect")
+    assert r.passages == [] and r.tokens == 0
+
+
+async def test_passages_chosen_by_the_provider_are_not_reranked():
+    class Passages:
+        returns_passages = True
+
+        async def search(self, query, max_results=8):
+            return [SearchHit("WS", "https://b.example/ws", "cancel a websocket task")]
+
+    scorer = KeywordScorer("absent")
+    r = await WebSearch(Passages(), reranker=Reranker(scorer)).search("cancel task")
+    assert scorer.seen == []
+    assert r.passages

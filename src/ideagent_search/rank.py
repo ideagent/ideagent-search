@@ -147,6 +147,10 @@ class EmbeddingRanker:
             return [float(s) if s >= self.min_floor else 0.0 for s in raw]
         return [float(max(0.0, s)) for s in raw]
 
+    def without_floor(self) -> EmbeddingRanker:
+        """Same model, raw cosine scores: for ordering, where the floor would turn scores into ties."""
+        return EmbeddingRanker(self.embedder, min_floor=0.0)
+
 
 class HybridRanker:
     """Embedding similarity blended with BM25. BM25 keeps exact identifiers
@@ -168,3 +172,7 @@ class HybridRanker:
         e = _minmax(self.emb.rank(query, texts))
         l = _minmax(self.lex.rank(query, texts))
         return [self.alpha * a + (1 - self.alpha) * b for a, b in zip(e, l)]
+
+    def without_floor(self) -> HybridRanker:
+        """Same blend, raw cosine scores: for ordering, where the floor would turn scores into ties."""
+        return HybridRanker(self.emb.embedder, alpha=self.alpha, min_floor=0.0)

@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import logging
+
 import httpx
 
 from ..models import SearchHit
 from .base import ProviderError, check_freshness, dedupe, is_web_url
+
+logger = logging.getLogger(__name__)
 
 
 class SearXNGProvider:
@@ -58,12 +62,20 @@ class SearXNGProvider:
             if is_web_url(x.get("url", ""))
         ]
         hits = dedupe(hits)[:max_results]
-        if not hits and data.get("unresponsive_engines"):
-            # [["duckduckgo", "CAPTCHA"], ...] -> "duckduckgo (CAPTCHA)"
-            failed = ", ".join(
-                f"{name} ({reason})" for name, reason in data["unresponsive_engines"]
+        unresponsive = data.get("unresponsive_engines")
+        if unresponsive:
+            failed_str = ", ".join(
+                f"{name} ({reason})" for name, reason in unresponsive
             )
-            raise ProviderError(
-                f"SearXNG returned no results; unresponsive engines: {failed}"
-            )
+            if not hits:
+                raise ProviderError(
+                    f"SearXNG returned no results; unresponsive engines: {failed_str}"
+                )
+            logger.warning("SearXNG reported unresponsive engines: %s", failed_str)
+
+        logger.debug(
+            "SearXNG: %d raw results -> %d deduplicated hits",
+            len(data.get("results", [])),
+            len(hits),
+        )
         return hits

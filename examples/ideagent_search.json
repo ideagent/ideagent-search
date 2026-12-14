@@ -9,5 +9,8 @@
   "min_relative_embedding": 0.85,
   "min_floor": 0.7,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "recency_penalty": 0.3
+  "recency_penalty": 0.3,
+  "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "rerank_top_k": 40,
+  "rerank_min_score": -2.0
 }

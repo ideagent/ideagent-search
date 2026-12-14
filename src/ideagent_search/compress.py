@@ -9,13 +9,38 @@ _HEADING = re.compile(r"^#{1,6}\s+\S")
 GAP = "[...]"  # marks removed text between two kept units
 
 
+# def split_units(text: str) -> list[str]:
+#     """Sentences, list items and whole code fences; a heading is glued to the unit after it."""
+#     units: list[str] = []
+#     code: list[str] = []
+#     in_fence = False
+#     for line in text.splitlines():
+#         if line.strip().startswith("```"):
+#             in_fence = not in_fence
+#             code.append(line)
+#             if not in_fence:
+#                 units.append("\n".join(code))
+#                 code = []
+#         elif in_fence:
+#             code.append(line)
+#         elif line.strip():
+#             units.extend(s for s in _SENTENCE_END.split(line.strip()) if s)
+#     if code:  # fence never closed
+#         units.append("\n".join(code))
+#     return _glue_headings(units)
+
+
 def split_units(text: str) -> list[str]:
-    """Sentences, list items and whole code fences; a heading is glued to the unit after it."""
+    """Sentences, list items, code fences and tables; a heading is glued to the unit after it."""
     units: list[str] = []
     code: list[str] = []
+    table: list[str] = []
     in_fence = False
     for line in text.splitlines():
         if line.strip().startswith("```"):
+            if table:
+                units.append("\n".join(table))
+                table = []
             in_fence = not in_fence
             code.append(line)
             if not in_fence:
@@ -23,10 +48,18 @@ def split_units(text: str) -> list[str]:
                 code = []
         elif in_fence:
             code.append(line)
-        elif line.strip():
-            units.extend(s for s in _SENTENCE_END.split(line.strip()) if s)
+        elif line.strip().startswith("|"):
+            table.append(line)
+        else:
+            if table:
+                units.append("\n".join(table))
+                table = []
+            if line.strip():
+                units.extend(s for s in _SENTENCE_END.split(line.strip()) if s)
     if code:  # fence never closed
         units.append("\n".join(code))
+    if table:  # table at end of text
+        units.append("\n".join(table))
     return _glue_headings(units)
 
 

@@ -6,6 +6,7 @@ from ideagent_search import (
     CompositeProvider,
     FallbackProvider,
     ProviderError,
+    Reranker,
     SearchHit,
 )
 
@@ -110,8 +111,17 @@ class StubEmbedder:
         return [[1.0, 0.0] for _ in texts]
 
 
+class StubScorer:
+    def score(self, query, texts):
+        return [0.0 for _ in texts]
+
+
 def test_default_factory_uses_composite_by_default():
-    ws = AgentWebSearch.default("http://searx:8080", embedder=StubEmbedder())
+    reranker = Reranker(StubScorer())
+    ws = AgentWebSearch.default(
+        "http://searx:8080", embedder=StubEmbedder(), reranker=reranker
+    )
+    assert ws.reranker is reranker
     assert isinstance(ws.provider, CompositeProvider)
     assert ws.ranker.min_floor == 0.70
     assert ws.min_relative == 0.85
@@ -121,7 +131,10 @@ def test_default_factory_uses_composite_by_default():
 
 def test_default_factory_can_use_fallback_backend_and_embedding_floor():
     ws = AgentWebSearch.default(
-        "http://searx:8080", embedder=StubEmbedder(), backend="fallback"
+        "http://searx:8080",
+        embedder=StubEmbedder(),
+        reranker=Reranker(StubScorer()),
+        backend="fallback",
     )
     assert isinstance(ws.provider, FallbackProvider)
     assert ws.provider.primary.base_url == "http://searx:8080"

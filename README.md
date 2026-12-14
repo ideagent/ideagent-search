@@ -36,12 +36,12 @@ What `default()` sets up:
 
 - **Provider**: `CompositeProvider(SearXNGProvider, DDGSProvider)`. Both engines are queried in parallel and fused via Reciprocal Rank Fusion, so you keep recall even if one is throttled or briefly offline. Hits are deduplicated by URL.
 - **Pages**: each engine is asked for `max_results=5` hits, so up to 10 distinct pages after deduplication. Up to `fetch_top=10` of them are read in full, chunked and ranked against the query.
-- **Ranker**: `EmbeddingRanker(FastEmbedder(), min_floor=0.70)`. Passages below 0.70 cosine similarity are dropped, so a query that matches nothing returns 0 passages instead of noise. Pass `embedder=` to use your own model and `config=load_config(min_floor=...)` to tune it (see [Configuration](#configuration)).
-- **Cut-off**: `min_relative=0.85`. Cosine scores are bunched together, so the BM25 cut-off of 0.5 would keep almost everything.
+- **Ranker**: `EmbeddingRanker(FastEmbedder())` orders the passages by cosine similarity. Pass `embedder=` to use your own model.
+- **Reranker**: a cross-encoder (`Xenova/ms-marco-MiniLM-L-6-v2`, ~90 MB, downloaded on first use) reads the query and each of the 40 best passages together, orders them, and drops those scoring below `rerank_min_score=-2.0`. Cosine scores are bunched together, so on their own they cannot tell an answer from a merely on-topic passage; the cross-encoder can, at ~30 ms per passage on CPU. A query that matches nothing returns 0 passages instead of noise. Pass `reranker=` to use your own, or set `rerank_model` to `null` (see [Configuration](#configuration)) to turn it off: the cosine gates `min_floor=0.70` and `min_relative=0.85` then decide what is dropped.
 - **Budget**: `max_tokens=500`, `trim_relative=0.7` (keep only the sentences that answer the query).
 - **Time-sensitive queries**: "latest", "recent", "2026", "release" and similar words set `freshness="year"` automatically (`auto_freshness=True`), and pages dated years ago are scored down by up to `recency_penalty=0.3`.
 
-`AgentWebSearch(provider, ranker, ...)` called directly takes the same values from the config (budget, trimming, freshness, `recency_penalty=0.3`). It uses BM25 unless you pass a ranker, and picks the cut-off from the ranker type: `min_relative=0.85` for `EmbeddingRanker` / `HybridRanker`, 0.5 otherwise. The embedding rankers carry their own `min_floor`, 0.70 by default.
+`AgentWebSearch(provider, ranker, ...)` called directly takes the same values from the config (budget, trimming, freshness, `recency_penalty=0.3`). It uses BM25 unless you pass a ranker, and picks the cut-off from the ranker type: `min_relative=0.85` for `EmbeddingRanker` / `HybridRanker`, 0.5 otherwise. The embedding rankers carry their own `min_floor`, 0.70 by default. It has no reranker unless you pass `reranker=` (e.g. `reranker_from_config(config.rerank)`).
 
 ### Measured results
 
@@ -167,7 +167,7 @@ Precedence, highest first:
 | Key | Type | Default | Range | What it does | Applies to |
 |---|---|---|---|---|---|
 | `max_tokens` | int | 500 | > 0 | Token budget for the returned passages. | all |
-| `fetch_top` | int | 10 | > 0 | Pages read in full, chunked and ranked. Up to twice as many hits are requested from the provider, so pages that refuse bots can be replaced. | all |
+| `fetch_top` | int | 10 | > 0 | Pages read in full, chunked and ranked. Up to twice as many hits are requested and fetched, so pages that refuse bots can be replaced; every page that loads is ranked, so more than `fetch_top` can be read. | all |
 | `max_results` | int | 5 | > 0 | Hits asked from each search engine; the composite merges them. | `default()` / `from_config()` with the composite backend |
 | `auto_freshness` | bool | true | | Sets `freshness="year"` on time-sensitive queries ("latest", "release", "2026", ...). | all |
 | `trim_relative` | float or null | 0.7 | 0 to 1 | Keeps the sentences of a chunk scoring at least this share of the chunk's own score range. `null` keeps whole chunks. | all |
@@ -177,6 +177,9 @@ Precedence, highest first:
 | `min_floor` | float | 0.70 | 0 to 1 | Absolute cosine similarity a passage must reach; below it a passage counts as no match. | embedding rankers built from the config |
 | `embedding_model` | string | `BAAI/bge-small-en-v1.5` | | fastembed model used by `default()` and the CLI. | embedding rankers built from the config |
 | `recency_penalty` | float | 0.3 | 0 to 1 | On time-sensitive queries, pages five years old keep `1 - recency_penalty` of their score. | all |
+| `rerank_model` | string or null | `Xenova/ms-marco-MiniLM-L-6-v2` | | fastembed cross-encoder that re-scores the best passages. `null` turns re-ranking off. When on, it replaces `min_floor` and `min_relative_*` for passages. | `default()` / `from_config()` and the CLI with `--embed` |
+| `rerank_top_k` | int | 40 | > 0 | Passages, best by cosine, that the cross-encoder re-scores (~30 ms each on CPU). | as `rerank_model` |
+| `rerank_min_score` | float | -2.0 | any | Cross-encoder logit below which a passage is dropped. Calibrated for the default model; returned scores are `sigmoid(logit)`, between 0 and 1. | as `rerank_model` |
 
 Values are checked when loaded. An unknown key, a wrong type or an out-of-range value raises `ValueError` naming the key; nothing is silently replaced by a default.
 
@@ -198,7 +201,10 @@ Values are checked when loaded. An unknown key, a wrong type or an out-of-range 
   "min_relative_embedding": 0.85,
   "min_floor": 0.7,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "recency_penalty": 0.3
+  "recency_penalty": 0.3,
+  "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "rerank_top_k": 40,
+  "rerank_min_score": -2.0
 }
 ```
 
@@ -254,6 +260,13 @@ Scripts live in `benchmarks/` and cache search hits and pages under `/private/tm
     pip install -e ".[dev,embed,ddgs]" && pytest
 
 ## Changelog
+
+### Unreleased
+
+- Pages are no longer cut off at the first `fetch_top` that load: every fetched page (up to `2 x fetch_top`) is chunked and ranked, so a relevant page late in the list is not replaced by an irrelevant one that loaded earlier. Searches embed more chunks.
+- `EmbeddingRanker` and `HybridRanker` gain `without_floor()`. Search snippets are ordered with raw cosine scores, so snippets under `min_floor` keep their relative order instead of all tying at 0.
+- **Changed default**: `AgentWebSearch.default()`, `from_config()` and `scripts/try_search.py --embed` re-rank the 40 best passages with a cross-encoder (`Reranker`, `CrossEncoderScorer`, new `rerank.py`), which replaces `min_floor` / `min_relative` for passages. Passage scores are now `sigmoid(logit)` instead of cosine. New config keys `rerank_model` (`null` = off, previous behaviour), `rerank_top_k`, `rerank_min_score`; new `WebSearch(..., reranker=...)` and `default(reranker=...)`. Adds ~1.3 s and a ~90 MB model download. Plain `WebSearch` / `AgentWebSearch(...)` are unchanged.
+- The `embed` extra now needs `fastembed>=0.4` (first version with `TextCrossEncoder`).
 
 ### 0.3.0
 

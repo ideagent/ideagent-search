@@ -30,6 +30,14 @@ DEFAULT_MIN_RELATIVE_EMBEDDING = 0.85
 # Absolute cosine floor, calibrated for DEFAULT_EMBEDDING_MODEL only.
 DEFAULT_MIN_FLOOR_EMBEDDING = 0.70
 DEFAULT_EMBEDDING_MODEL = DEFAULT_MODEL
+# Cross-encoder that re-scores the best passages by reading query and passage together.
+# None turns re-ranking off (the cosine gates above then decide).
+DEFAULT_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
+# Passages (best by raw cosine) the cross-encoder re-scores: ~30 ms each on CPU.
+DEFAULT_RERANK_TOP_K = 40
+# Cross-encoder logit below which a passage is dropped. Calibrated for DEFAULT_RERANK_MODEL on
+# benchmarks/labelled: keeps every "answers the query" passage, drops about half of the rest.
+DEFAULT_RERANK_MIN_SCORE = -2.0
 
 
 @dataclass(frozen=True)
@@ -52,6 +60,15 @@ class RankConfig:
 
 
 @dataclass(frozen=True)
+class RerankConfig:
+    """Cross-encoder re-ranking. When on, it replaces min_floor / min_relative for passages."""
+
+    model: str | None = DEFAULT_RERANK_MODEL
+    top_k: int = DEFAULT_RERANK_TOP_K
+    min_score: float = DEFAULT_RERANK_MIN_SCORE
+
+
+@dataclass(frozen=True)
 class SearchConfig:
     max_tokens: int = DEFAULT_MAX_TOKENS
     fetch_top: int = DEFAULT_FETCH_TOP
@@ -59,6 +76,7 @@ class SearchConfig:
     auto_freshness: bool = DEFAULT_AUTO_FRESHNESS
     trim: TrimConfig = TrimConfig()
     rank: RankConfig = RankConfig()
+    rerank: RerankConfig = RerankConfig()
 
     def to_dict(self) -> dict[str, Any]:
         """The flat key -> value form used by the JSON file."""
@@ -74,6 +92,9 @@ class SearchConfig:
             "min_floor": self.rank.min_floor,
             "embedding_model": self.rank.embedding_model,
             "recency_penalty": self.rank.recency_penalty,
+            "rerank_model": self.rerank.model,
+            "rerank_top_k": self.rerank.top_k,
+            "rerank_min_score": self.rerank.min_score,
         }
 
 
@@ -118,6 +139,11 @@ def load_config(path: str | Path | None = None, **overrides: Any) -> SearchConfi
             embedding_model=values["embedding_model"],
             recency_penalty=values["recency_penalty"],
         ),
+        rerank=RerankConfig(
+            model=values["rerank_model"],
+            top_k=values["rerank_top_k"],
+            min_score=values["rerank_min_score"],
+        ),
     )
 
 
@@ -140,10 +166,10 @@ def _check_keys(values: dict[str, Any]) -> None:
 
 
 def _validate(values: dict[str, Any]) -> None:
-    for key in ("max_tokens", "fetch_top", "max_results", "trim_context"):
+    for key in ("max_tokens", "fetch_top", "max_results", "trim_context", "rerank_top_k"):
         if isinstance(values[key], bool) or not isinstance(values[key], int):
             raise ValueError(f"{key} must be an integer, got {values[key]!r}")
-    for key in ("max_tokens", "fetch_top", "max_results"):
+    for key in ("max_tokens", "fetch_top", "max_results", "rerank_top_k"):
         if values[key] <= 0:
             raise ValueError(f"{key} must be > 0, got {values[key]}")
     if values["trim_context"] < 0:
@@ -155,6 +181,16 @@ def _validate(values: dict[str, Any]) -> None:
     model = values["embedding_model"]
     if not isinstance(model, str) or not model.strip():
         raise ValueError(f"embedding_model must be a non-empty string, got {model!r}")
+    rerank_model = values["rerank_model"]  # None turns re-ranking off
+    if rerank_model is not None and (
+        not isinstance(rerank_model, str) or not rerank_model.strip()
+    ):
+        raise ValueError(
+            f"rerank_model must be a non-empty string or null, got {rerank_model!r}"
+        )
+    min_score = values["rerank_min_score"]  # a logit: any real number
+    if isinstance(min_score, bool) or not isinstance(min_score, (int, float)):
+        raise ValueError(f"rerank_min_score must be a number, got {min_score!r}")
     for key in _FRACTIONS:
         value = values[key]
         if key == "trim_relative" and value is None:

@@ -11,12 +11,15 @@ from ideagent_search import (
     EmbeddingRanker,
     HybridRanker,
     LexicalRanker,
+    Reranker,
     SearchConfig,
     SearchHit,
     load_config,
+    reranker_from_config,
 )
 from ideagent_search import config as cfg
-from ideagent_search.compress import GAP, select_units
+from ideagent_search import rerank as rerank_module
+from ideagent_search.compress import GAP, select_units, split_units
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERY = "widget setup"
@@ -27,6 +30,14 @@ class StubEmbedder:
 
     def embed(self, texts):
         return [[1.0, 0.0] if t == QUERY or "\n" in t else [0.0, 1.0] for t in texts]
+
+
+class StubScorer:
+    def score(self, query, texts):
+        return [0.0 for _ in texts]
+
+
+STUB_RERANKER = Reranker(StubScorer())  # so factory tests never load the real model
 
 
 class StubProvider:
@@ -50,6 +61,15 @@ def test_constants_are_used_without_file_or_kwargs():
     assert config.rank.min_relative_embedding == cfg.DEFAULT_MIN_RELATIVE_EMBEDDING
     assert config.rank.min_floor == cfg.DEFAULT_MIN_FLOOR_EMBEDDING
     assert config.rank.recency_penalty == cfg.DEFAULT_RECENCY_PENALTY
+    assert config.rerank.model == cfg.DEFAULT_RERANK_MODEL
+    assert config.rerank.top_k == cfg.DEFAULT_RERANK_TOP_K
+    assert config.rerank.min_score == cfg.DEFAULT_RERANK_MIN_SCORE
+
+
+def test_rerank_model_null_turns_reranking_off(tmp_path):
+    config = load_config(write_json(tmp_path, {"rerank_model": None}))
+    assert config.rerank.model is None
+    assert reranker_from_config(config.rerank) is None
 
 
 def test_json_overrides_constant_and_kwarg_overrides_json(tmp_path):
@@ -86,6 +106,10 @@ def test_unknown_kwarg_is_named():
         {"fetch_top": 0},
         {"max_results": -1},
         {"max_results": 2.5},
+        {"rerank_model": ""},
+        {"rerank_top_k": 0},
+        {"rerank_top_k": True},
+        {"rerank_min_score": "low"},
     ],
 )
 def test_invalid_values_raise(bad):
@@ -138,11 +162,24 @@ def test_agent_kwarg_overrides_config(tmp_path):
 
 
 def test_default_and_from_config_build_from_config(tmp_path):
-    path = write_json(tmp_path, {"min_floor": 0.6, "min_relative_embedding": 0.9})
+    path = write_json(
+        tmp_path,
+        {"min_floor": 0.6, "min_relative_embedding": 0.9, "rerank_model": None},
+    )
     ws = AgentWebSearch.from_config(path, embedder=StubEmbedder())
     assert ws.ranker.min_floor == 0.6
     assert ws.min_relative == 0.9
     assert ws.recency_penalty == cfg.DEFAULT_RECENCY_PENALTY
+    assert ws.reranker is None
+
+
+def test_default_builds_the_reranker_from_config(tmp_path, monkeypatch):
+    monkeypatch.setattr(rerank_module, "CrossEncoderScorer", lambda model: ("scorer", model))
+    path = write_json(tmp_path, {"rerank_top_k": 12, "rerank_min_score": -1.5})
+    ws = AgentWebSearch.from_config(path, embedder=StubEmbedder())
+    assert ws.reranker.scorer == ("scorer", cfg.DEFAULT_RERANK_MODEL)
+    assert (ws.reranker.top_k, ws.reranker.min_score) == (12, -1.5)
+    assert AgentWebSearch(StubProvider()).reranker is None  # only default() turns it on
 
 
 def test_page_counts_come_from_config(tmp_path):
@@ -150,7 +187,9 @@ def test_page_counts_come_from_config(tmp_path):
     assert ws.fetch_top == cfg.DEFAULT_FETCH_TOP == 10
     assert ws.max_hits == 2 * cfg.DEFAULT_FETCH_TOP
     path = write_json(tmp_path, {"fetch_top": 4, "max_results": 3})
-    ws = AgentWebSearch.from_config(path, embedder=StubEmbedder())
+    ws = AgentWebSearch.from_config(
+        path, embedder=StubEmbedder(), reranker=STUB_RERANKER
+    )
     assert ws.fetch_top == 4
     assert ws.max_hits == 8
     assert isinstance(ws.provider, CompositeProvider)
@@ -167,6 +206,44 @@ def test_select_units_keeps_whole_text_on_true_tie():
 
 def test_select_units_still_trims_when_scores_differ():
     assert select_units(["a.", "b.", "c."], [1.0, 0.0, 1.0], 0.7) == f"a.\n{GAP}\nc."
+
+
+def test_split_units_keeps_tables_intact():
+    text = (
+        "Introduction sentence.\n\n"
+        "| Header 1 | Header 2 |\n"
+        "| --- | --- |\n"
+        "| Val 1 | Val 2 |\n"
+        "| Val 3 | Val 4 |\n\n"
+        "Concluding sentence."
+    )
+    units = split_units(text)
+    assert len(units) == 3
+    assert units[0] == "Introduction sentence."
+    assert units[1] == (
+        "| Header 1 | Header 2 |\n"
+        "| --- | --- |\n"
+        "| Val 1 | Val 2 |\n"
+        "| Val 3 | Val 4 |"
+    )
+    assert units[2] == "Concluding sentence."
+
+
+def test_split_units_glues_heading_to_table():
+    text = (
+        "## Comparison Table\n"
+        "| Col A | Col B |\n"
+        "| --- | --- |\n"
+        "| 1 | 2 |"
+    )
+    units = split_units(text)
+    assert len(units) == 1
+    assert units[0] == (
+        "## Comparison Table\n"
+        "| Col A | Col B |\n"
+        "| --- | --- |\n"
+        "| 1 | 2 |"
+    )
 
 
 async def test_pipeline_drops_passage_with_no_matching_sentence():

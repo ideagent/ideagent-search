@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import logging
 import re
 from collections.abc import Awaitable, Callable
+
+logger = logging.getLogger(__name__)
 
 from .budget import estimate_tokens, pack
 from .chunk import chunk_text
@@ -24,6 +27,7 @@ from .providers import (
 )
 from .providers.base import SearchProvider, aclose_providers
 from .rank import Embedder, EmbeddingRanker, HybridRanker, LexicalRanker, Ranker
+from .rerank import Reranker, reranker_from_config
 
 FetchMany = Callable[[list[str]], Awaitable[dict[str, str | None]]]
 
@@ -97,9 +101,18 @@ class WebSearch:
         trim_top_k: int | None = None,
         auto_freshness: bool = False,
         recency_penalty: float = 0.0,
+        reranker: Reranker | None = None,
     ):
         self.provider = provider
         self.ranker = ranker or LexicalRanker()
+        # Snippets are only ordered, never dropped, so they need the raw scores: with the floor,
+        # every snippet under it scores 0 and their order falls back to engine order alone.
+        # The same holds for passages headed to the reranker, which decides what is dropped.
+        without_floor = getattr(self.ranker, "without_floor", None)
+        self._raw_ranker = without_floor() if without_floor else self.ranker
+        # When set, a cross-encoder orders the best passages and drops the irrelevant ones,
+        # replacing min_score / min_relative (and the ranker's floor) for passages.
+        self.reranker = reranker
         self._fetcher = fetcher
         self._fetch_many = fetch_many
         self.max_hits, self.fetch_top = max_hits, fetch_top
@@ -135,11 +148,53 @@ class WebSearch:
             return await self._fetch_many(urls)
         if self._fetcher is None:
             self._fetcher = Fetcher()
-        return await self._fetcher.fetch_many(urls)
+        failures_before = dict(self._fetcher.failures)
+        res = await self._fetcher.fetch_many(urls)
+        failures_after = dict(self._fetcher.failures)
+        new_failures = {
+            k: failures_after[k] - failures_before.get(k, 0)
+            for k in failures_after
+            if failures_after[k] > failures_before.get(k, 0)
+        }
+        if new_failures:
+            logger.debug("Fetch failures breakdown for %d URLs: %s", len(urls), new_failures)
+        return res
 
-    async def _rank(self, query: str, texts: list[str]) -> list[float]:
+    async def _rank(
+        self, query: str, texts: list[str], ranker: Ranker | None = None
+    ) -> list[float]:
         # embedders are usually sync/CPU-bound: keep the event loop free
-        return await asyncio.to_thread(self.ranker.rank, query, texts)
+        return await asyncio.to_thread((ranker or self.ranker).rank, query, texts)
+
+    def _score_gates(self, candidates: list[Passage]) -> list[Passage]:
+        """Without a reranker: drop passages by the ranker's own scores (min_score, min_relative)."""
+        if not self.provider.returns_passages and max(c.score for c in candidates) <= 0:
+            # Nothing matches the query: better to return nothing than noise. Providers that
+            # already select passages by relevance (Tavily) are trusted, so this does not apply.
+            logger.info("All passage scores <= 0: returning empty response")
+            return []
+
+        if self.min_score is not None:
+            before_cnt = len(candidates)
+            candidates = [c for c in candidates if c.score >= self.min_score]
+            logger.debug(
+                "min_score filter (score >= %.4f): kept %d/%d passages",
+                self.min_score,
+                len(candidates),
+                before_cnt,
+            )
+
+        if self.min_relative is not None and candidates:
+            cutoff = self.min_relative * max(c.score for c in candidates)
+            before_cnt = len(candidates)
+            candidates = [c for c in candidates if c.score >= cutoff]
+            logger.debug(
+                "min_relative filter (cutoff = %.4f): kept %d/%d passages",
+                cutoff,
+                len(candidates),
+                before_cnt,
+            )
+        return candidates
 
     async def aclose(self) -> None:
         """Releases the page fetcher and any HTTP client the provider created itself."""
@@ -166,7 +221,12 @@ class WebSearch:
             provider_kw["freshness"] = freshness
         hits = await self.provider.search(query, self.max_hits, **provider_kw)
         if not hits:
+            logger.info("Search '%s': provider returned 0 hits", query)
             return SearchResponse(query=query)
+
+        logger.info("Search '%s': provider returned %d hits", query, len(hits))
+        for idx, h in enumerate(hits):
+            logger.debug("Hit #%d: [%s] %s (source=%s)", idx + 1, h.title, h.url, h.source or "unknown")
 
         candidates: list[Passage] = []
         fetched = 0
@@ -176,15 +236,23 @@ class WebSearch:
             snippet_hits = hits
         else:
             snippet_scores = await self._rank(
-                query, [f"{h.title}\n{h.snippet}" for h in hits]
+                query, [f"{h.title}\n{h.snippet}" for h in hits], self._raw_ranker
             )
             order = sorted(
                 range(len(hits)), key=lambda i: snippet_scores[i], reverse=True
             )
             order = _blend_with_engine_order(order)
             # Try twice as many pages as needed: many sites refuse bots (403), and a spare
-            # page is cheap because the fetches run in parallel.
+            # page is cheap because the fetches run in parallel. Every page that loads is
+            # kept: passage ranking, not the order pages happened to load in, decides.
             to_fetch = [hits[i] for i in order[: self.fetch_top * 2]]
+            logger.debug(
+                "Ranked %d snippets; selected top %d URLs for page fetch (target: %d): %s",
+                len(hits),
+                len(to_fetch),
+                self.fetch_top,
+                [h.url for h in to_fetch],
+            )
             snippet_hits = []  # filled below with the hits whose page could not be read
 
         pages: dict[str, str | None] = {}
@@ -192,16 +260,25 @@ class WebSearch:
             pages = await self._fetch([h.url for h in to_fetch])
         by_url = {h.url: h for h in hits}
         for url, html in pages.items():
-            if fetched >= self.fetch_top:
-                break
             page = extract_page(html, url) if html else None
             if not page:
+                logger.debug(
+                    "Page extraction failed for %s -> using search snippet fallback",
+                    url,
+                )
                 snippet_hits.append(by_url[url])
                 continue
             fetched += 1
             title = page.title or by_url[url].title
             pub_date = resolve_published(page.published, by_url[url].published, url)
-            for c in chunk_text(page.text, self.chunk_chars):
+            chunks = chunk_text(page.text, self.chunk_chars)
+            logger.debug(
+                "Fetched and extracted %s (%d chars -> %d chunks)",
+                url,
+                len(page.text),
+                len(chunks),
+            )
+            for c in chunks:
                 candidates.append(
                     Passage(text=c, url=url, title=title, score=0.0, published=pub_date)
                 )
@@ -218,26 +295,51 @@ class WebSearch:
                     )
                 )
 
+        logger.info(
+            "Ingestion complete: %d pages fetched, %d snippet fallbacks, %d total candidate passages",
+            fetched,
+            len(snippet_hits),
+            len(candidates),
+        )
+
         if not candidates:
             return SearchResponse(query=query, pages_fetched=fetched)
 
-        scores = await self._rank(query, [c.text for c in candidates])
+        # Providers that already select passages by relevance (Tavily) are trusted as they are.
+        reranking = self.reranker is not None and not self.provider.returns_passages
+        ranker = self._raw_ranker if reranking else self.ranker
+        scores = await self._rank(query, [c.text for c in candidates], ranker)
         for c, s in zip(candidates, scores):
             c.score = float(s)
             c.tokens = estimate_tokens(c.text)
-            if temporal:  # on "latest ..." queries a stale page is a wrong answer, not a weaker one
+
+        max_score = max((c.score for c in candidates), default=0.0)
+        logger.debug(
+            "Passage ranking: scored %d candidates (max score: %.4f)",
+            len(candidates),
+            max_score,
+        )
+
+        if reranking:
+            before_cnt = len(candidates)
+            candidates = await asyncio.to_thread(self.reranker.rerank, query, candidates)
+            logger.debug(
+                "Cross-encoder: re-scored the best %d of %d passages, kept %d (logit >= %.2f)",
+                min(self.reranker.top_k, before_cnt),
+                before_cnt,
+                len(candidates),
+                self.reranker.min_score,
+            )
+
+        if temporal:  # on "latest ..." queries a stale page is a wrong answer, not a weaker one
+            for c in candidates:
                 c.score *= recency_factor(c.published, self.recency_penalty)
-        if not self.provider.returns_passages and max(c.score for c in candidates) <= 0:
-            # Nothing matches the query: better to return nothing than noise. Providers that
-            # already select passages by relevance (Tavily) are trusted, so this does not apply.
-            return SearchResponse(query=query, pages_fetched=fetched)
-        if self.min_score is not None:
-            candidates = [c for c in candidates if c.score >= self.min_score]
-        if self.min_relative is not None and candidates:
-            cutoff = self.min_relative * max(c.score for c in candidates)
-            candidates = [c for c in candidates if c.score >= cutoff]
+
+        if not reranking:
+            candidates = self._score_gates(candidates)
 
         if not candidates:
+            logger.info("No passages cleared relevance thresholds")
             return SearchResponse(query=query, pages_fetched=fetched)
 
         if temporal:
@@ -251,12 +353,27 @@ class WebSearch:
                 10, self.fetch_top * self.passages_per_url * 2
             )
             to_trim = candidates[:trim_limit]
+            tokens_before = sum(c.tokens for c in to_trim)
             await self._trim(query, to_trim)
             # A chunk with no matching sentence trims to "": it is noise, so drop it.
             to_trim = [c for c in to_trim if c.text]
+            tokens_after = sum(c.tokens for c in to_trim)
+            logger.debug(
+                "Unit trimming: trimmed top %d passages (%d tokens -> %d non-empty passages, %d tokens)",
+                min(trim_limit, len(candidates)),
+                tokens_before,
+                len(to_trim),
+                tokens_after,
+            )
             candidates = to_trim + candidates[trim_limit:]
 
         chosen = pack(candidates, budget, self.passages_per_url)
+        logger.info(
+            "Packed %d passages into %d tokens (budget: %d)",
+            len(chosen),
+            sum(p.tokens for p in chosen),
+            budget,
+        )
         return SearchResponse(
             query=query,
             passages=chosen,
@@ -313,6 +430,7 @@ class AgentWebSearch(WebSearch):
         searxng_url: str = DEFAULT_SEARXNG_URL,
         *,
         embedder: Embedder | None = None,
+        reranker: Reranker | None = None,
         config: SearchConfig = DEFAULT_CONFIG,
         backend: str = "composite",
         **kw,
@@ -323,10 +441,13 @@ class AgentWebSearch(WebSearch):
         parallel and fused via Reciprocal Rank Fusion. To keep the old behaviour where DDGS is
         only queried when SearXNG is down or returns too few hits, pass ``backend="fallback"``.
 
-        Passages scoring below `config.rank.min_floor` cosine similarity are dropped, so a query
-        that matches nothing returns an empty response. On time-sensitive queries, pages dated
-        years ago are scored down by up to `config.rank.recency_penalty`. The embedder is
-        FastEmbedder(config.rank.embedding_model) unless one is passed. Needs
+        Passages are ranked by cosine similarity; a cross-encoder (`config.rerank.model`)
+        then re-scores the best `config.rerank.top_k` and drops those below
+        `config.rerank.min_score`, so a query that matches nothing returns an empty response.
+        With `rerank_model` set to null, the cosine gates (`min_floor`, `min_relative_embedding`)
+        do that instead. On time-sensitive queries, pages dated years ago are scored down by up
+        to `config.rank.recency_penalty`. The embedder is FastEmbedder(config.rank.embedding_model)
+        and the reranker is built from `config.rerank`, unless one is passed. Needs
         `ideagent_search[embed,ddgs]`.
         """
         if backend == "composite":
@@ -341,7 +462,8 @@ class AgentWebSearch(WebSearch):
 
         embedder = embedder or FastEmbedder(config.rank.embedding_model)
         ranker = EmbeddingRanker(embedder, min_floor=config.rank.min_floor)
-        return cls(provider, ranker, config=config, **kw)
+        reranker = reranker or reranker_from_config(config.rerank)
+        return cls(provider, ranker, config=config, reranker=reranker, **kw)
 
 
 def _min_relative_for(ranker: Ranker, config: SearchConfig) -> float:

@@ -16,10 +16,12 @@ from .providers import (
     TavilyProvider,
 )
 from .rank import Embedder, EmbeddingRanker, HybridRanker, LexicalRanker, Ranker
+from .rerank import CrossEncoderScorer, PairScorer, Reranker, reranker_from_config
 
 __all__ = [
     "AgentWebSearch",
     "CompositeProvider",
+    "CrossEncoderScorer",
     "DDGSProvider",
     "Embedder",
     "EmbeddingRanker",
@@ -29,9 +31,11 @@ __all__ = [
     "HybridRanker",
     "LexicalRanker",
     "Page",
+    "PairScorer",
     "Passage",
     "ProviderError",
     "Ranker",
+    "Reranker",
     "SearXNGProvider",
     "SearchConfig",
     "SearchHit",
@@ -45,4 +49,5 @@ __all__ = [
     "is_public_url",
     "load_config",
     "pack",
+    "reranker_from_config",
 ]
