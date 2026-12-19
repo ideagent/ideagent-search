@@ -42,6 +42,12 @@ def _is_table(block: str) -> bool:
     return len(lines) >= 2 and all(ln.startswith("|") for ln in lines)
 
 
+def _in_fence(block: str) -> bool:
+    """True when the block is one (possibly unclosed) code fence."""
+    lines = [ln for ln in block.splitlines() if ln.strip()]
+    return bool(lines) and lines[0].strip().startswith("```") and lines[-1].strip().startswith("```")
+
+
 def _is_heading_only(block: str) -> bool:
     lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
     return bool(lines) and all(_HEADING.match(ln) for ln in lines)
@@ -108,11 +114,19 @@ def _hard_split(block: str, max_chars: int) -> list[str]:
 #     return [c for c in chunks if not _is_heading_only(c)]
 
 
-def chunk_text(text: str, max_chars: int = 1000, min_chars: int = 60) -> list[str]:
-    """Paragraph-aware chunking. Code fences and tables stay whole unless larger than max_chars."""
+def chunk_text(
+    text: str, max_chars: int = 1000, min_chars: int = 60, max_block_chars: int = 1200
+) -> list[str]:
+    """Paragraph-aware chunking. Code fences and tables stay whole unless larger than
+    `max_chars` (then split) or `max_block_chars` (then cut at the head, keeping the
+    top of a table/fence where the summary rows live)."""
     chunks: list[str] = []
     cur = ""
     for block in _blocks(text):
+        if max_block_chars and len(block) > max_block_chars and (
+            _is_table(block) or _in_fence(block)
+        ):
+            block = block[:max_block_chars]
         if _is_table(block):
             pieces = [block]
         else:

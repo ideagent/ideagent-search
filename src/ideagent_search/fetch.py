@@ -77,7 +77,7 @@ class Fetcher:
         *,
         timeout: float = 8.0,
         max_bytes: int = 1_500_000,
-        concurrency: int = 4,
+        concurrency: int = 8,
         allow_private: bool = False,
         max_redirects: int = 3,
     ):

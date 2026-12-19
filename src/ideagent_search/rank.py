@@ -129,6 +129,10 @@ class EmbeddingRanker:
 
     Scores below `min_floor` become 0 (no match). The default floor is calibrated for
     config.DEFAULT_EMBEDDING_MODEL; pass min_floor=0.0 for raw cosine scores.
+
+    The query vector is cached per query string: the pipeline ranks the same query in
+    several stages (snippets, chunks, trim units), and re-embedding it every time costs
+    one model call per stage.
     """
 
     def __init__(
@@ -136,20 +140,35 @@ class EmbeddingRanker:
     ):
         self.embedder = embedder
         self.min_floor = min_floor
+        self._query_cache: dict[str, np.ndarray] = {}
 
     def rank(self, query: str, texts: list[str]) -> list[float]:
         if not texts:
             return []
-        vecs = np.asarray(self.embedder.embed([query, *texts]), dtype=np.float32)
-        vecs /= np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-9
-        raw = (vecs[1:] @ vecs[0]).tolist()
+        # Embed query and texts in one batch when the query is not cached yet: one model
+        # call instead of two, and identical vectors either way.
+        if query in self._query_cache:
+            qv = self._query_cache[query]
+            vecs = np.asarray(self.embedder.embed(texts), dtype=np.float32)
+            vecs /= np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-9
+        else:
+            vecs = np.asarray(self.embedder.embed([query, *texts]), dtype=np.float32)
+            vecs /= np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-9
+            qv = vecs[0]
+            vecs = vecs[1:]
+            if len(self._query_cache) >= 64:  # bound memory on long sessions
+                self._query_cache.clear()
+            self._query_cache[query] = qv
+        raw = (vecs @ qv).tolist()
         if self.min_floor > 0:
             return [float(s) if s >= self.min_floor else 0.0 for s in raw]
         return [float(max(0.0, s)) for s in raw]
 
     def without_floor(self) -> EmbeddingRanker:
         """Same model, raw cosine scores: for ordering, where the floor would turn scores into ties."""
-        return EmbeddingRanker(self.embedder, min_floor=0.0)
+        copy = EmbeddingRanker(self.embedder, min_floor=0.0)
+        copy._query_cache = self._query_cache  # share the cache across the floor variants
+        return copy
 
 
 class HybridRanker:
@@ -175,4 +194,6 @@ class HybridRanker:
 
     def without_floor(self) -> HybridRanker:
         """Same blend, raw cosine scores: for ordering, where the floor would turn scores into ties."""
-        return HybridRanker(self.emb.embedder, alpha=self.alpha, min_floor=0.0)
+        copy = HybridRanker(self.emb.embedder, alpha=self.alpha, min_floor=0.0)
+        copy.emb._query_cache = self.emb._query_cache  # share the query-vector cache
+        return copy

@@ -102,6 +102,7 @@ class WebSearch:
         auto_freshness: bool = False,
         recency_penalty: float = 0.0,
         reranker: Reranker | None = None,
+        prefilter_keep: int | None = None,
     ):
         self.provider = provider
         self.ranker = ranker or LexicalRanker()
@@ -129,6 +130,9 @@ class WebSearch:
         # On time-sensitive queries, scores of dated pages fall linearly from 1x at one year
         # old to (1 - recency_penalty)x at five years. 0 disables it; undated pages are kept.
         self.recency_penalty = recency_penalty
+        # With a reranker, only its top_k passages can survive, so chunks outside the
+        # BM25 top `prefilter_keep` (default 2x top_k) are dropped before embedding.
+        self._prefilter_keep = prefilter_keep
 
     async def _trim(self, query: str, candidates: list[Passage]) -> None:
         """Cut each chunk down to its query-relevant sentences, so the budget buys more distinct answers."""
@@ -308,6 +312,29 @@ class WebSearch:
         # Providers that already select passages by relevance (Tavily) are trusted as they are.
         reranking = self.reranker is not None and not self.provider.returns_passages
         ranker = self._raw_ranker if reranking else self.ranker
+        prefilter_keep = self._prefilter_keep
+        if prefilter_keep is None and reranking:
+            prefilter_keep = 2 * self.reranker.top_k
+        if reranking and prefilter_keep and len(candidates) > prefilter_keep:
+            # Embedding every chunk of every page is the pipeline's main cost, and the
+            # cross-encoder only ever re-scores its own top_k anyway. A cheap BM25 pass
+            # keeps the chunks that share terms with the query (2x top_k, so the cosine
+            # top_k is comfortably inside); the rest are dropped before embedding and
+            # can never survive the reranker's top_k cut.
+            lex = LexicalRanker()
+            lex_scores = lex.rank(query, [c.text for c in candidates])
+            keep_idx = set(
+                sorted(range(len(candidates)), key=lambda i: -lex_scores[i])[
+                    :prefilter_keep
+                ]
+            )
+            candidates = [c for i, c in enumerate(candidates) if i in keep_idx]
+            logger.debug(
+                "BM25 pre-filter: kept %d of %d candidate chunks for embedding (rerank top_k=%d)",
+                len(candidates),
+                len(lex_scores),
+                self.reranker.top_k,
+            )
         scores = await self._rank(query, [c.text for c in candidates], ranker)
         for c, s in zip(candidates, scores):
             c.score = float(s)
@@ -352,6 +379,14 @@ class WebSearch:
             trim_limit = self.trim_top_k or max(
                 10, self.fetch_top * self.passages_per_url * 2
             )
+            if self.trim_top_k is None:
+                # Trimming re-embeds every unit of every trimmed chunk, so do not trim
+                # more chunks than could ever fit in the token budget anyway: pack() keeps
+                # at most passages_per_url per URL and skips what does not fit, so the
+                # top `budget // min_chunk_tokens` chunks are a generous upper bound.
+                min_chunk_tokens = max(1, (self.chunk_chars // 2) // 4)
+                fit = max(10, budget // min_chunk_tokens)
+                trim_limit = min(trim_limit, fit)
             to_trim = candidates[:trim_limit]
             tokens_before = sum(c.tokens for c in to_trim)
             await self._trim(query, to_trim)

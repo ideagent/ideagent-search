@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ideagent-search"
-version = "0.3.4"
+version = "0.3.5"
 description = "Token-frugal web search and passage retrieval: returns only the passages that answer the query."
 readme = "README.md"
+license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = ["httpx>=0.27", "trafilatura>=1.12", "numpy>=1.26"]
 authors = [{ name = "sca075" }]
@@ -26,3 +27,4 @@ where = ["src"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["src"]
+testpaths = ["tests"]
